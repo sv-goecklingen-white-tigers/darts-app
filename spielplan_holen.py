@@ -23,6 +23,13 @@ TEAMS = {
 }
 
 
+# Was auf dem Papierbogen steht, aber online fehlt. Der Bogen gilt.
+# (Spielnummer, Partie 1-12, Spieler): Werte
+KORREKTUREN = {
+    ("268299", 6, "Manuel Schmidt"): {"hf": 1},  # 27.11. Connect Panthers, Doppel: 120
+}
+
+
 def laden(url):
     """Die BDL bricht Verbindungen gelegentlich ab, deshalb bis zu drei Versuche."""
     for versuch in range(3):
@@ -104,7 +111,9 @@ def bericht_lesen(seite, name):
         elif len(z) == 6 and partien:  # zweite Zeile: der Doppelpartner
             links = {"name": z[2], "hf": anzahl(z[0]), "a180": anzahl(z[1]), "sl": 0}
             rechts = {"name": z[3], "a180": anzahl(z[4]), "hf": anzahl(z[5]), "sl": 0}
-            partien[-1]["wir"].append(links if heim else rechts)
+            partner = links if heim else rechts
+            partner["sl"] = partien[-1]["wir"][0]["sl"]  # ein Short Leg im Doppel zählt für beide
+            partien[-1]["wir"].append(partner)
     return partien if len(partien) == 12 else None
 
 
@@ -128,8 +137,10 @@ def statistik(spiele, name):
         spiel["lb"] = sum(p["b"] for p in partien)
         spiel["dbl"] = [[p["wir"][0]["name"], p["wir"][1]["name"], int(p["a"] > p["b"])]
                         for p in partien if p["doppel"] and len(p["wir"]) == 2]
-        for p in partien:
+        for nr, p in enumerate(partien, 1):
             for w in p["wir"]:
+                for k, wert in KORREKTUREN.get((spiel["id"], nr, w["name"]), {}).items():
+                    w[k] = max(w[k], wert)  # nicht doppelt zählen, falls die BDL es nachträgt
                 if not w["name"]:
                     continue
                 s = spieler.setdefault(w["name"], dict.fromkeys(("ew", "el", "dw", "dl", "a180", "hf", "sl"), 0))

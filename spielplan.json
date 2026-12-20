@@ -1,5 +1,5 @@
 {
- "stand": "20.12.2026, 07:42 Uhr",
+ "stand": "20.12.2026, 07:53 Uhr",
  "quelle": "https://www.badischedartliga.de/results/",
  "teams": {
   "1": {
@@ -705,7 +705,7 @@
       "dw": 6,
       "dl": 3,
       "a180": 0,
-      "hf": 0,
+      "hf": 1,
       "sl": 0
      }
     },

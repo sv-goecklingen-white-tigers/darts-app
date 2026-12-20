@@ -19,8 +19,8 @@ def text(s):
     return html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
 
 
-def holen():
-    with urllib.request.urlopen(URL, timeout=20) as r:
+def holen(url=URL):
+    with urllib.request.urlopen(url, timeout=20) as r:
         seite = r.read().decode("utf-8", "replace")
     zeilen = []
     for cls, inhalt in re.findall(r'<tr class="(promote_\w+)">(.*?)</tr>', seite, re.S):

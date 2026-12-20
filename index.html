@@ -156,6 +156,7 @@ nav button:not(.on):hover,button.g:hover{border-color:var(--ac)}button.b:not(.g)
 .pvg span{display:block;font-size:11px;color:var(--mu);text-align:center;margin-top:2px}
 .vh{display:flex;align-items:center;gap:10px;margin:0 0 6px}.vh>div{flex:1;min-width:0;display:flex;flex-wrap:wrap;column-gap:8px;align-items:baseline;overflow-wrap:anywhere}.vh .mu{font-size:13px}.ve{font-weight:800}.vh .vb{flex:none;width:44px;padding:0;font-size:18px}
 .pm summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;margin-top:8px;border-top:1px solid var(--bd);color:var(--ac);font-weight:600;list-style:none}.pm summary::-webkit-details-marker{display:none}.pm summary::before{content:"▸"}.pm[open] summary::before{content:"▾"}
+.tmw{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:4px;margin:var(--gap) 0 0;max-width:420px}.tmw button{border:0;background:none;color:var(--mu);border-radius:999px;min-height:40px;font:700 17px var(--disp);cursor:pointer}.tmw button.on{background:var(--ac);color:#14161a}.gb[hidden]{display:none}
 /* Spieler-Profil */
 .psel{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.psel b{font:700 18px var(--disp)}.psel select{flex:1 1 200px}
 .psm{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;margin:-4px 0 6px}.psm select{min-height:36px;padding:4px 8px;font-size:14px;flex:0 1 220px}
@@ -301,11 +302,12 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const fd=d=>d?new Date(d+"T12:00").toLocaleDateString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"}):"";
 const setStatus=t=>$("#st").textContent=t;
 let tm;function save(){clearTimeout(tm);tm=setTimeout(async()=>{try{if(db){await db.doc("team/state").set({json:JSON.stringify(S)});setStatus("Gespeichert ✓")}}catch(e){setStatus("Speichern nicht möglich")}},400)}
-const SEITE="20.12.2026, 07:22 Uhr";
+const SEITE="20.12.2026, 07:27 Uhr";
 async function init(){
  dl={async save({filename,data}){const f=new File([data],filename,{type:data.type});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name=="AbortError")return}}const u=URL.createObjectURL(data),a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
  try{const r=await fetch("daten.json?v="+Date.now());if(!r.ok)throw 0;const j=await r.json();S={players:j.players||[],matches:j.matches||[]};IMGS=j.imgs||{};REPS=j.reps||{};LOGOS=j.logos||{};setStatus("Spieldaten vom "+(j.stand||"–"))}catch(e){setStatus("Daten konnten nicht geladen werden (daten.json fehlt?)")}
  try{const r=await fetch("tabelle.json?v="+Date.now());if(r.ok)TAB=await r.json()}catch(e){}
+ try{const r=await fetch("spielplan.json?v="+Date.now());if(r.ok){SP=await r.json();spMerge()}}catch(e){}
  if(TAB&&TAB.stand)$("#st").textContent+=" · Tabelle vom "+TAB.stand;$("#st").title="Seitenversion: "+SEITE;
  draw()}
 /* Die vier Extras liegen gebündelt unter „Mehr“: am PC als Aufklappmenü, am Handy als Gruppe im Seitenmenü */
@@ -327,49 +329,62 @@ function cnt(e){const t=e.textContent;if(!/\d/.test(t))return;const t0=performan
 function fxL(){const l=$("#lu");if(RM.matches||!l)return;l.querySelectorAll("b,li").forEach((e,i)=>e.style.setProperty("--i",i));restart(l,"in")}
 const played=m=>m.sa!=null&&m.sa!==""&&m.sb!=null&&m.sb!=="";
 const sorted=()=>[...S.matches].sort((a,b)=>(a.date||"").localeCompare(b.date||""));
+/* Zwei Mannschaften: spielplan.json kommt montags von der BDL. Die Erste bleibt bei daten.json,
+   die BDL ergänzt dort nur, was noch fehlt. Die Zweite wird ausschließlich aus spielplan.json angezeigt. */
+let SP=null,TEAM=1;try{TEAM=+localStorage.getItem("wt-team")||1}catch(e){}
+const T2=()=>TEAM==2&&SP&&SP.teams&&SP.teams["2"]||null;
+const wir=()=>"White Tigers"+(T2()?" 2":"");
+const liste=()=>T2()?T2().games.map(g=>({...g,id:"z"+g.sp,type:"Liga"})).sort((a,b)=>a.date.localeCompare(b.date)):sorted();
+function spMerge(){for(const g of SP?.teams?.["1"]?.games||[]){const m=S.matches.find(m=>m.type=="Liga"&&m.sp==g.sp);
+ if(!m||m.bye||g.bye||lk(m.opp)!=lk(g.opp))continue;
+ if(!played(m)){if(g.sa!=null){m.sa=g.sa;m.sb=g.sb}else{m.date=g.date;m.time=g.time}delete m.chk}
+ if(!m.loc)m.loc=g.loc}}
+function teamWahl(n){TEAM=n;try{localStorage.setItem("wt-team",n)}catch(e){}anim=true;draw()}
+const teamBtns=()=>SP?.teams?.["2"]?`<div class="tmw" role="group" aria-label="Mannschaft">${[1,2].map(n=>`<button class="${(T2()?2:1)==n?"on":""}" aria-pressed="${(T2()?2:1)==n}" onclick="teamWahl(${n})">${n}. Mannschaft</button>`).join("")}</div>`:"";
 /* Start */
 function Start(){
- const today=new Date().toISOString().slice(0,10),ms=sorted();
+ const today=new Date().toISOString().slice(0,10),ms=liste();
  const nx=ms.find(m=>m.date>=today&&!played(m)&&!m.bye),last=[...ms].reverse().find(played);
-  const open=ms.filter(m=>m.date<today&&!played(m)&&!m.bye).length;
+  const open=T2()?0:ms.filter(m=>m.date<today&&!played(m)&&!m.bye).length;
  const dd=nx?Math.round((new Date(nx.date+"T12:00")-new Date(today+"T12:00"))/864e5):0;
- const side=(m,i)=>{const T=`<div class="mh-tm">${tig(84)}<b>White Tigers</b></div>`,O=`<div class="mh-tm">${av(m.opp,84)}<b>${esc(m.opp)}</b></div>`;return (m.home?i==0:i==1)?T:O};
- return `<div class="st2"><div class="sa">${nx?`<div class="mh"><div class="l">${nx.type=="Pokal"?"🏆 Pokal":"Spieltag "+(nx.sp||"")} · nächstes Spiel</div>
+ const side=(m,i)=>{const T=`<div class="mh-tm">${tig(84)}<b>${wir()}</b></div>`,O=`<div class="mh-tm">${av(m.opp,84)}<b>${esc(m.opp)}</b></div>`;return (m.home?i==0:i==1)?T:O};
+ return `${teamBtns()}<div class="st2"><div class="sa">${nx?`<div class="mh"><div class="l">${nx.type=="Pokal"?"🏆 Pokal":"Spieltag "+(nx.sp||"")} · nächstes Spiel</div>
  <div class="mh-row">${side(nx,0)}<div class="mh-vs"><span class="ha ${nx.home?"h":"a"}">${nx.home?"Heim":"Auswärts"}</span><i>VS</i></div>${side(nx,1)}</div>
  <div class="mh-d">${fd(nx.date)}${nx.time?" · "+esc(nx.time)+" Uhr":""}</div><div class="l" style="margin-top:2px">${esc(nx.loc||"")}</div>
  <span class="mh-cd">${dd<=0?"Heute":dd==1?"Morgen":"in "+dd+" Tagen"}</span>${mhBtns(nx)}</div>`:`<div class="card"><h2>Nächstes Spiel</h2><span class="mu">Kein anstehendes Spiel eingetragen.</span></div>`}
  ${last?`<div class="card"><h2>Letztes Ergebnis</h2><div class="lr">${av(last.opp,52)}<div style="flex:1;min-width:0"><b>${esc(last.opp)}</b><div class="mu" style="font-size:13px">${last.sp?"Spieltag "+last.sp:last.type} · ${fd(last.date)}</div></div><span class="res big ${+last.sa>+last.sb?"ok":+last.sa<+last.sb?"no":""}">${last.sa}:${last.sb}</span></div></div>`:""}
  ${open?`<div class="card">⚠️ Bei <b>${open}</b> vergangenen Spielen fehlt noch das Ergebnis. <a href="#" onclick="go('Spiele');return false">Jetzt eintragen</a></div>`:""}
  </div><div class="st">${Tabelle()}</div><div class="sb">
- <div class="card"><h2>Bilanz</h2>${[["Liga","🏁"],["Pokal","🏆"]].map(([ty,ic])=>{const g=ms.filter(m=>played(m)&&m.type==ty),W=g.filter(m=>+m.sa>+m.sb).length,D=g.filter(m=>+m.sa==+m.sb).length,L=g.length-W-D;return `<div class="sec" style="margin-top:${ty=="Liga"?0:14}px">${ic} ${ty}</div><div class="stt c3" style="margin:6px 0 0"><div><b class="ok">${W}</b><span>Siege</span></div><div><b>${D}</b><span>Unentschieden</span></div><div><b class="no">${L}</b><span>Niederlagen</span></div></div>`}).join("")}</div></div></div>`}
+ <div class="card"><h2>Bilanz</h2>${(T2()?[["Liga","🏁"]]:[["Liga","🏁"],["Pokal","🏆"]]).map(([ty,ic])=>{const g=ms.filter(m=>played(m)&&m.type==ty),W=g.filter(m=>+m.sa>+m.sb).length,D=g.filter(m=>+m.sa==+m.sb).length,L=g.length-W-D;return `<div class="sec" style="margin-top:${ty=="Liga"?0:14}px">${ic} ${ty}</div><div class="stt c3" style="margin:6px 0 0"><div><b class="ok">${W}</b><span>Siege</span></div><div><b>${D}</b><span>Unentschieden</span></div><div><b class="no">${L}</b><span>Niederlagen</span></div></div>`}).join("")}</div></div></div>`}
 /* Nächstes Spiel: Kalender-Eintrag und Route */
 function mhBtns(m){
  const p=n=>String(n).padStart(2,"0"),[h,mi]=(m.time||"20:00").split(":").map(Number),d=m.date.replace(/-/g,"");
  const e=new Date(2000,0,1,h+3,mi),ix=s=>String(s||"").replace(/[\\,;]/g,c=>"\\"+c);
- const ttl=m.home?`White Tigers – ${m.opp}`:`${m.opp} – White Tigers`;
+ const ttl=m.home?`${wir()} – ${m.opp}`:`${m.opp} – ${wir()}`;
  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//White Tigers//Spielplan//DE","BEGIN:VEVENT","UID:"+(m.id||d)+"@white-tigers","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z",
   "DTSTART:"+d+"T"+p(h)+p(mi)+"00","DTEND:"+d+"T"+p(e.getHours())+p(e.getMinutes())+"00","SUMMARY:"+ix("🎯 "+ttl),"LOCATION:"+ix(m.loc),"END:VEVENT","END:VCALENDAR"].join("\r\n");
  return `<div class="mh-bt"><a class="b g" href="data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}" download="spiel-${d}.ics">📅 In Kalender eintragen</a>${m.loc?`<a class="b g" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m.loc)}" target="_blank" rel="noopener">📍 Route</a>`:""}</div>`}
 /* Ligatabelle (kommt aus tabelle.json, aktualisiert mit tabelle_holen.py) */
 function Tabelle(){
- if(!TAB||!TAB.rows||!TAB.rows.length)return "";
+ const Q=T2()?{rows:T2().rows,stand:SP.stand}:TAB;
+ if(!Q||!Q.rows||!Q.rows.length)return "";
  const me=t=>/white tigers/i.test(t);
  return `<div class="card"><h2>Tabelle</h2><table class="lt"><tr><th>#</th><th>Team</th><th>Sp.</th><th>S-U-N</th><th class="lg">Legs</th><th>Pkt.</th></tr>
- ${TAB.rows.map(r=>`<tr class="${me(r.team)?"me ":""}${r.zone||""}"><td>${r.pl}</td><td><span class="ltn">${me(r.team)?tig(26):av(r.team,26)}<span>${esc(r.team)}</span></span></td><td>${r.sp}</td><td>${r.g}-${r.u}-${r.v}</td><td class="lg">${esc(r.legs)}</td><td><b>${r.pkt}</b></td></tr>`).join("")}</table>
- <div class="mu" style="font-size:12px;margin-top:8px">Stand: ${esc(TAB.stand)} · Quelle: Badische Dart Liga · <span class="ok">■</span> Aufstieg · <span class="no">■</span> Abstieg</div></div>`}
+ ${Q.rows.map(r=>`<tr class="${me(r.team)?"me ":""}${r.zone||""}"><td>${r.pl}</td><td><span class="ltn">${me(r.team)?tig(26):av(r.team,26)}<span>${esc(r.team)}</span></span></td><td>${r.sp}</td><td>${r.g}-${r.u}-${r.v}</td><td class="lg">${esc(r.legs)}</td><td><b>${r.pkt}</b></td></tr>`).join("")}</table>
+ <div class="mu" style="font-size:12px;margin-top:8px">Stand: ${esc(Q.stand)} · Quelle: Badische Dart Liga · <span class="ok">■</span> Aufstieg · <span class="no">■</span> Abstieg</div></div>`}
 /* Spiele */
 function Spiele(){
- const today=new Date().toISOString().slice(0,10),ms=sorted(),nx=ms.find(m=>!m.bye&&!played(m)&&m.date>=today);
+ const today=new Date().toISOString().slice(0,10),ms=liste(),nx=ms.find(m=>!m.bye&&!played(m)&&m.date>=today);
  const row=m=>{
   if(m.bye)return `<div class="gm f"><div class="gn">${m.sp||""}</div><div class="gi"><b>Spielfrei 🌴</b><small>${fd(m.date)}</small></div></div>`;
   const p=played(m),r=p?(+m.sa>+m.sb?"w":+m.sa<+m.sb?"l":"d"):(nx&&nx.id==m.id?"n":"");
-  const inp=!p&&m.date<=today&&canEd();
+  const inp=!p&&m.date<=today&&canEd()&&!T2();
   return `<div class="gm ${r}"><div class="gn" style="background:none;border:0;width:auto;height:auto">${av(m.opp,46)}</div>
  <div class="gi"><b>${esc(m.opp)}</b><div class="tg"><span class="ha ${m.home?"h":"a"}">${m.home?"🏠 Heim":"🚗 Auswärts"}</span>${m.sp?`<span class="tag" style="background:var(--bd);color:var(--tx)">Spieltag ${m.sp}</span>`:""}${m.type!="Liga"?`<span class="tag">🏆 ${m.type}${m.rd?" · "+m.rd:""}</span>`:""}${r=="n"?`<span class="tag">Nächstes Spiel</span>`:""}</div><small>${fd(m.date)}${m.time?" · "+esc(m.time):""}</small>${!p&&m.loc?`<small>${esc(m.loc)}</small>`:""}${m.chk?`<small>⚠️ aus der Hinrunde abgeleitet – bitte prüfen</small>`:""}</div>
  ${p?`<div class="gr"><span class="res ${r=="w"?"ok":r=="l"?"no":""}">${m.sa}:${m.sb}</span>${m.la!=null&&m.lb!=null?`<small>Legs ${m.la}:${m.lb}</small>`:""}</div>`:""}
- <div class="gb">${REPS[m.sp||m.id]?`<button class="b g ib" title="Spielbericht" onclick="rep('${m.id}')">📋</button>`:""}<button class="b g ib" title="Instagram-Bild" onclick="pic('${m.id}')">📸</button></div>
+ <div class="gb"${T2()?" hidden":""}>${REPS[m.sp||m.id]?`<button class="b g ib" title="Spielbericht" onclick="rep('${m.id}')">📋</button>`:""}<button class="b g ib" title="Instagram-Bild" onclick="pic('${m.id}')">📸</button></div>
  ${inp?`<div class="gx">Ergebnis: <input type="number" inputmode="numeric" min="0" max="12" onchange="setR('${m.id}','sa',this.value)"> : <input type="number" inputmode="numeric" min="0" max="12" onchange="setR('${m.id}','sb',this.value)"> Legs: <input type="number" inputmode="numeric" min="0" onchange="setR('${m.id}','la',this.value)"> : <input type="number" inputmode="numeric" min="0" onchange="setR('${m.id}','lb',this.value)"></div>`:""}</div>`};
- return `<div class="card" style="padding:10px 12px"><div class="mu" style="font-size:13px">Spieltag 1 bis ${Math.max(0,...ms.map(m=>m.sp||0))} · <span class="ok">■</span> Sieg · <span class="no">■</span> Niederlage · <span style="color:var(--ac)">■</span> nächstes Spiel · 📸 = Instagram-Bild</div></div>`+(ms.length?ms.map(row).join(""):`<div class="card mu">Noch keine Spiele angelegt.</div>`)}
+ return `${teamBtns()}<div class="card" style="padding:10px 12px"><div class="mu" style="font-size:13px">Spieltag 1 bis ${Math.max(0,...ms.map(m=>m.sp||0))} · <span class="ok">■</span> Sieg · <span class="no">■</span> Niederlage · <span style="color:var(--ac)">■</span> nächstes Spiel${T2()?" · Quelle: Badische Dart Liga, Stand "+esc(SP.stand):" · 📸 = Instagram-Bild"}</div></div>`+(ms.length?ms.map(row).join(""):`<div class="card mu">Noch keine Spiele angelegt.</div>`)}
 function addM(){const o=$("#no").value.trim();if(!o)return;S.matches.push({id:"m"+Date.now(),type:$("#nt").value,date:$("#nd").value,time:$("#nz").value,opp:o,home:$("#nh").value=="1",loc:$("#nl").value});save();draw()}
 function setR(id,f,v){const m=S.matches.find(x=>x.id==id);m[f]=v===""?null:+v;save();setTimeout(draw,50)}
 function delM(id){if(confirm("Spiel wirklich löschen?")){S.matches=S.matches.filter(m=>m.id!=id);save();draw()}}

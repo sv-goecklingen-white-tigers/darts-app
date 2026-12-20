@@ -1,0 +1,498 @@
+{
+ "stand": "20.12.2026, 07:25 Uhr",
+ "quelle": "https://www.badischedartliga.de/results/",
+ "teams": {
+  "1": {
+   "liga": "Bezirksoberliga 1",
+   "games": [
+    {
+     "sp": 1,
+     "date": "2026-09-11",
+     "time": "20:00",
+     "home": true,
+     "opp": "PSK Darts Team Blue",
+     "loc": "Vereinsheim (Kaiserberghalle) - Hauptstr. 114, 76831 Göcklingen",
+     "sa": 4,
+     "sb": 8,
+     "id": "267920"
+    },
+    {
+     "sp": 2,
+     "date": "2026-09-25",
+     "time": "20:00",
+     "home": false,
+     "opp": "DC Moskitos 1",
+     "loc": "Schützenhaus Haueneberstein - Waldstr. 30, 76532 Baden-Baden",
+     "sa": 5,
+     "sb": 7,
+     "id": "267924"
+    },
+    {
+     "sp": 3,
+     "date": "2026-10-09",
+     "time": "20:00",
+     "home": false,
+     "opp": "D.T.C.",
+     "loc": "Clubhaus - Am Sportplatz, 75334 Straubenhardt",
+     "sa": 8,
+     "sb": 4,
+     "id": "267928"
+    },
+    {
+     "sp": 4,
+     "date": "2026-10-23",
+     "time": "20:00",
+     "home": true,
+     "opp": "Taraxacuma 26er",
+     "loc": "Vereinsheim (Kaiserberghalle) - Hauptstr. 114, 76831 Göcklingen",
+     "sa": 6,
+     "sb": 6,
+     "id": "267932"
+    },
+    {
+     "sp": 5,
+     "date": "2026-11-06",
+     "time": "20:00",
+     "home": true,
+     "opp": "SPIELFREI",
+     "loc": "",
+     "bye": true
+    },
+    {
+     "sp": 6,
+     "date": "2026-11-20",
+     "time": "20:00",
+     "home": true,
+     "opp": "Teamplayers 1",
+     "loc": "Vereinsheim (Kaiserberghalle) - Hauptstr. 114, 76831 Göcklingen",
+     "sa": 2,
+     "sb": 10,
+     "id": "267942"
+    },
+    {
+     "sp": 7,
+     "date": "2026-12-04",
+     "time": "20:00",
+     "home": false,
+     "opp": "501 Jacky Darts I",
+     "loc": "501 Jacky Dart´s e.V. - Kirchstr. 58, 76771 Hördt",
+     "sa": 3,
+     "sb": 9,
+     "id": "267948"
+    },
+    {
+     "sp": 8,
+     "date": "2026-12-18",
+     "time": "20:00",
+     "home": true,
+     "opp": "TSV Etzenrot",
+     "loc": "Vereinsheim (Kaiserberghalle) - Hauptstr. 114, 76831 Göcklingen",
+     "sa": 10,
+     "sb": 2,
+     "id": "267954"
+    },
+    {
+     "sp": 9,
+     "date": "2027-01-22",
+     "time": "20:00",
+     "home": true,
+     "opp": "DC Irish 26 e. V. 1",
+     "loc": "Vereinsheim (Kaiserberghalle) - Hauptstr. 114, 76831 Göcklingen",
+     "id": "267960"
+    },
+    {
+     "sp": 10,
+     "date": "2027-02-05",
+     "time": "20:00",
+     "home": false,
+     "opp": "PSK Darts Team Blue",
+     "loc": "Eventhaus Karlsruhe UG - Ettlinger Allee 3, 76199 Karlsruhe",
+     "id": "267965"
+    },
+    {
+     "sp": 11,
+     "date": "2027-02-19",
+     "time": "20:00",
+     "home": true,
+     "opp": "DC Moskitos 1",
+     "loc": "Vereinsheim (Kaiserberghalle) - Hauptstr. 114, 76831 Göcklingen",
+     "id": "267969"
+    },
+    {
+     "sp": 12,
+     "date": "2027-03-19",
+     "time": "20:00",
+     "home": true,
+     "opp": "D.T.C.",
+     "loc": "Vereinsheim (Kaiserberghalle) - Hauptstr. 114, 76831 Göcklingen",
+     "id": "267973"
+    },
+    {
+     "sp": 13,
+     "date": "2027-04-02",
+     "time": "20:00",
+     "home": false,
+     "opp": "Taraxacuma 26er",
+     "loc": "Holzwurm - Rheinstr. 60, 76661 Philippsburg",
+     "id": "267977"
+    },
+    {
+     "sp": 14,
+     "date": "2027-04-16",
+     "time": "20:00",
+     "home": true,
+     "opp": "SPIELFREI",
+     "loc": "",
+     "bye": true
+    },
+    {
+     "sp": 15,
+     "date": "2027-04-30",
+     "time": "20:00",
+     "home": false,
+     "opp": "Teamplayers 1",
+     "loc": "Meeting Point Rheinstetten - Rheinaustr. 26, 76287 Rheinstetten",
+     "id": "267987"
+    },
+    {
+     "sp": 16,
+     "date": "2027-05-28",
+     "time": "20:00",
+     "home": true,
+     "opp": "501 Jacky Darts I",
+     "loc": "Vereinsheim (Kaiserberghalle) - Hauptstr. 114, 76831 Göcklingen",
+     "id": "267993"
+    },
+    {
+     "sp": 17,
+     "date": "2027-06-11",
+     "time": "20:00",
+     "home": false,
+     "opp": "TSV Etzenrot",
+     "loc": "Vereinsheim - Jahnstr. 32, 76337 Waldbronn",
+     "id": "267999"
+    },
+    {
+     "sp": 18,
+     "date": "2027-06-25",
+     "time": "20:00",
+     "home": false,
+     "opp": "DC Irish 26 e. V. 1",
+     "loc": "Schützenhaus Königsbach - Allmendäckerle 1, 75203 Königsbach-Stein",
+     "id": "268005"
+    }
+   ]
+  },
+  "2": {
+   "liga": "Kreisbezirksliga 1",
+   "games": [
+    {
+     "sp": 1,
+     "date": "2026-09-18",
+     "time": "20:00",
+     "home": false,
+     "opp": "Plumbata Romulus",
+     "loc": "Vereinsheim DC Flatliners (Bau 2) - Hardtstr. 37a, 76185 Karlsruhe",
+     "sa": 3,
+     "sb": 9,
+     "id": "268279"
+    },
+    {
+     "sp": 2,
+     "date": "2026-10-02",
+     "time": "20:00",
+     "home": true,
+     "opp": "501 Jacky Darts Studenten",
+     "loc": "Vereinsheim (Kaiserberghalle) - Hauptstr. 114, 76831 Göcklingen",
+     "sa": 7,
+     "sb": 5,
+     "id": "268283"
+    },
+    {
+     "sp": 3,
+     "date": "2026-10-30",
+     "time": "20:00",
+     "home": false,
+     "opp": "Taraxacuma Phönix",
+     "loc": "Holzwurm - Rheinstr. 60, 76661 Philippsburg",
+     "sa": 10,
+     "sb": 2,
+     "id": "268287"
+    },
+    {
+     "sp": 4,
+     "date": "2026-11-13",
+     "time": "20:00",
+     "home": true,
+     "opp": "Connect Betze Buwe",
+     "loc": "Vereinsheim (Kaiserberghalle) - Hauptstr. 114, 76831 Göcklingen",
+     "sa": 2,
+     "sb": 10,
+     "id": "268293"
+    },
+    {
+     "sp": 5,
+     "date": "2026-11-27",
+     "time": "20:00",
+     "home": false,
+     "opp": "Connect Panthers",
+     "loc": "Bistro Connect - Langgasse 30a, 67459 Böhl-Iggelheim",
+     "sa": 4,
+     "sb": 8,
+     "id": "268299"
+    },
+    {
+     "sp": 6,
+     "date": "2026-12-11",
+     "time": "20:00",
+     "home": false,
+     "opp": "501 Jacky Darts III",
+     "loc": "501 Jacky Dart´s e.V. - Kirchstr. 58, 76771 Hördt",
+     "sa": 6,
+     "sb": 6,
+     "id": "268305"
+    },
+    {
+     "sp": 7,
+     "date": "2027-01-15",
+     "time": "20:00",
+     "home": true,
+     "opp": "1. DC Wau-Wau Rußheim",
+     "loc": "Vereinsheim (Kaiserberghalle) - Hauptstr. 114, 76831 Göcklingen",
+     "id": "268311"
+    },
+    {
+     "sp": 8,
+     "date": "2027-01-29",
+     "time": "20:00",
+     "home": true,
+     "opp": "Wild Hogs Oberotterbach II",
+     "loc": "Vereinsheim (Kaiserberghalle) - Hauptstr. 114, 76831 Göcklingen",
+     "id": "268316"
+    },
+    {
+     "sp": 9,
+     "date": "2027-02-12",
+     "time": "20:00",
+     "home": false,
+     "opp": "Connect Pälzer Klobber",
+     "loc": "Bistro Connect - Langgasse 30a, 67459 Böhl-Iggelheim",
+     "id": "268320"
+    },
+    {
+     "sp": 10,
+     "date": "2027-02-26",
+     "time": "20:00",
+     "home": true,
+     "opp": "Plumbata Romulus",
+     "loc": "Vereinsheim (Kaiserberghalle) - Hauptstr. 114, 76831 Göcklingen",
+     "id": "268324"
+    },
+    {
+     "sp": 11,
+     "date": "2027-03-12",
+     "time": "20:00",
+     "home": false,
+     "opp": "501 Jacky Darts Studenten",
+     "loc": "501 Jacky Dart´s e.V. - Kirchstr. 58, 76771 Hördt",
+     "id": "268328"
+    },
+    {
+     "sp": 12,
+     "date": "2027-03-25",
+     "time": "20:00",
+     "home": true,
+     "opp": "Taraxacuma Phönix",
+     "loc": "Vereinsheim (Kaiserberghalle) - Hauptstr. 114, 76831 Göcklingen",
+     "id": "268332"
+    },
+    {
+     "sp": 13,
+     "date": "2027-04-09",
+     "time": "20:00",
+     "home": false,
+     "opp": "Connect Betze Buwe",
+     "loc": "Bistro Connect - Langgasse 30a, 67459 Böhl-Iggelheim",
+     "id": "268338"
+    },
+    {
+     "sp": 14,
+     "date": "2027-04-23",
+     "time": "20:00",
+     "home": true,
+     "opp": "Connect Panthers",
+     "loc": "Vereinsheim (Kaiserberghalle) - Hauptstr. 114, 76831 Göcklingen",
+     "id": "268344"
+    },
+    {
+     "sp": 15,
+     "date": "2027-05-07",
+     "time": "20:00",
+     "home": true,
+     "opp": "501 Jacky Darts III",
+     "loc": "Vereinsheim (Kaiserberghalle) - Hauptstr. 114, 76831 Göcklingen",
+     "id": "268350"
+    },
+    {
+     "sp": 16,
+     "date": "2027-05-21",
+     "time": "20:00",
+     "home": false,
+     "opp": "1. DC Wau-Wau Rußheim",
+     "loc": "Vereinsheim SHV - Am Sportplatz 6, 76706 Dettenheim",
+     "id": "268356"
+    },
+    {
+     "sp": 17,
+     "date": "2027-06-04",
+     "time": "20:00",
+     "home": false,
+     "opp": "Wild Hogs Oberotterbach II",
+     "loc": "Schützenhalle Oberotterbach - Oberdorfstr. 74, 76889 Oberotterbach",
+     "id": "268361"
+    },
+    {
+     "sp": 18,
+     "date": "2027-07-02",
+     "time": "20:00",
+     "home": true,
+     "opp": "Connect Pälzer Klobber",
+     "loc": "Vereinsheim (Kaiserberghalle) - Hauptstr. 114, 76831 Göcklingen",
+     "id": "268365"
+    }
+   ],
+   "rows": [
+    {
+     "pl": 1,
+     "team": "Connect Pälzer Klobber",
+     "sp": 6,
+     "g": 5,
+     "u": 1,
+     "v": 0,
+     "sets": "54:18",
+     "legs": "151:88",
+     "pkt": 11,
+     "str": "",
+     "zone": "auf"
+    },
+    {
+     "pl": 2,
+     "team": "501 Jacky Darts III",
+     "sp": 6,
+     "g": 4,
+     "u": 1,
+     "v": 1,
+     "sets": "39:33",
+     "legs": "155:138",
+     "pkt": 9,
+     "str": "",
+     "zone": ""
+    },
+    {
+     "pl": 3,
+     "team": "Plumbata Romulus",
+     "sp": 6,
+     "g": 3,
+     "u": 1,
+     "v": 2,
+     "sets": "41:31",
+     "legs": "151:134",
+     "pkt": 7,
+     "str": "",
+     "zone": ""
+    },
+    {
+     "pl": 4,
+     "team": "Connect Panthers",
+     "sp": 6,
+     "g": 2,
+     "u": 2,
+     "v": 2,
+     "sets": "34:38",
+     "legs": "139:159",
+     "pkt": 6,
+     "str": "",
+     "zone": ""
+    },
+    {
+     "pl": 5,
+     "team": "1. DC Wau-Wau Rußheim",
+     "sp": 6,
+     "g": 3,
+     "u": 1,
+     "v": 2,
+     "sets": "36:36",
+     "legs": "129:93",
+     "pkt": 5,
+     "str": "2",
+     "zone": ""
+    },
+    {
+     "pl": 6,
+     "team": "Connect Betze Buwe",
+     "sp": 6,
+     "g": 2,
+     "u": 1,
+     "v": 3,
+     "sets": "35:37",
+     "legs": "146:147",
+     "pkt": 5,
+     "str": "",
+     "zone": ""
+    },
+    {
+     "pl": 7,
+     "team": "SV Göcklingen White Tigers 2",
+     "sp": 6,
+     "g": 2,
+     "u": 1,
+     "v": 3,
+     "sets": "32:40",
+     "legs": "130:158",
+     "pkt": 5,
+     "str": "",
+     "zone": ""
+    },
+    {
+     "pl": 8,
+     "team": "501 Jacky Darts Studenten",
+     "sp": 6,
+     "g": 2,
+     "u": 0,
+     "v": 4,
+     "sets": "35:37",
+     "legs": "142:150",
+     "pkt": 4,
+     "str": "",
+     "zone": ""
+    },
+    {
+     "pl": 9,
+     "team": "Taraxacuma Phönix",
+     "sp": 6,
+     "g": 1,
+     "u": 1,
+     "v": 4,
+     "sets": "28:44",
+     "legs": "124:157",
+     "pkt": 3,
+     "str": "",
+     "zone": "ab"
+    },
+    {
+     "pl": 10,
+     "team": "Wild Hogs Oberotterbach II",
+     "sp": 6,
+     "g": 1,
+     "u": 1,
+     "v": 4,
+     "sets": "26:46",
+     "legs": "125:168",
+     "pkt": 3,
+     "str": "",
+     "zone": "ab"
+    }
+   ]
+  }
+ }
+}

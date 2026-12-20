@@ -159,29 +159,79 @@ nav button:not(.on):hover,button.g:hover{border-color:var(--ac)}button.b:not(.g)
 .psm{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;margin:-4px 0 6px}.psm select{min-height:36px;padding:4px 8px;font-size:14px;flex:0 1 220px}
 .pp{display:flex;align-items:center;gap:16px}.pp .ring{width:96px;height:96px}.pp .ring b{font-size:20px}
 .pl-a{color:inherit;text-decoration:none;border-bottom:1px dashed var(--mu)}.ptab td,.ptab th{text-align:center}.ptab td:first-child{text-align:left}
-/* Turnierplaner */
-.tumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:6px 0}
-.tumb{text-align:left;background:var(--bg);color:var(--tx);border:2px solid var(--bd);border-radius:var(--r2);padding:10px 12px;cursor:pointer;font:inherit}
-.tumb.on{border-color:var(--ac);background:rgba(240,138,36,.12)}.tumb b{display:block;font:700 17px var(--disp)}.tumb small{color:var(--mu)}
-.tupk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:6px 0}
-.tupk label{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--bd);border-radius:var(--r2);background:var(--bg);font-size:14px;cursor:pointer}
-.tub{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x proximity}
-.tuc{flex:0 0 220px;display:flex;flex-direction:column;gap:8px;scroll-snap-align:start}
-.tuhd{display:flex;flex-direction:column;align-items:center;gap:4px}.tucs{flex:1;display:flex;flex-direction:column;gap:8px;justify-content:space-around}
-.tuh{font:700 14px var(--disp);color:var(--mu);text-transform:uppercase;letter-spacing:.6px;text-align:center}
-.tum{background:var(--card);border:1px solid var(--bd);border-radius:var(--r2);overflow:hidden;box-shadow:var(--sh)}
-.tup{display:flex;align-items:center;gap:6px;padding:4px 8px;min-height:42px}.tup+.tup{border-top:1px solid var(--bd)}
-.tup span{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px}.tup input{width:54px;min-height:34px;padding:4px;text-align:center}
-.tuw{background:rgba(31,138,76,.2)}.tuw span{font-weight:700}.tul span{color:var(--mu)}
-.tuch{text-align:center;border-color:var(--ac);background:linear-gradient(180deg,rgba(240,138,36,.22),var(--card))}.tuch b{display:block;font:800 30px/1.2 var(--disp)}
-.tusel{min-height:32px;padding:2px 8px;font-size:13px;text-align:center;border-radius:999px;border-color:var(--ac);color:var(--ac);background:transparent;font-weight:600;align-self:center}
-.tuhr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
 .igr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:10px;margin:6px 0}
 .igr label{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}.igr small{color:var(--mu);font-size:13px;text-align:center;overflow-wrap:anywhere}
 .igr input{width:100%;max-width:120px;min-height:56px;text-align:center;font:700 30px var(--disp)}.igr>b{font:800 30px var(--disp);padding-bottom:10px}
-.tuw2{overflow-x:auto;padding:2px 2px 12px;margin:0 -2px}.tuth{position:relative;height:66px}.tuth>div{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;gap:4px}
-.tut{position:absolute;width:200px}.tusvg{position:absolute;inset:0;fill:none;stroke:var(--mu);stroke-width:2;opacity:.6}
-.tubye{opacity:.55}.tupv{border-style:dashed;opacity:.85}.tupv span{font-style:italic}.tuv{gap:8px}.tuv .b{min-height:38px;padding:4px 12px}
+/* Turnierplaner: eigene dunkle Bühne in Dartboard-Farben (Sisal, Rot, Grün), Leisten wie bei einer TV-Übertragung */
+.tw,.tx,.tz{--bg:#1d2023;--card:#23272b;--tx:#f3ecdc;--mu:#a5a194;--bd:#383d42;--si:#e9dfc7;--rd:#c8372d;--gn:#1f8250;color:var(--tx);color-scheme:dark}
+.tw{background:#131517;border:1px solid #2b2f33;border-radius:var(--r);margin:var(--gap) 0;overflow:hidden}
+.twh{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:18px 16px 14px}
+.twh h2{font:800 34px/1 var(--disp);letter-spacing:.2px;text-transform:uppercase;margin:0 0 6px;overflow-wrap:anywhere}.twh>div{min-width:0}
+.twe{flex:none;min-height:44px;background:transparent;border:1px solid var(--rd);color:#ff9d93;font:700 16px var(--disp);padding:0 14px;border-radius:4px;cursor:pointer}.twe:hover{background:var(--rd);color:#fff}
+.twr{display:flex;gap:2px;height:10px;background:#000;padding:2px 0}.twr i{flex:1;background:#33383c}.twr i.on:nth-child(odd){background:var(--rd)}.twr i.on:nth-child(even){background:var(--gn)}
+.twp{display:flex;justify-content:space-between;gap:8px;padding:6px 16px 0;font-size:13px;color:var(--mu)}
+.twt{display:flex;border-bottom:1px solid var(--bd);margin-top:8px;padding:0 8px}
+.twt button{flex:1;background:none;border:0;border-bottom:4px solid transparent;color:var(--mu);font:700 18px var(--disp);min-height:48px;padding:0 4px;cursor:pointer}.twt button.on{color:var(--tx);border-color:var(--ac)}
+.twb{padding:16px}.twb h3{font:700 20px/1.1 var(--disp);margin:24px 0 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.twb h3:first-child,.twl>div>h3:first-child{margin-top:0}
+.twl{display:grid;gap:20px}@media(min-width:860px){.twl{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px}.twt button{flex:0 0 130px}}
+.twg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+/* Board: laufendes Spiel groß */
+.tbd{background:var(--card);border-radius:4px;overflow:hidden;margin-bottom:14px}
+.tbd .h{display:flex;justify-content:space-between;gap:8px;align-items:center;background:var(--si);color:#17191b;padding:6px 12px;font:700 16px var(--disp)}.tbd .h span:last-child{font-weight:600}
+.tbd .p{display:flex;align-items:stretch;min-height:60px;border-bottom:1px solid #131517}.tbd .p span{flex:1;min-width:0;padding:10px 12px;font:800 28px/1.05 var(--disp);overflow-wrap:anywhere;align-self:center}
+.tbd .p b{flex:0 0 64px;display:flex;align-items:center;justify-content:center;font:800 36px/1 var(--disp);background:var(--rd);color:#fff;font-variant-numeric:tabular-nums}.tbd .p+.p b{background:var(--gn)}
+.tbd .a{display:flex;gap:8px;padding:12px}.tbt{flex:2;min-height:48px;border:0;border-radius:4px;background:var(--ac);color:#17191b;font:700 18px var(--disp);padding:0 14px;cursor:pointer}.tbt.s{flex:1;background:transparent;color:var(--tx);border:1px solid #5a6067}.tbt:disabled{opacity:.35;cursor:default}
+.tbd.leer{padding:18px 14px;color:var(--mu);border:1px dashed var(--bd);background:none}
+/* Spielkarte in Plan und Baum */
+.tm{display:block;width:100%;padding:0;text-align:left;font:inherit;color:inherit;background:var(--card);border:0;border-left:4px solid #454b51;border-radius:3px;overflow:hidden;position:relative}
+button.tm{cursor:pointer}button.tm:hover{background:#2c3136}.tm.auf{border-left-color:var(--ac)}.tm.pv{opacity:.65}
+.tm>span{display:flex;align-items:center;min-height:38px}.tm>span+span{border-top:1px solid #131517}
+.tm em{flex:1;min-width:0;font-style:normal;font-size:15px;line-height:1.15;padding:4px 10px;overflow-wrap:anywhere}.tm b{flex:0 0 36px;align-self:stretch;display:flex;align-items:center;justify-content:center;font:700 20px var(--disp);color:var(--mu)}
+.tm .w em{font-weight:700}.tm .w b{background:var(--si);color:#17191b}.tm .l em,.tm .o em{color:var(--mu)}
+.tml{display:block;font-size:12px;color:var(--mu);margin:0 0 3px}
+.tusel{min-height:34px;padding:2px 8px;font-size:14px;border-radius:4px;background:var(--bg);color:var(--ac);font-weight:600}
+.tuw2{overflow-x:auto;padding:0 0 12px}.tuth{position:relative;height:66px}.tuth>div{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;gap:4px;font:700 17px var(--disp)}
+.tut{position:absolute;width:200px}.tut .tm em{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tusvg{position:absolute;inset:0;fill:none;stroke:#4a5056;stroke-width:2}.tusvg .on{stroke:var(--si)}
+.tta{width:100%;font-size:15px}.tta th{font-size:12px;color:var(--mu);font-weight:600}.tta td,.tta th{padding:9px 5px;border-bottom:1px solid var(--bd);text-align:center}.tta .n{text-align:left;width:60%;overflow-wrap:anywhere}.tta .n small{display:block;color:var(--mu)}
+.tta td:first-child{font:800 20px var(--disp);width:34px}.tta .q td:first-child{box-shadow:inset 4px 0 var(--gn)}.tta .r1 td{background:var(--si);color:#17191b}.tta .r1 small{color:#55503f!important}
+.tsi{display:flex;align-items:stretch;background:var(--si);color:#17191b;border-radius:4px;overflow:hidden;margin-bottom:18px;flex-wrap:wrap}.tsi>div{flex:1 1 200px;padding:12px 16px}.tsi small{display:block;font-size:13px}.tsi b{font:800 34px/1 var(--disp);text-transform:uppercase;overflow-wrap:anywhere}.tsi button{flex:0 1 auto;border:0;background:var(--rd);color:#fff;font:700 17px var(--disp);padding:12px 18px;min-height:48px;cursor:pointer}
+/* Planung */
+.tsg{display:flex;flex-wrap:wrap;gap:6px}.tsg button,.tnp label{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:4px;min-height:44px;padding:6px 14px;font:600 16px var(--disp);cursor:pointer}.tsg button.on{background:var(--si);color:#17191b;border-color:var(--si)}
+.tsm{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}.tsm button{text-align:left;border:0;border-left:5px solid #454b51;background:var(--bg);color:var(--tx);border-radius:3px;padding:12px;cursor:pointer;font:inherit}.tsm b{display:block;font:700 20px var(--disp)}.tsm small{color:var(--mu)}.tsm .on{border-left-color:var(--ac);background:#2c3136}
+.tnp{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.tnp label{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:17px;color:var(--mu)}.tnp input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.tnp label:has(input:checked){background:var(--si);color:#17191b;border-color:var(--si)}.tnp label:has(input:focus-visible){outline:2px solid var(--ac);outline-offset:2px}.tnp .gux{color:inherit;min-width:32px;min-height:32px;padding:0}
+.tgo{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#0b0c0d;padding:14px 16px}.tgo p{flex:1 1 200px;margin:0;font-size:14px;color:var(--mu)}.tgo p b{display:block;color:var(--tx);font:700 20px var(--disp)}.tgo .tbt{flex:1 1 200px;min-height:54px;font-size:21px}
+.tar{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-top:1px solid var(--bd);padding:12px 0;cursor:pointer;min-height:56px}.tar div{flex:1;min-width:0}.tar b{display:block;font:700 19px var(--disp)}.tar small{color:var(--mu)}.tar>span{font:700 17px var(--disp);color:var(--ac);text-align:right}
+/* Einblendungen */
+.tx{position:fixed;inset:0;z-index:70;background:rgba(6,7,8,.8);display:flex;align-items:flex-end;justify-content:center}
+.txs{width:100%;max-width:560px;max-height:94dvh;overflow:auto;background:#16191b;border-top:5px solid var(--ac);padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px))}@media(min-width:700px){.tx{align-items:center}}
+.txh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.txh b{font:800 24px/1.1 var(--disp)}.txx{flex:none;width:44px;height:44px;background:none;border:0;color:var(--tx);font-size:22px;cursor:pointer}
+.txl{display:grid;grid-template-columns:1fr 1fr;gap:8px}.txl>div{display:flex;flex-direction:column;gap:8px;min-width:0}
+.txk{border:0;border-radius:4px;background:var(--rd);color:#fff;padding:12px 8px;cursor:pointer;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}.txl>div+div .txk{background:var(--gn)}
+.txk span{font:700 20px/1.1 var(--disp);overflow-wrap:anywhere}.txk b{font:800 68px/1 var(--disp);font-variant-numeric:tabular-nums}.txk small{font:500 13px "Barlow",system-ui,sans-serif}
+.txc{display:flex;flex-wrap:wrap;gap:6px}.txc button{flex:1 1 52px;min-height:46px;border:1px solid var(--bd);border-radius:4px;background:var(--bg);color:var(--tx);font:700 20px var(--disp);cursor:pointer;font-variant-numeric:tabular-nums}.txc button.on{background:var(--si);color:#17191b}
+.txa{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.txa .tbt{flex:1 1 130px}.txn{font-size:13px;color:var(--mu);margin:12px 0 6px}
+.tz{position:fixed;z-index:65;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;max-width:620px;margin:auto;background:#0b0c0d;box-shadow:0 8px 30px rgba(0,0,0,.5);align-items:stretch}
+.tz>b{flex:none;display:flex;align-items:center;background:var(--rd);color:#fff;font:800 32px var(--disp);padding:0 16px}.tz>div{flex:1;min-width:0;padding:10px 14px}.tz strong{display:block;font:800 22px/1.1 var(--disp);overflow-wrap:anywhere}.tz small{color:var(--mu);font-size:13px}.tz button{border:0;background:#2c3136;color:var(--tx);font:700 15px var(--disp);padding:0 14px;min-width:48px;cursor:pointer}
+/* Ansage: zwei Hälften in Rot und Grün */
+.tan{background:#0b0c0d;display:grid;grid-template-columns:100%;justify-content:stretch;grid-template-rows:1fr auto 1fr;cursor:pointer;align-items:stretch}.tan>div{display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font:800 clamp(46px,11vw,130px)/.95 var(--disp);text-transform:uppercase;color:#fff;overflow-wrap:anywhere}
+.tan .x{background:var(--rd)}.tan .y{background:var(--gn)}.tan .v{background:var(--si);color:#17191b;font-size:clamp(22px,4vw,40px);padding:14px;gap:8px 24px;flex-wrap:wrap}.tan .v span+span{font-weight:600}
+/* Auslosung */
+.tlo{background:#0f1113;flex-direction:column;align-items:center;justify-content:flex-start;overflow:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 16px 24px}.tlo h2{font:800 46px/1 var(--disp);text-transform:uppercase;margin:0 0 4px}.tlo>p{margin:0 0 20px;color:var(--mu);text-align:center}
+.tlg{width:100%;max-width:900px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-bottom:20px}.tlk{background:#202428}.tlk small{display:block;background:#000;color:var(--mu);padding:4px 12px;font-size:13px}.tlk span{display:flex;align-items:center;min-height:50px;padding:6px 12px;font:700 25px/1.05 var(--disp);color:#596067;border-top:1px solid #0f1113;overflow-wrap:anywhere}.tlk span.d{background:var(--si);color:#17191b}.tlk span.ro{color:var(--ac)}.tlo .tbt{flex:none;min-width:220px}
+/* Siegerehrung */
+.tch{background:#0b0c0d;overflow:hidden auto;align-items:center;flex-direction:column}.tch>svg{position:absolute;width:max(120vmin,720px);height:max(120vmin,720px);left:50%;top:50%;margin:calc(max(120vmin,720px)/-2) 0 0 calc(max(120vmin,720px)/-2);opacity:.5}
+.tcb{position:relative;width:100%;margin:auto}.tcn{background:var(--si);color:#17191b;text-align:center;padding:22px 16px 24px;border-block:8px solid var(--rd)}.tcn small{display:block;font:700 24px/1.1 var(--disp)}.tcn b{display:block;font:800 clamp(54px,12vw,140px)/.92 var(--disp);text-transform:uppercase;overflow-wrap:anywhere;margin:8px 0}
+.tcp{display:flex;justify-content:center;background:#0b0c0d;flex-wrap:wrap}.tcp div{padding:12px 24px;font:700 24px/1.1 var(--disp);text-align:center}.tcp small{display:block;font-size:15px;color:var(--mu)}.tcb .txa{justify-content:center;padding:0 16px}.tcb .txa .tbt{flex:0 1 260px;background-color:var(--ac)}.tcb .txa .tbt.s{background:#0b0c0d}
+@media(max-width:480px){.twh{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:16px 12px 12px}.twh>div{display:contents}.twh h2{grid-column:1/-1;margin:0}.twb{padding:14px 12px}.twh h2{font-size:28px}.twe{font-size:15px;padding:0 10px}.twt{padding:0}.twt button{font-size:17px}.tbd .p span{font-size:25px}.tz{left:8px;right:8px}.tz strong{font-size:19px}}
+@media(prefers-reduced-motion:no-preference){
+@keyframes t-l{from{transform:translateX(-103%)}}@keyframes t-r{from{transform:translateX(103%)}}@keyframes t-u{from{transform:translateY(100%)}}@keyframes t-w{from{clip-path:inset(0 100% 0 0)}}@keyframes t-o{from{opacity:0}}@keyframes t-sp{to{transform:rotate(360deg)}}
+@keyframes t-z{0%{transform:scale(1.5);opacity:0}70%{transform:scale(.98);opacity:1}}@keyframes t-d{from{stroke-dashoffset:1}}@keyframes t-n{0%{background:var(--ac);color:#17191b}60%{background:var(--ac);color:#17191b}}
+.tx{animation:t-o .18s}.txs{animation:t-u .28s cubic-bezier(.2,.8,.2,1)}.tz{animation:t-w .45s cubic-bezier(.2,.8,.2,1)}.tz>div{animation:t-l .4s .12s cubic-bezier(.2,.8,.2,1) backwards}.tz>div,.tz{overflow:hidden}
+.tan .x{animation:t-l .5s cubic-bezier(.2,.8,.2,1)}.tan .y{animation:t-r .5s cubic-bezier(.2,.8,.2,1)}.tan .v{animation:t-w .4s .4s cubic-bezier(.2,.8,.2,1) backwards}
+.tlk span.d{animation:t-w .28s cubic-bezier(.2,.8,.2,1)}
+.tch>svg{animation:t-sp 90s linear infinite}.tcn{animation:t-w .6s .25s cubic-bezier(.2,.8,.2,1) backwards}.tcn b{animation:t-z .5s .75s cubic-bezier(.2,.8,.2,1) backwards}.tcp div{animation:t-o .5s 1.4s backwards}.tcp div+div{animation-delay:1.7s}.tcb .txa{animation:t-o .4s 2.1s backwards}
+.twi .tm,.twi .tbd,.twi .tta tr{animation:t-w .4s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*35ms)}
+.tusvg .go{stroke-dasharray:1;animation:t-d .7s cubic-bezier(.3,.7,.3,1)}.tm .w.hit b,.tm .neu,.tbd .neu{animation:t-n 1.6s .2s backwards}.twr i.neu{animation:t-z .5s backwards}}
 /* Trainingskarten */
 .tkp{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.tkp label{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--bd);border-radius:999px;background:var(--bg);font-size:14px;cursor:pointer}
 .tkp label.on{border-color:var(--ac);background:rgba(240,138,36,.14)}.tkp input{width:18px;height:18px}
@@ -200,7 +250,6 @@ nav button:not(.on):hover,button.g:hover{border-color:var(--ac)}button.b:not(.g)
 .tki details{margin-left:38px}.tki summary{cursor:pointer;font-size:13px;color:var(--ac);list-style:none}.tki .tko{color:var(--tx);font-size:14px;margin:4px 0 6px}
 .tkp label.gu{border-style:dashed}.gux{background:none;border:0;color:var(--mu);font-size:14px;padding:0 0 0 4px;cursor:pointer;min-height:0}
 .guf input{flex:1 1 180px}
-.tug{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
 /* Nächstes Spiel: Buttons, Startseite zweispaltig am PC, Fußzeile */
 .mh-bt{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 .mh-bt a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;text-decoration:none;font-size:14px;font-weight:600;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px}
@@ -250,7 +299,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const fd=d=>d?new Date(d+"T12:00").toLocaleDateString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"}):"";
 const setStatus=t=>$("#st").textContent=t;
 let tm;function save(){clearTimeout(tm);tm=setTimeout(async()=>{try{if(db){await db.doc("team/state").set({json:JSON.stringify(S)});setStatus("Gespeichert ✓")}}catch(e){setStatus("Speichern nicht möglich")}},400)}
-const SEITE="21.11.2026, 10:00 Uhr";
+const SEITE="20.12.2026, 07:12 Uhr";
 async function init(){
  dl={async save({filename,data}){const f=new File([data],filename,{type:data.type});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name=="AbortError")return}}const u=URL.createObjectURL(data),a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
  try{const r=await fetch("daten.json?v="+Date.now());if(!r.ok)throw 0;const j=await r.json();S={players:j.players||[],matches:j.matches||[]};IMGS=j.imgs||{};REPS=j.reps||{};LOGOS=j.logos||{};setStatus("Spieldaten vom "+(j.stand||"–"))}catch(e){setStatus("Daten konnten nicht geladen werden (daten.json fehlt?)")}
@@ -474,88 +523,183 @@ function tGrp(){return TU.groups.map((g,gi)=>{const ms=tRR(g).map(([a,b],k)=>tuM
  ms.forEach(m=>{if(!m.r)return;const A=st.find(x=>x.n==m.a),B=st.find(x=>x.n==m.b);A.sp++;B.sp++;A.lp+=m.r.sa;A.lm+=m.r.sb;B.lp+=m.r.sb;B.lm+=m.r.sa;(m.W==m.a?A:B).s++});
  const dir=(x,y)=>{const m=ms.find(m=>m.r&&[m.a,m.b].includes(x)&&[m.a,m.b].includes(y));return m?(m.W==x?-1:1):0};
  st.sort((x,y)=>y.s-x.s||(y.lp-y.lm)-(x.lp-x.lm)||y.lp-x.lp||dir(x.n,y.n));return{ms,st,done:ms.every(m=>m.r)}})}
-const tuRound=(n,last)=>n==1?(last||"Finale"):n==2?"Halbfinale":n==4?"Viertelfinale":n==8?"Achtelfinale":"Runde";
-// TUP merkt sich halb ausgefüllte Ergebnisse (erst eine Zahl eingetragen), damit sie beim Neuzeichnen nicht verschwinden
-const TUP={};
-function tuCard(m,pv){TUM[m.id]=m;const ed=!pv&&m.a&&m.b&&m.a!=BYE&&m.b!=BYE,r=TU.res[m.id],ok=r&&r[0]==m.a&&r[1]==m.b,p=TUP[m.id];
- const pl=(n,k)=>{const win=m.r&&m.W==n&&n!=BYE,i=k=="a"?0:1;return `<div class="tup ${win?"tuw":m.r?"tul":""}"><span>${n==null?'<i class="mu">offen</i>':n==BYE?'<i class="mu">Freilos</i>':esc(n)}</span>${ed?`<input id="tu${k}_${m.id}" type="number" inputmode="numeric" min="0" max="99" aria-label="Legs ${esc(n)}" value="${ok?r[2+i]:p?p[i]:""}" onchange="tuSet('${m.id}')">`:""}</div>`};
- return `<div class="tum${pv?" tupv":""}">${pl(m.a,"a")}${pl(m.b,"b")}</div>`}
-const tuRedraw=()=>{const S2=".tub,.tuw2",sl=[...document.querySelectorAll(S2)].map(e=>e.scrollLeft);draw();document.querySelectorAll(S2).forEach((e,i)=>e.scrollLeft=sl[i]||0)};
+const tuRound=(n,last)=>n==1?(last||"Finale"):n==2?"Halbfinale":n==4?"Viertelfinale":n==8?"Achtelfinale":"Runde der "+2*n;
+/* Anzeige des Turniers. TUT = Reiter, TUA = Nummer des geöffneten Archiv-Turniers, TUX = offenes Ergebnis-Fenster.
+   TUF und TUI gelten nur für genau ein Neuzeichnen, damit Animationen nicht bei jeder Eingabe neu starten. */
+let TUT="live",TUA=null,TUX=null,TUF=null,TUI=false,TUZ=null,TUL=null,TH=[];try{TH=JSON.parse(localStorage.getItem("wt-turnier-archiv")||"[]")}catch(e){}
+const tuHSave=()=>{try{localStorage.setItem("wt-turnier-archiv",JSON.stringify(TH));return true}catch(e){return false}};
+const TUN={ko:"K.O.-System",dko:"Doppel-K.O.",grp:"Gruppen + K.O."},tuReal=m=>m.a!==BYE&&m.b!==BYE,tuAB=i=>String.fromCharCode(65+i);
+const tuRedraw=()=>{const sl=[...document.querySelectorAll(".tuw2")].map(e=>e.scrollLeft);draw();document.querySelectorAll(".tuw2").forEach((e,i)=>e.scrollLeft=sl[i]||0)};
 /* Legs pro Runde: TU.legs ist der Standard, TU.rl[Runde] überschreibt ihn und lässt sich jederzeit ändern */
 const tuLegs=k=>TU.rl&&TU.rl[k]||TU.legs;
-const tuBoSel=k=>`<select class="tusel" aria-label="Spielmodus dieser Runde" onchange="tuBo('${k}',this.value)">${[1,3,5,7,9,11,13].map(n=>`<option value="${n}" ${tuLegs(k)==n?"selected":""}>Best of ${n}</option>`).join("")}</select>`;
+const tuBoSel=(k,fn)=>TUA!=null?`<span class="mu" style="font:600 14px var(--disp)">Best of ${tuLegs(k)}</span>`:`<select class="tusel" aria-label="Spielmodus dieser Runde" onchange="${fn||"tuBo"}('${k}',this.value)">${[1,3,5,7,9,11,13].map(n=>`<option value="${n}" ${tuLegs(k)==n?"selected":""}>Best of ${n}</option>`).join("")}</select>`;
 function tuBo(k,v){TU.rl=TU.rl||{};TU.rl[k]=+v;tuSave();tuRedraw()}
-const tuCol=(t,ms,note,k)=>{const v=ms.filter(m=>m.a!==BYE&&m.b!==BYE);v.forEach(m=>m.k=k);return v.length||note?`<div class="tuc"><div class="tuhd"><div class="tuh">${t}</div>${k?tuBoSel(k):""}</div><div class="tucs">${v.map(m=>tuCard(m)).join("")}${note||""}</div></div>`:""};
-const tuFrei=R=>{const f=R[0].filter(m=>m.a==BYE||m.b==BYE).map(m=>m.a==BYE?m.b:m.a).filter(x=>x&&x!=BYE);return f.length?`<div class="mu" style="font-size:12px;text-align:center">Freilos: ${f.map(esc).join(", ")}</div>`:""};
+/* Reihenfolge der K.-o.-Teilnehmer aus den Gruppen. Bei 3 Gruppen würden sonst Erster und Zweiter derselben Gruppe sofort wieder aufeinandertreffen. */
+function tuQual(G,f){const Q=[];for(let p=0;p<TU.adv;p++){const row=G.map((g,i)=>g.st[p]?f(g,p,i):null);if(p==1&&G.length==3&&TU.v>=2)row.reverse();Q.push(...row.filter(x=>x!=null))}return Q}
+/* Alles, was die Ansichten brauchen: trees (Turnierbäume), plan (Runden in Spielreihenfolge), ms (alle echten Spiele), rank, ch */
+function tuData(){TUM={};const D={trees:[],plan:[],ch:null,G:null,pv:false};let total=null;
+ const rd=R=>R.map(ms=>({t:tuRound(ms.length),ms,k:"K"+ms.length})),P={};TU.players.forEach(n=>P[n]={n,sp:0,s:0,lp:0,lm:0,d:1e4,l:"noch dabei"});
+ const raus=(rs,i0)=>rs.forEach((r,i)=>r.ms.forEach(m=>{if(m.r&&tuReal(m)&&P[m.L]){P[m.L].d=100+(i+i0)*10;P[m.L].l=r.t}}));
+ if(TU.mode=="ko"){const R=tKO(TU.players,"W"),rs=rd(R);D.ch=R[R.length-1][0].W;D.trees=[{h:"",rs,frei:R}];raus(rs,0);D.plan=[...rs];
+  if(TU.third&&R.length>1){const p=tuM("P3",R[R.length-2][0].L,R[R.length-2][1].L);if(tuReal(p)){D.p3={t:"Spiel um Platz 3",ms:[p],k:"P3"};D.plan.splice(-1,0,D.p3);if(p.r){const b=100+(R.length-2)*10;P[p.W].d=b+2;P[p.W].l="Platz 3";P[p.L].d=b+1;P[p.L].l="Platz 4"}}}}
+ if(TU.mode=="dko"){const X=tDKO(TU.players);D.ch=X.ch;let c=0;const W=X.W.map((ms,i)=>({t:i==X.W.length-1?"Finale Gewinnerrunde":"Gewinnerrunde "+(i+1),s:i==X.W.length-1?"Finale Gewinner":"Runde "+(i+1),ms,k:"W"+(i+1)})),
+   L=X.LB.map(ms=>ms.some(tuReal)?{t:"Verliererrunde "+(++c),s:"Runde "+c,ms,k:"L"+c}:null),F=[{t:"Finale",ms:[X.GF[0]],k:"F"}];if(X.GF[1])F.push({t:"Entscheidung",ms:[X.GF[1]],k:"F"});
+  W.forEach((r,w)=>{D.plan.push(r);(w?[L[2*w-1],L[2*w]]:[L[0]]).forEach(x=>x&&D.plan.push(x))});D.plan.push(...F);const LV=L.filter(Boolean);
+  D.trees=[{h:"Gewinnerrunde",rs:W,frei:X.W},{h:"Verliererrunde",rs:LV},{h:"Großes Finale",rs:F}];raus(LV,0);if(D.ch){const l=X.GF[0].a==D.ch?X.GF[0].b:X.GF[0].a;if(P[l]){P[l].d=1e3;P[l].l="Finale"}}D.f2=!!X.GF[1]}
+ if(TU.mode=="grp"){const G=D.G=tGrp(),all=G.every(g=>g.done);
+  G.forEach((g,i)=>D.plan.push({t:"Gruppe "+tuAB(i),ms:g.ms,k:"G",g:1}));
+  const Q=tuQual(G,all?(g,p)=>g.st[p].n:(g,p,i)=>`${p+1}. Gruppe ${tuAB(i)}`),R=tKO(Q,all?"K":"KV"),rs=rd(R);D.trees=[{h:"",rs,frei:R}];D.pv=!all;
+  if(all){D.ch=R[R.length-1][0].W;raus(rs,0);D.plan.push(...rs);G.forEach(g=>g.st.forEach((s,p)=>{if(p>=TU.adv){P[s.n].d=-p;P[s.n].l="Gruppenphase"}}))}
+  total=G.reduce((a,g)=>a+g.ms.length,0)+Math.max(0,Q.length-1)}
+ if(D.ch==BYE)D.ch=null;if(D.ch){P[D.ch].d=1e5;P[D.ch].l="Turniersieger"}
+ D.plan.forEach(r=>r.ms.forEach(m=>{m.k=r.k;m.t=r.t;TUM[m.id]=m}));
+ // Gruppenspiele reihum aus allen Gruppen, danach Runde für Runde
+ const gr=D.plan.filter(r=>r.g),ms=[];for(let i=0;gr.some(r=>r.ms[i]);i++)gr.forEach(r=>r.ms[i]&&ms.push(r.ms[i]));D.plan.forEach(r=>{if(!r.g)ms.push(...r.ms)});
+ D.ms=ms.filter(tuReal);D.total=total??D.ms.length;D.done=D.ms.filter(m=>m.r).length;
+ D.ms.forEach(m=>{if(!m.r)return;const A=P[m.a],B=P[m.b],r=TU.res[m.id];A.sp++;B.sp++;A.lp+=r[2];A.lm+=r[3];B.lp+=r[3];B.lm+=r[2];P[m.W].s++});
+ D.rank=Object.values(P).sort((a,b)=>b.d-a.d||b.s-a.s||(b.lp-b.lm)-(a.lp-a.lm));D.rank.forEach(p=>p.pl=p.d==1e4?null:1+D.rank.filter(q=>q.d>p.d).length);
+ D.ready=D.ms.filter(m=>m.a&&m.b&&!m.r);
+ // Gruppenphase: wer am wenigsten gespielt hat, kommt zuerst dran; wer gerade gespielt hat, bekommt möglichst eine Pause
+ if(D.pv){const lz=(TU.log||[]).slice(-(TU.bn||1)).flatMap(i=>TUM[i]?[TUM[i].a,TUM[i].b]:[]),w=m=>P[m.a].sp+P[m.b].sp+[m.a,m.b].filter(p=>lz.includes(p)).length*1.5;D.ready.sort((x,y)=>w(x)-w(y))}
+ return D}
+/* Boards: ein Spiel bleibt an seinem Board, bis ein Ergebnis eingetragen ist; dann rückt das nächste spielbare nach */
+function tuBoards(D){const n=TU.bn||1,old=JSON.stringify(TU.bd||[]),ids=new Set(D.ready.map(m=>m.id)),bd=Array.from({length:n},(_,i)=>{const x=(TU.bd||[])[i];return ids.has(x)?x:null}),busy=new Set();
+ bd.forEach(x=>x&&[TUM[x].a,TUM[x].b].forEach(p=>busy.add(p)));
+ // Das Finale wartet, bis das Spiel um Platz 3 gespielt ist; von Hand lässt es sich trotzdem vorziehen
+ const p3=D.p3&&!D.p3.ms[0].r,fin=p3?D.ms[D.ms.length-1].id:null;
+ bd.forEach((x,i)=>{if(x)return;const m=D.ready.find(m=>m.id!=fin&&!bd.includes(m.id)&&!busy.has(m.a)&&!busy.has(m.b));if(m){bd[i]=m.id;busy.add(m.a);busy.add(m.b)}});
+ TU.bd=bd;if(JSON.stringify(bd)!=old)tuSave();return bd}
+const tuLive=m=>{const l=TU.lv&&TU.lv[m.id];return l&&l[0]==m.a&&l[1]==m.b?[l[2],l[3]]:null};
+const tuNeu=(m,n)=>TUF&&TUF.w==n&&m.id!=TUF.id&&!m.r?" neu":"";
+function tuCard(m,o={}){const ed=!o.pv&&TUA==null&&m.a&&m.b&&tuReal(m),r=m.r?TU.res[m.id]:null,l=!m.r&&ed?tuLive(m):null;
+ const z=(n,i)=>`<span class="${n==null?"o":m.r?(m.W==n?"w":"l"):""}${TUF&&TUF.id==m.id&&m.W==n?" hit":tuNeu(m,n)}"><em title="${n==null?"":esc(n)}">${n==null?"offen":esc(n)}</em><b>${r?r[2+i]:l?l[i]:""}</b></span>`;
+ return `<${ed?"button":"div"} class="tm${ed&&!m.r?" auf":""}${o.pv?" pv":""}" ${ed?`onclick="tuOpen('${m.id}')" title="${m.r?"Ergebnis ändern":"Ergebnis eintragen"}"`:""}>${z(m.a,0)}${z(m.b,1)}</${ed?"button":"div"}>`}
+const tuFrei=R=>{const f=R[0].filter(m=>!tuReal(m)).map(m=>m.a==BYE?m.b:m.a).filter(x=>x&&x!=BYE);return f.length?`<p class="mu" style="font-size:13px;margin:0 0 8px">Freilos in der ersten Runde: ${f.map(esc).join(", ")}</p>`:""};
 /* Turnierbaum: Runden als Spalten, jedes Spiel mittig zu seinen beiden Vorgängern, Verbindungslinien als SVG.
-   rounds = [{t:Titel, ms:Spiele, k:Rundenschlüssel}]; hideBye blendet Freilos-Spiele aus (Verliererrunde), pv = Vorschau ohne Eingabe */
+   rounds = [{t:Titel, ms:Spiele, k:Rundenschlüssel}]; Freilos-Spiele werden nicht gezeigt, pv = Vorschau ohne Eingabe */
 function tuTree(rounds,o={}){
- const R=rounds.map(r=>({...r,vis:r.ms.map(m=>!(o.hideBye&&(m.a===BYE||m.b===BYE)))})).filter(r=>r.vis.some(Boolean));if(!R.length)return"";
- const CW=200,GAP=40,CH=86,H=Math.max(...R.map(r=>r.ms.length))*(CH+16),W=R.length*(CW+GAP)-GAP,y=(c,i)=>(i+.5)*H/c;let cards="",lines="";
- R.forEach((r,ri)=>{const c=r.ms.length,L=ri*(CW+GAP),n=R[ri+1];r.ms.forEach((m,i)=>{if(!r.vis[i])return;m.k=r.k;
-  cards+=`<div class="tut${m.a===BYE||m.b===BYE?" tubye":""}" style="left:${L}px;top:${y(c,i)-CH/2}px">${tuCard(m,o.pv)}</div>`;
-  if(n){const j=Math.floor(i*n.ms.length/c);if(n.vis[j]){const x1=L+CW,x2=x1+GAP,xm=x1+GAP/2;lines+=`<path d="M${x1} ${y(c,i)}H${xm}V${y(n.ms.length,j)}H${x2}"/>`}}})});
- return `<div class="tuw2"><div style="width:${W}px"><div class="tuth" style="height:${o.pv?30:66}px">${R.map((r,ri)=>`<div style="left:${ri*(CW+GAP)}px;width:${CW}px"><div class="tuh">${r.t}</div>${r.k&&!o.pv?tuBoSel(r.k):""}</div>`).join("")}</div>
+ const R=rounds.map(r=>({...r,vis:r.ms.map(tuReal)})).filter(r=>r.vis.some(Boolean));if(!R.length)return"";
+ const CW=200,GAP=40,CH=78,H=Math.max(...R.map(r=>r.ms.length))*(CH+18),W=R.length*(CW+GAP)-GAP,y=(c,i)=>(i+.5)*H/c;let cards="",lines="";
+ R.forEach((r,ri)=>{const c=r.ms.length,L=ri*(CW+GAP),n=R[ri+1];r.ms.forEach((m,i)=>{if(!r.vis[i])return;
+  cards+=`<div class="tut" style="left:${L}px;top:${y(c,i)-CH/2}px">${tuCard(m,o)}</div>`;
+  if(n){const j=Math.floor(i*n.ms.length/c);if(n.vis[j]){const x1=L+CW,x2=x1+GAP,xm=x1+GAP/2;lines+=`<path pathLength="1" class="${m.r?"on":""}${TUF&&TUF.id==m.id?" go":""}" d="M${x1} ${y(c,i)}H${xm}V${y(n.ms.length,j)}H${x2}"/>`}}})});
+ return `<div class="tuw2" tabindex="0" aria-label="Turnierbaum, seitlich verschiebbar"><div style="width:${W}px"><div class="tuth" style="height:${o.pv?32:66}px">${R.map((r,ri)=>`<div style="left:${ri*(CW+GAP)}px;width:${CW}px"><span>${r.s||r.t}</span>${o.pv?"":tuBoSel(r.k)}</div>`).join("")}</div>
  <div style="position:relative;height:${H}px"><svg class="tusvg" width="${W}" height="${H}" aria-hidden="true">${lines}</svg>${cards}</div></div></div>`}
-function tuSet(id){const m=TUM[id],x=$("#tua_"+id).value,y=$("#tub_"+id).value;
- // Nur eine Zahl eingetragen: merken und nichts neu zeichnen (außer ein bisheriges Ergebnis fällt dadurch weg)
- if(x===""||y===""){TUP[id]=[x,y];if(TU.res[id]){delete TU.res[id];tuSave();tuRedraw()}return}
- if(+x==+y){alert("Unentschieden geht nicht – bitte den Sieger mit mehr Legs eintragen.");return}
- const n=tuLegs(m.k),need=(n+1)/2;if(Math.max(+x,+y)!=need&&!confirm(`Bei Best of ${n} gewinnt, wer ${need} Legs hat. Trotzdem ${x}:${y} speichern?`))return;
- delete TUP[id];TU.res[id]=[m.a,m.b,+x,+y];tuSave();tuRedraw()}
+function tuTab(t){TUT=t;TUI=true;draw();if(t=="baum"){const c=$(".tut .auf"),w=c&&c.closest(".tuw2");if(w)w.scrollLeft=Math.max(0,c.parentNode.offsetLeft-24)}}
+/* Einblendungen liegen in einem eigenen Element über der Seite */
+function tuOv(h){tuOff();const e=document.createElement("div");e.id="tux";e.innerHTML=h;document.body.appendChild(e);document.body.style.overflow="hidden";const b=e.querySelector("[data-f]")||e.querySelector("button");if(b)b.focus({preventScroll:true});return e}
+function tuOff(){clearInterval(TUL);TUL=null;const e=$("#tux");if(e)e.remove();document.body.style.overflow=""}
+addEventListener("keydown",e=>{if(e.key=="Escape"&&$("#tux")){TUX=null;tuOff()}});
+/* Ergebnis-Fenster: auf einen Namen tippen zählt ein Leg hoch, oder unten direkt das Endergebnis wählen */
+function tuOpen(id){const m=TUM[id];if(!m||TUA!=null)return;const r=m.r?TU.res[id].slice(2):tuLive(m)||[0,0];TUX={id,x:r[0],y:r[1]};tuSheet()}
+const tuOk=()=>{const n=(tuLegs(TUM[TUX.id].k)+1)/2;return Math.max(TUX.x,TUX.y)==n&&Math.min(TUX.x,TUX.y)<n};
+function tuSheet(){const {id,x,y}=TUX,m=TUM[id],n=tuLegs(m.k),q=(n+1)/2,bi=(TU.bd||[]).indexOf(id),ok=tuOk();
+ const side=(nm,v,k)=>`<div><button class="txk" onclick="tuLeg('${k}',1)" aria-label="Ein Leg mehr für ${esc(nm)}"><span>${esc(nm)}</span><b>${v}</b><small>Antippen: +1 Leg</small></button>
+  <div class="txc">${Array.from({length:q},(_,i)=>k=="x"?[q,i]:[i,q]).map(([a,b])=>`<button class="${x==a&&y==b?"on":""}" onclick="tuFix(${a},${b})">${a}:${b}</button>`).join("")}${v?`<button onclick="tuLeg('${k}',-1)" aria-label="Ein Leg weniger für ${esc(nm)}">−1</button>`:""}</div></div>`;
+ tuOv(`<div class="tx" onclick="if(event.target==this)tuClose()"><div class="txs" role="dialog" aria-modal="true" aria-label="Ergebnis eintragen"><div class="txh"><b>${esc(m.t)}${bi>=0&&(TU.bn||1)>1?" · Board "+(bi+1):""}</b><button class="txx" onclick="tuClose()" aria-label="Schließen">✕</button></div>
+ <div class="txl">${side(m.a,x,"x")}${side(m.b,y,"y")}</div>
+ <div class="row" style="margin-top:14px;font-size:14px"><span class="mu">Länge in dieser Runde:</span>${tuBoSel(m.k,"tuBoX")}</div>
+ <div class="txa"><button class="tbt" data-f ${ok?"":"disabled"} onclick="tuDone()">${ok?"Ergebnis speichern":"Sieger braucht "+q+(q==1?" Leg":" Legs")}</button>${m.r?`<button class="tbt s" onclick="tuDel()">Ergebnis löschen</button>`:`<button class="tbt s" onclick="tuAnsage('${id}')">Spiel ansagen</button>`}</div>
+ ${!m.r&&bi<0?`<div class="txa">${(TU.bd||[]).map((_,i)=>`<button class="tbt s" onclick="tuTo(${i})">Jetzt an Board ${i+1}</button>`).join("")}</div>`:""}</div></div>`);
+ const t=$("#tux .tx");if(TUX.o)t.style.animation=t.firstChild.style.animation="none";TUX.o=1}
+function tuKeep(){const m=TUM[TUX.id];if(m.r)return;TU.lv=TU.lv||{};if(TUX.x||TUX.y)TU.lv[m.id]=[m.a,m.b,TUX.x,TUX.y];else delete TU.lv[m.id];tuSave()}
+function tuLeg(k,d){const q=(tuLegs(TUM[TUX.id].k)+1)/2;if(d>0&&Math.max(TUX.x,TUX.y)>=q)return;TUX[k]=Math.max(0,TUX[k]+d);tuKeep();tuSheet()}
+function tuFix(a,b){TUX.x=a;TUX.y=b;tuKeep();tuSheet()}
+function tuBoX(k,v){tuBo(k,v);const q=(+v+1)/2;TUX.x=Math.min(TUX.x,q);TUX.y=Math.min(TUX.y,TUX.x==q?q-1:q);tuKeep();tuSheet()}
+function tuClose(){TUX=null;tuOff();tuRedraw()}
+function tuTo(i){const m=TUM[TUX.id],bd=TU.bd||[];bd.forEach((x,j)=>{if(x&&j!=i&&[TUM[x].a,TUM[x].b].some(p=>p==m.a||p==m.b))bd[j]=null});bd[i]=m.id;TU.bd=bd;tuSave();TUT="live";tuClose()}
+function tuDone(){if(!TUX||!tuOk())return;const {id,x,y}=TUX,m=TUM[id],alt=TU.res[id],vor=tuData().ch;TU.res[id]=[m.a,m.b,x,y];if(TU.lv)delete TU.lv[id];TU.log=(TU.log||[]).filter(i=>i!=id).concat(id);tuSave();
+ TUX=null;tuOff();const w=x>y?m.a:m.b,D=tuData();TUF={id,w};tuRedraw();
+ if(D.ch&&D.ch!=vor)return tuChamp();
+ const nx=D.ready.find(g=>g.a==w||g.b==w);tuBand(`${Math.max(x,y)}:${Math.min(x,y)}`,w+" gewinnt",m.t+(nx?" · weiter gegen "+(nx.a==w?nx.b:nx.a):""),()=>{if(alt)TU.res[id]=alt;else{delete TU.res[id];TU.log=TU.log.filter(i=>i!=id);TU.lv=TU.lv||{};TU.lv[id]=[m.a,m.b,x,y]}tuSave();tuRedraw()})}
+function tuDel(){const id=TUX.id,alt=TU.res[id];delete TU.res[id];TU.log=(TU.log||[]).filter(i=>i!=id);tuSave();tuClose();tuBand("–:–","Ergebnis gelöscht",alt[0]+" gegen "+alt[1],()=>{TU.res[id]=alt;TU.log.push(id);tuSave();tuRedraw()})}
+/* Bauchbinde unten mit „Rückgängig“ */
+function tuBand(s,t,u,undo){tuBandOff();const e=document.createElement("div");e.className="tz";e.setAttribute("role","status");e.innerHTML=`<b>${s}</b><div><strong>${esc(t)}</strong><small>${esc(u)}</small></div><button>Rückgängig</button>`;e.querySelector("button").onclick=()=>{tuBandOff();if(TU&&TUA==null)undo()};document.body.appendChild(e);TUZ=setTimeout(tuBandOff,7000)}
+function tuBandOff(){clearTimeout(TUZ);document.querySelectorAll(".tz").forEach(e=>e.remove())}
+function tuAnsage(id){const m=TUM[id];TUX=null;tuBandOff();tuOv(`<div class="tx tan" role="button" tabindex="0" data-f aria-label="Ansage schließen" onclick="tuClose()" onkeydown="if(event.key=='Enter')tuClose()"><div class="x">${esc(m.a)}</div><div class="v"><span>${esc(m.t)}</span><span>${esc(TU.game)}, Best of ${tuLegs(m.k)}</span></div><div class="y">${esc(m.b)}</div></div>`)}
+/* Dartscheibe als Hintergrund der Siegerehrung */
+const tuScheibe=()=>{const p=(r,a)=>(r*Math.sin(a)).toFixed(1)+" "+(-r*Math.cos(a)).toFixed(1),w=(r1,r2,i,f)=>{const a=(i-.5)*Math.PI/10,b=(i+.5)*Math.PI/10;return `<path fill="${f}" d="M${p(r1,a)}A${r1} ${r1} 0 0 1 ${p(r1,b)}L${p(r2,b)}A${r2} ${r2} 0 0 0 ${p(r2,a)}Z"/>`};let s="";
+ for(let i=0;i<20;i++){const a=i%2?"#e9dfc7":"#1c1e20",b=i%2?"#1f8250":"#c8372d";s+=w(162,107,i,a)+w(99,16,i,a)+w(170,162,i,b)+w(107,99,i,b)}
+ return `<svg viewBox="-200 -200 400 400" aria-hidden="true"><circle r="198" fill="#17191b"/><g stroke="#8d8f90" stroke-width=".6">${s}<circle r="16" fill="#1f8250"/><circle r="6.4" fill="#c8372d"/></g></svg>`};
+function tuChamp(){tuBandOff();const D=tuData(),z=D.rank.filter(p=>p.pl==2||p.pl==3);tuOv(`<div class="tx tch" role="dialog" aria-modal="true" aria-label="Siegerehrung">${tuScheibe()}<div class="tcb"><div class="tcn"><small>${esc(TU.name)}</small><b>${esc(D.ch)}</b><small>Turniersieger</small></div>
+ <div class="tcp">${z.map(p=>`<div><small>Platz ${p.pl}</small>${esc(p.n)}</div>`).join("")}</div><div class="txa">${TUA==null?`<button class="tbt" data-f onclick="${D.done<D.total?"tuFrag()":"tuEnd(true)"}">Turnier beenden</button>`:""}<button class="tbt s" onclick="tuOff()">Zum Turnier</button></div></div></div>`)}
+/* Beenden: im Archiv ablegen (Standard) oder verwerfen */
+function tuFrag(){const D=tuData(),o=D.total-D.done;tuOv(`<div class="tx" onclick="if(event.target==this)tuOff()"><div class="txs" role="dialog" aria-modal="true" aria-label="Turnier beenden"><div class="txh"><b>Turnier beenden?</b><button class="txx" onclick="tuOff()" aria-label="Schließen">✕</button></div>
+ <p style="margin:0 0 4px">${D.ch?`Sieger ist <b>${esc(D.ch)}</b>.${o>0?" Es "+(o==1?"ist noch 1 Spiel":"sind noch "+o+" Spiele")+" offen.":""}`:`Es gibt noch keinen Sieger, ${o==1?"1 Spiel ist":o+" Spiele sind"} offen.`} Das Turnier bleibt unter „Frühere Turniere“ gespeichert und lässt sich dort wieder öffnen.</p>
+ <div class="txa"><button class="tbt" data-f onclick="tuEnd(true)">Beenden und speichern</button><button class="tbt s" onclick="tuOff()">Weiterspielen</button></div>
+ <div class="txa"><button class="twe" style="flex:1" onclick="tuEnd(false)">Löschen, ohne zu speichern</button></div></div></div>`)}
+function tuEnd(sv){if(!sv&&!confirm("Turnier mit allen Ergebnissen endgültig löschen?"))return;
+ if(sv){TH.unshift({...TU,ende:new Date().toLocaleDateString("de-DE"),sieger:tuData().ch});if(!tuHSave()){TH.shift();alert("Speichern hat nicht geklappt. Das Turnier läuft weiter.");return}}
+ tuOff();tuBandOff();TU=null;try{localStorage.removeItem("wt-turnier")}catch(e){}TUS.name="";TUA=sv?0:null;TUT=sv?"tab":"live";anim=true;draw();scrollTo(0,0)}
+function tuArch(i){TUA=i;TUT=i==null?"live":"tab";anim=true;draw();scrollTo(0,0)}
+function tuAuf(){if(TU){alert("Es läuft schon ein Turnier. Bitte erst das beenden.");return}TU=TH.splice(TUA,1)[0];delete TU.ende;delete TU.sieger;tuSave();tuHSave();tuArch(null)}
+function tuWeg(){if(!confirm("Dieses Turnier endgültig aus dem Archiv löschen?"))return;TH.splice(TUA,1);tuHSave();tuArch(null)}
+/* Auslosung: die Namen laufen durch und bleiben nacheinander stehen */
+function tuLos(){const B=TU.groups?TU.groups.map((g,i)=>["Gruppe "+tuAB(i),g]):tKO(TU.players,"W")[0].map((m,i)=>tuReal(m)?["Spiel "+(i+1),[m.a,m.b]]:["Freilos",[m.a==BYE?m.b:m.a]]),ord=[];
+ for(let i=0;B.some(b=>b[1][i]);i++)if(TU.groups)B.forEach((b,j)=>b[1][i]&&ord.push([j,i]));if(!TU.groups)B.forEach((b,j)=>b[1].forEach((_,i)=>ord.push([j,i])));
+ tuOv(`<div class="tx tlo" role="dialog" aria-modal="true" aria-label="Auslosung"><h2>Auslosung</h2><p>${esc(TU.name)}</p><div class="tlg">${B.map((b,j)=>`<div class="tlk"><small>${b[0]}</small>${b[1].map((_,i)=>`<span id="tl${j}_${i}">?</span>`).join("")}</div>`).join("")}</div><button class="tbt" id="tlb" data-f onclick="tuLosEnd()">Überspringen</button></div>`);
+ const set=([j,i])=>{const e=$(`#tl${j}_${i}`);e.textContent=B[j][1][i];e.className="d"};let p=0,t=0;
+ const fertig=()=>{clearInterval(TUL);TUL=null;const b=$("#tlb");if(b)b.textContent="Zum ersten Spiel"};
+ if(RM.matches){ord.forEach(set);return fertig()}
+ TUL=setInterval(()=>{const o=ord[p],e=$(`#tl${o[0]}_${o[1]}`);if(!e)return tuOff();if(++t<9){if(t==1)e.scrollIntoView({block:"nearest"});e.className="ro";e.textContent=TU.players[(t*5+p*3)%TU.players.length];return}set(o);t=0;if(++p>=ord.length)fertig()},75)}
+function tuLosEnd(){tuOff();TUI=true;draw();scrollTo(0,0)}
 const tuList=()=>allNames().filter(n=>TUS.sel[n]);
-function tuPick(i,c){TUS.sel[S.players[i].name]=c;const e=$("#tucn");if(e)e.textContent=tuList().length}
-function tuStart(){const ps=tuList(),min=TUS.mode=="grp"?4:TUS.mode=="dko"?3:2;
+const tuGc=n=>Math.max(1,Math.min(TUS.gc||Math.max(1,Math.round(n/4)),Math.floor(n/2)));
+const tuMin=()=>TUS.mode=="grp"?4:TUS.mode=="dko"?3:2;
+/* Anzahl Spiele und grobe Dauer: Minuten pro Leg je Spiel, übliche Zahl gespielter Legs, 3 Minuten Wechsel */
+function tuPlan(){const n=tuList().length;if(n<tuMin())return `<b>${n} Teilnehmer</b>Mindestens ${tuMin()} auswählen`;
+ // zeit = Zahl der Spiele nacheinander; K.o.-Runden lassen sich nur innerhalb einer Runde auf die Boards verteilen
+ const bn=Math.min(TUS.bn||1,Math.floor(n/2)),ko=k=>{let z=0,p=k>1?2**Math.ceil(Math.log2(k)):1,m=k-p/2;while(p>1){z+=Math.ceil(m/bn);p/=2;m=p/2}return z};
+ const p3=TUS.mode=="ko"&&TUS.third&&n>3?1:0;let sp=n-1+p3,zeit=ko(n)+p3;if(TUS.mode=="dko"){sp=2*n-2;zeit=Math.max(Math.ceil(sp/bn),2*ko(n))}
+ if(TUS.mode=="grp"){const g=tuGc(n);let q=0;sp=0;for(let i=0;i<g;i++){const k=Math.floor(n/g)+(i<n%g?1:0);sp+=k*(k-1)/2;q+=Math.min(k,TUS.adv)}zeit=Math.ceil(sp/bn)+ko(q);sp+=Math.max(0,q-1)}
+ const m=zeit*(({301:3.5,701:7,Cricket:8}[TUS.game]||5)*({1:1,3:2.5,5:4.1,7:5.8,9:7.5}[TUS.legs])+3),h=Math.max(.5,Math.round(m/30)/2);
+ return `<b>${n} Teilnehmer, ${sp} ${sp==1?"Spiel":"Spiele"}</b>Grob geschätzt ${String(h).replace(".",",")} ${h==1?"Stunde":"Stunden"}`}
+const tuInfo=()=>{const e=$("#tuinf");if(e)e.innerHTML=tuPlan()};
+function tuPick(n,c){TUS.sel[n]=c;tuInfo()}
+function tuStart(){const ps=tuList(),min=tuMin();
  if(ps.length<min){alert("Für diese Turnierform braucht ihr mindestens "+min+" Teilnehmer.");return}
  let P=[...ps];if(TUS.los=="stat"){const sc=n=>{const p=S.players.find(x=>x.name==n);return p?qs(p).q:0};P.sort((a,b)=>sc(b)-sc(a))}
  else for(let i=P.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[P[i],P[j]]=[P[j],P[i]]}
- let groups=null;if(TUS.mode=="grp"){const gc=Math.min(TUS.gc||Math.max(1,Math.round(P.length/4)),Math.floor(P.length/2));groups=Array.from({length:gc},()=>[]);
+ let groups=null;if(TUS.mode=="grp"){const gc=tuGc(P.length);groups=Array.from({length:gc},()=>[]);
   P.forEach((n,i)=>{const row=Math.floor(i/gc),c=i%gc;groups[row%2?gc-1-c:c].push(n)})}
- TU={name:TUS.name.trim()||"Vereinsturnier",mode:TUS.mode,game:TUS.game,legs:TUS.legs,rl:{},players:P,groups,adv:TUS.adv,third:TUS.third,res:{},datum:new Date().toLocaleDateString("de-DE")};tuSave();anim=true;draw();scrollTo(0,0)}
-function tuReset(){if(confirm("Turnier wirklich beenden und ein neues planen? Alle Ergebnisse dieses Turniers werden gelöscht.")){TU=null;try{localStorage.removeItem("wt-turnier")}catch(e){}anim=true;draw()}}
+ TU={v:2,name:TUS.name.trim()||"Vereinsturnier",mode:TUS.mode,game:TUS.game,legs:TUS.legs,rl:{},players:P,groups,adv:TUS.adv,third:TUS.third,bn:TUS.bn||1,res:{},datum:new Date().toLocaleDateString("de-DE")};TUT="live";TUA=null;tuSave();draw();scrollTo(0,0);tuLos()}
 function tuSetup(){const MO=[["ko","K.O.-System","Wer verliert, ist raus"],["dko","Doppel-K.O.","Raus erst nach der 2. Niederlage"],["grp","Gruppen + K.O.","Jeder gegen jeden, die Besten ins K.O."]];
- return `<div class="card"><h2>🏆 Turnier planen</h2><div class="row"><input placeholder="Turniername, z. B. Vereinsmeisterschaft" value="${esc(TUS.name)}" oninput="TUS.name=this.value"></div>
- <div class="sec">Turnierform</div><div class="tumo">${MO.map(([k,t,d])=>`<button class="tumb ${TUS.mode==k?"on":""}" onclick="TUS.mode='${k}';draw()"><b>${t}</b><small>${d}</small></button>`).join("")}</div>
- <div class="sec">Spielmodus</div><div class="row"><select aria-label="Spiel" onchange="TUS.game=this.value">${["501","301","501 Double In/Double Out","701","Cricket"].map(o=>`<option ${TUS.game==o?"selected":""}>${o}</option>`).join("")}</select><select aria-label="Legs zum Start" onchange="TUS.legs=+this.value">${[1,3,5,7,9].map(n=>`<option value="${n}" ${TUS.legs==n?"selected":""}>Best of ${n}</option>`).join("")}</select></div>
- <p class="mu" style="font-size:12px;margin:2px 0 0">Gilt ${TUS.mode=="grp"?"für die Gruppenphase":"zum Start"}. Für spätere Runden (z. B. Halbfinale, Finale) lässt sich die Länge während des Turniers bei jeder Runde einzeln erhöhen.</p>
- <div class="sec">Teilnehmer (<span id="tucn">${tuList().length}</span>)</div><div class="tupk">${S.players.map((p,i)=>`<label><input type="checkbox" ${TUS.sel[p.name]?"checked":""} onchange="tuPick(${i},this.checked)">${esc(p.name)}</label>`).join("")}</div>
- ${GU.length?`<div class="tupk">${GU.map((g,i)=>`<label><input type="checkbox" ${TUS.sel[g]?"checked":""} onchange="TUS.sel[GU[${i}]]=this.checked;$('#tucn').textContent=tuList().length">${esc(g)} <small class="mu">Gast</small><button class="gux" aria-label="${esc(g)} entfernen" onclick="event.preventDefault();guDel(${i})">✕</button></label>`).join("")}</div>`:""}
- ${guForm("tu")}
- <div class="sec">Auslosung</div><div class="row"><select aria-label="Auslosung" onchange="TUS.los=this.value"><option value="los" ${TUS.los=="los"?"selected":""}>Zufällig auslosen</option><option value="stat" ${TUS.los=="stat"?"selected":""}>Setzliste nach Statistik (Stärkste treffen sich spät)</option></select></div>
- ${TUS.mode=="ko"?`<label class="row" style="gap:10px"><input type="checkbox" ${TUS.third?"checked":""} onchange="TUS.third=this.checked">Spiel um Platz 3</label>`:""}
- ${TUS.mode=="grp"?`<div class="row"><select aria-label="Gruppen" style="flex-basis:100%" onchange="TUS.gc=+this.value">${[0,1,2,3,4].map(v=>`<option value="${v}" ${TUS.gc==v?"selected":""}>${v?v+(v==1?" Gruppe":" Gruppen"):"Gruppen automatisch"}</option>`).join("")}</select><select aria-label="Weiterkommen" style="flex-basis:100%" onchange="TUS.adv=+this.value"><option value="1" ${TUS.adv==1?"selected":""}>Gruppensieger kommen weiter</option><option value="2" ${TUS.adv==2?"selected":""}>Die Besten 2 je Gruppe kommen weiter</option></select></div>`:""}
- <button class="b" style="width:100%;margin-top:10px" onclick="tuStart()">Turnier starten</button>
- <p class="mu" style="font-size:12px;margin:10px 0 0">Das Turnier wird auf diesem Gerät gespeichert. Am besten trägt eine Person alle Ergebnisse ein.</p></div>`}
-function Turnier(){if(!TU)return tuSetup();TUM={};if(!TU.game){TU.game=TU.bo||"501";TU.legs=TU.legs||3;TU.rl=TU.rl||{}}
- const MN={ko:"K.O.-System",dko:"Doppel-K.O.",grp:"Gruppen + K.O."};let body="",ch=null;
- const tree=TU.view!="liste",koT=(R,px)=>R.map(ms=>({t:tuRound(ms.length),ms,k:px+ms.length})),
-  ko=(R,px,pv)=>tree?tuTree(koT(R,px),{pv}):`<div class="tub">${R.map((ms,i)=>tuCol(tuRound(ms.length),ms,i==0?tuFrei(R):"",px+ms.length)).join("")}</div>`;
- if(TU.mode=="ko"){const R=tKO(TU.players,"W"),f=R[R.length-1][0];ch=f.W;
-  const p3=TU.third&&R.length>1?[tuM("P3",R[R.length-2][0].L,R[R.length-2][1].L)].filter(m=>m.a!==BYE&&m.b!==BYE):[];
-  body=ko(R,"K")+(p3.length?`<div class="tub">${tuCol("Platz 3",p3,"","P3")}</div>`:"")}
- if(TU.mode=="dko"){const D=tDKO(TU.players);ch=D.ch;
-  const LBr=(()=>{let c=0;return D.LB.filter(ms=>ms.some(m=>m.a!==BYE&&m.b!==BYE)).map(ms=>({t:"Runde "+(++c),ms,k:"L"+c}))})();
-  const fin=[{t:"Finale",ms:[D.GF[0]],k:"F"}].concat(D.GF[1]?[{t:"Entscheidung",ms:[D.GF[1]],k:"F"}]:[]);
-  body=tree?`<div class="sec">Gewinnerrunde</div>${tuTree(D.W.map((ms,i)=>({t:i==D.W.length-1?"Finale Gewinner":"Runde "+(i+1),ms,k:"W"+(i+1)})))}
-  <div class="sec">Verliererrunde</div>${tuTree(LBr,{hideBye:true})}<div class="sec">Großes Finale</div>${tuTree(fin)}`
-  :`<div class="sec">Gewinnerrunde</div><div class="tub">${D.W.map((ms,i)=>tuCol(i==D.W.length-1?"Finale Gewinner":"Runde "+(i+1),ms,i==0?tuFrei(D.W):"","W"+(i+1))).join("")}</div>
-  <div class="sec">Verliererrunde</div><div class="tub">${LBr.map(r=>tuCol(r.t,r.ms,"",r.k)).join("")}</div>
-  <div class="sec">Großes Finale</div><div class="tub">${fin.map(r=>tuCol(r.t,r.ms,"",r.k)).join("")}</div>`;
-  if(D.GF[1])body+='<p class="mu" style="font-size:12px">Der Sieger der Verliererrunde hat das Finale gewonnen – jetzt haben beide eine Niederlage, das Entscheidungsspiel bringt den Turniersieger.</p>'}
- if(TU.mode=="grp"){const G=tGrp(),all=G.every(g=>g.done);
-  G.forEach(g=>g.ms.forEach(m=>m.k="G"));
-  body=`<div class="tuhr"><span class="tuh">Gruppenphase</span>${tuBoSel("G")}</div><div class="tug">${G.map((g,gi)=>`<div class="card" style="margin:0"><h2>Gruppe ${String.fromCharCode(65+gi)}</h2><table class="lt"><tr><th>#</th><th>Spieler</th><th>Sp.</th><th>S</th><th>Legs</th></tr>${g.st.map((s,i)=>`<tr class="${i<TU.adv?"auf":""}"><td>${i+1}</td><td>${esc(s.n)}</td><td>${s.sp}</td><td><b>${s.s}</b></td><td>${s.lp}:${s.lm}</td></tr>`).join("")}</table>
-   <div class="sec">Spiele</div><div style="display:flex;flex-direction:column;gap:8px">${g.ms.map(m=>tuCard(m)).join("")}</div></div>`).join("")}</div>`;
-  if(all){const Q=[];for(let p=0;p<TU.adv;p++)G.forEach(g=>g.st[p]&&Q.push(g.st[p].n));const R=tKO(Q,"K");ch=R[R.length-1][0].W;
-   body+=`<div class="sec">K.O.-Runde</div>${ko(R,"K")}`}
-  else{// Vorschau: wer trifft im K.O. auf wen, sobald die Gruppen fertig sind
-   const Q=[];for(let p=0;p<TU.adv;p++)G.forEach((g,gi)=>g.st[p]&&Q.push(`${p+1}. Gruppe ${String.fromCharCode(65+gi)}`));
-   body+=`<div class="sec">K.O.-Runde (Vorschau)</div><p class="mu" style="font-size:13px;margin:0 0 6px">Die Namen erscheinen, sobald alle Gruppenspiele eingetragen sind. Bei Punktgleichheit zählen Leg-Differenz, mehr Legs und der direkte Vergleich.</p>${tuTree(koT(tKO(Q,"KV"),"K"),{pv:true})}`}}
- return `<div class="hero" style="padding-right:16px;min-height:0"><h2>🏆 ${esc(TU.name)}</h2><div class="mu">${MN[TU.mode]} · ${esc(TU.game)} · ${TU.players.length} Teilnehmer · ${TU.datum}</div></div>
- <div class="row tuv"><span class="mu">Ansicht:</span><button class="b ${tree?"":"g"}" onclick="TU.view='baum';tuSave();tuRedraw()">🌳 Turnierbaum</button><button class="b ${tree?"g":""}" onclick="TU.view='liste';tuSave();tuRedraw()">📋 Liste</button></div>
- ${ch&&ch!=BYE?`<div class="card tuch"><div class="mu">Turniersieger</div><b>🏆 ${esc(ch)}</b></div>`:""}
- <div class="card"><div class="mu" style="font-size:13px;margin-bottom:8px">Legs eintragen – der Sieger rückt automatisch weiter. Zum Korrigieren einfach die Zahl ändern.</div>${body}</div>
- <div class="row"><button class="b g" onclick="tuReset()">Neues Turnier planen</button></div>`}
+ const sg=(k,v)=>`<div class="tsg">${v.map(([x,t])=>`<button class="${(TUS[k]??1)==x?"on":""}" aria-pressed="${(TUS[k]??1)==x}" onclick="TUS.${k}=${typeof x=="string"?`'${x}'`:x};draw()">${t}</button>`).join("")}</div>`;
+ const np=(n,on,x="")=>`<label><input type="checkbox" ${TUS.sel[n]?"checked":""} onchange="tuPick(${on},this.checked)">${esc(n)}${x}</label>`;
+ return `<div class="tw"><div class="twh"><div><h2>Turnier planen</h2><div class="mu">Teilnehmer antippen, Turnierform wählen, auslosen.</div></div></div><div class="twr">${'<i class="on"></i>'.repeat(40)}</div><div class="twb">
+ <h3>Name</h3><input style="width:100%" aria-label="Turniername" placeholder="z. B. Weihnachtsturnier" value="${esc(TUS.name)}" oninput="TUS.name=this.value">
+ <h3>Wer spielt mit?</h3><div class="tnp">${S.players.map((p,i)=>np(p.name,`S.players[${i}].name`)).join("")}${GU.map((g,i)=>np(g,`GU[${i}]`,`<button class="gux" aria-label="${esc(g)} entfernen" onclick="event.preventDefault();guDel(${i})">✕</button>`)).join("")}</div>${guForm("tu")}
+ <h3>Turnierform</h3><div class="tsm">${MO.map(([k,t,d])=>`<button class="${TUS.mode==k?"on":""}" aria-pressed="${TUS.mode==k}" onclick="TUS.mode='${k}';draw()"><b>${t}</b><small>${d}</small></button>`).join("")}</div>
+ ${TUS.mode=="grp"?`<h3>Gruppen</h3>${sg("gc",[[0,"Automatisch"],[1,1],[2,2],[3,3],[4,4]])}<h3>Wer kommt weiter?</h3>${sg("adv",[[1,"Nur Gruppensieger"],[2,"Die Besten 2 je Gruppe"]])}`:""}
+ ${TUS.mode=="ko"?`<label class="row" style="gap:10px"><input type="checkbox" ${TUS.third?"checked":""} onchange="TUS.third=this.checked;tuInfo()">Spiel um Platz 3</label>`:""}
+ <h3>Spiel</h3>${sg("game",["501","301","701","Cricket","501 Double In/Double Out"].map(x=>[x,x]))}
+ <h3>Länge ${TUS.mode=="grp"?"in der Gruppenphase":"zum Start"}</h3>${sg("legs",[1,3,5,7,9].map(n=>[n,"Best of "+n]))}<p class="mu" style="font-size:13px;margin:6px 0 0">Spätere Runden, zum Beispiel das Finale, könnt ihr während des Turniers einzeln verlängern.</p>
+ <h3>Boards</h3>${sg("bn",[1,2,3,4].map(n=>[n,n]))}
+ <h3>Auslosung</h3>${sg("los",[["los","Zufällig"],["stat","Nach Statistik gesetzt"]])}</div>
+ <div class="tgo"><p id="tuinf">${tuPlan()}</p><button class="tbt" onclick="tuStart()">Auslosen und starten</button></div></div>
+ ${TH.length?`<div class="tw"><div class="twb"><h3>Frühere Turniere</h3>${TH.map((t,i)=>`<button class="tar" onclick="tuArch(${i})"><div><b>${esc(t.name)}</b><small>${esc(t.datum)}, ${t.players.length} Teilnehmer</small></div><span>${t.sieger?esc(t.sieger):"ohne Sieger"}</span></button>`).join("")}</div></div>`:""}
+ <p class="mu" style="font-size:13px">Turniere werden nur auf diesem Gerät gespeichert. Am besten trägt eine Person alle Ergebnisse ein.</p>`}
+function Turnier(){if(TUA!=null&&!TH[TUA])TUA=null;if(TUA==null)return TU?tuView():tuSetup();const lauf=TU;TU=TH[TUA];try{return tuView()}finally{TU=lauf}}
+function tuView(){if(!TU.game){TU.game=TU.bo||"501";TU.legs=TU.legs||3}TU.rl=TU.rl||{};
+ const ro=TUA!=null,D=tuData(),bd=ro?[]:tuBoards(D);if(ro&&TUT=="live")TUT="tab";let h="";
+ const sieger=D.ch?`<div class="tsi"><div><small>Turniersieger</small><b>${esc(D.ch)}</b></div>${ro?"":`<button onclick="tuChamp()">Siegerehrung</button>`}</div>`:"";
+ const rt=`<table class="tta"><tr><th>Platz</th><th class="n">Name</th><th>Sp.</th><th>Siege</th><th>Legs</th></tr>${D.rank.map(p=>`<tr class="${p.pl==1?"r1":""}"><td>${p.pl||"–"}</td><td class="n">${esc(p.n)}<small>${p.pl==1?p.l:p.pl?"bis "+p.l:p.l}</small></td><td>${p.sp}</td><td>${p.s}</td><td>${p.lp}:${p.lm}</td></tr>`.replace("bis Platz","Platz").replace("bis Spiel","Spiel")).join("")}</table>`;
+ if(TUT=="live"){const q=D.ready.filter(m=>!bd.includes(m.id)),lg=(TU.log||[]).filter(i=>TUM[i]&&TUM[i].r).slice(-4).reverse();
+  const pl=(m,n,v)=>`<div class="p"><span class="${tuNeu(m,n).trim()}">${esc(n)}</span><b>${v}</b></div>`;
+  const bs=bd.map((id,i)=>{const m=TUM[id];if(!m)return D.ch?"":`<div class="tbd leer">Board ${i+1} ist frei. Das nächste Spiel erscheint hier automatisch.</div>`;const l=tuLive(m)||[0,0];
+   return `<div class="tbd"><div class="h"><span>Board ${i+1}</span><span>${esc(m.t)}, Best of ${tuLegs(m.k)}</span></div>${pl(m,m.a,l[0])}${pl(m,m.b,l[1])}<div class="a"><button class="tbt" onclick="tuOpen('${id}')">Ergebnis eintragen</button><button class="tbt s" onclick="tuAnsage('${id}')">Ansagen</button></div></div>`}).join("");
+  const li=ms=>`<div class="twg" style="grid-template-columns:1fr">${ms.map(m=>`<div><small class="tml">${esc(m.t)}</small>${tuCard(m)}</div>`).join("")}</div>`;
+  h=sieger+`<div class="twl"><div>${D.ready.length?`<h3>Jetzt am Board <select class="tusel" aria-label="Anzahl Boards" onchange="TU.bn=+this.value;tuSave();tuRedraw()">${[1,2,3,4].map(n=>`<option value="${n}" ${(TU.bn||1)==n?"selected":""}>${n} ${n==1?"Board":"Boards"}</option>`).join("")}</select></h3>${bs}`:`<h3>Endstand</h3>${rt}`}</div>
+  <div>${q.length?`<h3>Danach</h3>${li(q.slice(0,4))}${q.length>4?`<p class="mu" style="font-size:13px">und ${q.length-4} weitere im Spielplan</p>`:""}`:""}${lg.length?`<h3>Zuletzt gespielt</h3>${li(lg.map(i=>TUM[i]))}`:q.length?"":`<p class="mu" style="margin:0">Die nächsten Paarungen stehen fest, sobald die laufenden Spiele eingetragen sind.</p>`}</div></div>`}
+ if(TUT=="plan"){let gs=0;h=D.plan.map(r=>{const v=r.ms.filter(tuReal);if(!v.length)return"";const s=r.g&&gs++?"":tuBoSel(r.k);return `<h3>${esc(r.t)} ${s}</h3><div class="twg">${v.map(m=>tuCard(m)).join("")}</div>`}).join("")+(D.pv?`<p class="mu">Die K.O.-Spiele kommen dazu, sobald alle Gruppenspiele eingetragen sind.</p>`:"")}
+ if(TUT=="baum"){h=(D.pv?`<p class="mu" style="margin:0 0 12px">Vorschau: Die Namen erscheinen, sobald alle Gruppenspiele eingetragen sind.</p>`:"")+D.trees.map(t=>{const s=tuTree(t.rs,{pv:D.pv});return s?(t.h?`<h3>${t.h}</h3>`:"")+(D.pv?"":t.frei?tuFrei(t.frei):"")+s:""}).join("")+(D.p3?`<h3>Spiel um Platz 3 ${tuBoSel("P3")}</h3><div style="width:200px">${tuCard(D.p3.ms[0])}</div>`:"");
+  if(D.f2)h+='<p class="mu" style="font-size:13px">Der Sieger der Verliererrunde hat das Finale gewonnen. Jetzt haben beide eine Niederlage, das Entscheidungsspiel bringt den Turniersieger.</p>'}
+ if(TUT=="tab"){h=sieger+(D.G?`<div class="twg" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px">${D.G.map((g,i)=>`<div><h3 style="margin-top:0">Gruppe ${tuAB(i)}</h3><table class="tta"><tr><th></th><th class="n">Name</th><th>Sp.</th><th>Siege</th><th>Legs</th></tr>${g.st.map((s,j)=>`<tr class="${j<TU.adv?"q":""}"><td>${j+1}</td><td class="n">${esc(s.n)}</td><td>${s.sp}</td><td>${s.s}</td><td>${s.lp}:${s.lm}</td></tr>`).join("")}</table></div>`).join("")}</div><p class="mu" style="font-size:13px">Grün markierte Plätze kommen weiter. Bei gleich vielen Siegen zählen Leg-Differenz, mehr Legs und der direkte Vergleich.</p>`:"")+(D.pv?"":`<h3>${D.ch?"Endstand":"Zwischenstand"}</h3>${rt}`)}
+ const cl=TUI?" twi":"",fl=TUF;TUF=null;TUI=false;
+ return `<div class="tw"><div class="twh"><div><h2>${esc(TU.name)}</h2><div class="mu">${TUN[TU.mode]}, ${esc(TU.game)}, ${TU.players.length} Teilnehmer, ${esc(TU.datum)}</div></div>${ro?`<button class="twe" style="border-color:var(--bd);color:var(--tx);background:none" onclick="tuArch(null)">Zurück</button>`:`<button class="twe" onclick="tuFrag()">Turnier beenden</button>`}</div>
+ <div class="twr" aria-hidden="true">${Array.from({length:D.total},(_,i)=>`<i class="${i<D.done?"on":""}${fl&&i==D.done-1?" neu":""}"></i>`).join("")}</div><div class="twp"><span>${D.done} von ${D.total} Spielen gespielt</span>${D.ch||ro?"":`<span>${D.rank.filter(p=>p.d==1e4).length} noch dabei</span>`}</div>
+ <div class="twt">${[["live","Live"],["plan","Spielplan"],["baum","Baum"],["tab","Tabelle"]].filter(t=>!ro||t[0]!="live").map(([k,t])=>`<button class="${TUT==k?"on":""}" aria-pressed="${TUT==k}" onclick="tuTab('${k}')">${t}</button>`).join("")}</div>
+ <div class="twb${cl}">${h}</div></div>${ro?`<div class="row"><button class="b" onclick="tuAuf()">Wieder öffnen und weiterspielen</button><button class="b g" onclick="tuWeg()">Aus dem Archiv löschen</button></div>`:""}`}
 /* Instagram */
 const TPL=new Image();TPL.src="bilder/vorlage.jpg";
 const LG=new Image();LG.src="bilder/logo.jpg";
@@ -662,7 +806,7 @@ function guAdd(ctx){const e=$("#guin"),n=(e&&e.value||"").trim();if(!n)return;
  if(GU.includes(n)||S.players.some(p=>p.name==n)){alert(n+" steht schon in der Liste.");return}
  GU.push(n);guSave();(ctx=="tu"?TUS.sel:TKP)[n]=true;draw();const f=$("#guin");if(f)f.focus()}
 function guDel(i){const n=GU[i];if(!confirm(n+" aus der Gästeliste entfernen?"))return;GU.splice(i,1);guSave();delete TKP[n];delete TUS.sel[n];draw()}
-const guForm=ctx=>`<div class="row guf"><input id="guin" placeholder="Weitere Person (Gast) hinzufügen" onkeydown="if(event.key=='Enter')guAdd('${ctx}')"><button class="b g" onclick="guAdd('${ctx}')">＋ Hinzufügen</button></div>`;
+const guForm=ctx=>`<div class="row guf"><input id="guin" placeholder="Name eines Gasts" aria-label="Name eines Gasts" onkeydown="if(event.key=='Enter')guAdd('${ctx}')"><button class="b g" onclick="guAdd('${ctx}')">＋ Hinzufügen</button></div>`;
 const allNames=()=>[...S.players.map(p=>p.name),...GU];
 const tkNames=()=>allNames().filter(n=>TKP[n]),tkCount=()=>tkNames().length||TKN;
 const tkSteps=c=>`<ol class="tko">${c[5].split("|").map(s=>`<li>${s}</li>`).join("")}</ol>`;

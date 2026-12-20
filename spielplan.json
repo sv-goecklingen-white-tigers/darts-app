@@ -1,5 +1,5 @@
 {
- "stand": "20.12.2026, 07:30 Uhr",
+ "stand": "20.12.2026, 07:42 Uhr",
  "quelle": "https://www.badischedartliga.de/results/",
  "teams": {
   "1": {
@@ -435,7 +435,7 @@
      "time": "20:00",
      "home": true,
      "opp": "Plumbata Romulus",
-     "loc": "",
+     "loc": "Vereinsheim (Kaiserberghalle) - Hauptstr. 114, 76831 Göcklingen",
      "id": "268324"
     },
     {
@@ -444,7 +444,7 @@
      "time": "20:00",
      "home": false,
      "opp": "501 Jacky Darts Studenten",
-     "loc": "",
+     "loc": "501 Jacky Dart´s e.V. - Kirchstr. 58, 76771 Hördt",
      "id": "268328"
     },
     {

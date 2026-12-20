@@ -156,7 +156,7 @@ nav button:not(.on):hover,button.g:hover{border-color:var(--ac)}button.b:not(.g)
 .pvg span{display:block;font-size:11px;color:var(--mu);text-align:center;margin-top:2px}
 .vh{display:flex;align-items:center;gap:10px;margin:0 0 6px}.vh>div{flex:1;min-width:0;display:flex;flex-wrap:wrap;column-gap:8px;align-items:baseline;overflow-wrap:anywhere}.vh .mu{font-size:13px}.ve{font-weight:800}.vh .vb{flex:none;width:44px;padding:0;font-size:18px}
 .pm summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;margin-top:8px;border-top:1px solid var(--bd);color:var(--ac);font-weight:600;list-style:none}.pm summary::-webkit-details-marker{display:none}.pm summary::before{content:"▸"}.pm[open] summary::before{content:"▾"}
-.tmw{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:4px;margin:var(--gap) 0 0;max-width:420px}.tmw button{border:0;background:none;color:var(--mu);border-radius:999px;min-height:40px;font:700 17px var(--disp);cursor:pointer}.tmw button.on{background:var(--ac);color:#14161a}.row[hidden]{display:none}
+.tmw{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:4px;margin:var(--gap) 0 0;max-width:420px}.tmw button{border:0;background:none;color:var(--mu);border-radius:999px;min-height:40px;font:700 17px var(--disp);cursor:pointer}.tmw button.on{background:var(--ac);color:#14161a}.row[hidden],.card[hidden]{display:none}
 /* Spieler-Profil */
 .psel{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.psel b{font:700 18px var(--disp)}.psel select{flex:1 1 200px}
 .psm{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;margin:-4px 0 6px}.psm select{min-height:36px;padding:4px 8px;font-size:14px;flex:0 1 220px}
@@ -302,7 +302,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const fd=d=>d?new Date(d+"T12:00").toLocaleDateString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"}):"";
 const setStatus=t=>$("#st").textContent=t;
 let tm;function save(){clearTimeout(tm);tm=setTimeout(async()=>{try{if(db){await db.doc("team/state").set({json:JSON.stringify(S)});setStatus("Gespeichert ✓")}}catch(e){setStatus("Speichern nicht möglich")}},400)}
-const SEITE="20.12.2026, 07:31 Uhr";
+const SEITE="20.12.2026, 07:43 Uhr";
 async function init(){
  dl={async save({filename,data}){const f=new File([data],filename,{type:data.type});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name=="AbortError")return}}const u=URL.createObjectURL(data),a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
  try{const r=await fetch("daten.json?v="+Date.now());if(!r.ok)throw 0;const j=await r.json();S={players:j.players||[],matches:j.matches||[]};IMGS=j.imgs||{};REPS=j.reps||{};LOGOS=j.logos||{};setStatus("Spieldaten vom "+(j.stand||"–"))}catch(e){setStatus("Daten konnten nicht geladen werden (daten.json fehlt?)")}
@@ -320,7 +320,7 @@ function mehr(o){MO=o??!MO;nav()}
 addEventListener("click",e=>{if(MO&&e.target.isConnected&&!e.target.closest(".mw"))mehr(false)});
 addEventListener("keydown",e=>{if(e.key=="Escape"&&MO)mehr(false)});
 function go(t){tab=t;MO=false;DO=MEHR.includes(t);anim=true;SPL="";draw();scrollTo(0,0)}
-function draw(){nav();$("#m").innerHTML=({Start,Spiele,Statistik,Aufstellung,Turnier,Instagram,Minispiele,Team,Verwaltung})[tab]();if(anim&&!intro){anim=false;fx($("#m"))}}
+function draw(){nav();const ul=$(".hd .tt span");if(ul)ul.textContent="SV Göcklingen · "+(T2()&&["Start","Spiele","Statistik","Aufstellung"].includes(tab)?T2().liga:"Bezirksoberliga 1");$("#m").innerHTML=({Start,Spiele,Statistik,Aufstellung,Turnier,Instagram,Minispiele,Team,Verwaltung})[tab]();if(anim&&!intro){anim=false;fx($("#m"))}}
 /* Animationen */
 let anim=true;const RM=matchMedia("(prefers-reduced-motion: reduce)");
 const restart=(e,c)=>{e.classList.remove(c);void e.offsetWidth;e.classList.add(c)};
@@ -427,13 +427,13 @@ function Profil(n){
  const pr=Object.values(PR).sort((a,b)=>b.w-a.w||a.l-b.l);
  const C=2*Math.PI*26,bar=(a,b)=>a+b?`<div class="bar"><i class="w" style="flex:${a}">${a||""}</i><i class="l" style="flex:${b}">${b||""}</i></div>`:`<div class="bar"></div>`;
  const row=(t,s)=>`<tr><td><b>${t}</b></td><td>${s.ew}:${s.el}</td><td>${s.dw}:${s.dl}</td><td>${s.a180}</td><td>${s.hf}</td><td>${s.sl}</td></tr>`;
- return `<div class="hero" style="padding-right:16px;min-height:0"><h2>${esc(n)}</h2><div class="mu">White Tigers · ${all?`Platz ${pl} nach Siegen im Team`:"noch keine Partien"}</div></div>
+ return `<div class="hero" style="padding-right:16px;min-height:0"><h2>${esc(n)}</h2><div class="mu">${wir()} · ${all?`Platz ${pl} nach Siegen im Team`:"noch keine Partien"}</div></div>
  <div class="card"><div class="pp"><div class="ring"><svg width="96" height="96" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="${all?"#c8102e":"var(--bd)"}" stroke-width="8"/><circle cx="32" cy="32" r="26" fill="none" stroke="#1f8a4c" stroke-width="8" stroke-dasharray="${C*pc/100} ${C}" transform="rotate(-90 32 32)"/></svg><b>${all?pc+"%":"–"}</b></div>
- <div style="flex:1;min-width:0"><div class="sm">Gewonnene Partien (Liga + Pokal)</div><div class="big">${win}:${all-win}</div><div class="mu" style="font-size:13px">${all} Partien gespielt</div></div></div></div>
+ <div style="flex:1;min-width:0"><div class="sm">Gewonnene Partien${T2()?"":" (Liga + Pokal)"}</div><div class="big">${win}:${all-win}</div><div class="mu" style="font-size:13px">${all} Partien gespielt</div></div></div></div>
  <div class="stt"><div><b>${q(G.ew,G.el)}</b><span>Einzel-Quote</span></div><div><b>${q(G.dw,G.dl)}</b><span>Doppel-Quote</span></div><div><b class="ok">${G.ew}</b><span>Einzel-Siege</span></div><div><b class="ok">${G.dw}</b><span>Doppel-Siege</span></div></div>
  <div class="stt c3"><div><b>${G.a180}</b><span>🎯 High Scores</span></div><div><b>${G.hf}</b><span>🏁 High Finishes</span></div><div><b>${G.sl}</b><span>⚡ Shortlegs</span></div></div>
  <div class="card"><h2>📊 Einzel und Doppel</h2><div class="sm">Einzel ${G.ew}:${G.el}</div>${bar(G.ew,G.el)}<div class="sm">Doppel ${G.dw}:${G.dl}</div>${bar(G.dw,G.dl)}</div>
- <div class="card"><h2>🏁 Liga und Pokal</h2><div class="scroll"><table class="ptab"><tr><th></th><th>Einzel</th><th>Doppel</th><th>HS</th><th>HF</th><th>SL</th></tr>${row("Liga",L)}${row("Pokal",K)}${row("Gesamt",G)}</table></div><div class="mu" style="font-size:12px;margin-top:6px">Siege:Niederlagen · HS = High Scores · HF = High Finishes · SL = Shortlegs</div></div>
+ <div class="card"${T2()?" hidden":""}><h2>🏁 Liga und Pokal</h2><div class="scroll"><table class="ptab"><tr><th></th><th>Einzel</th><th>Doppel</th><th>HS</th><th>HF</th><th>SL</th></tr>${row("Liga",L)}${row("Pokal",K)}${row("Gesamt",G)}</table></div><div class="mu" style="font-size:12px;margin-top:6px">Siege:Niederlagen · HS = High Scores · HF = High Finishes · SL = Shortlegs</div></div>
  <div class="card"><h2>🤝 Doppelpartner</h2>${pr.length?pr.map(o=>`<div style="display:flex;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--bd)"><span style="flex:1;min-width:0;overflow-wrap:anywhere">${esc(o.n)}</span><span><span class="ok"><b>${o.w}</b></span> : <span class="no"><b>${o.l}</b></span></span><b style="width:44px;text-align:right">${Math.round(100*o.w/(o.w+o.l))}%</b></div>`).join(""):`<span class="mu">Noch keine Doppel eingetragen.</span>`}</div>`}
 function Statistik(){
  const M=T2()?"Liga":SM;
@@ -468,7 +468,7 @@ function Statistik(){
  ${PT.length?PT.map(o=>`<div style="display:flex;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--bd)"><span style="width:26px;text-align:center">${medal[o.r-1]||o.r+"."}</span><span style="flex:1;min-width:0;overflow-wrap:anywhere"><b>${esc(o.n)}</b></span><span style="white-space:nowrap"><span class="ok"><b>${o.w}</b></span> : <span class="no"><b>${o.l}</b></span> <b style="margin-left:6px">${Math.round(100*o.q)}%</b></span></div>`).join(""):`<span class="mu">Noch kein Team mit 2 gemeinsamen Doppeln.</span>`}
  ${P1.length?`<details class="pm"><summary>Weitere Paarungen mit 1 Doppel (${P1.length})</summary>${P1.map(o=>`<div style="display:flex;gap:8px;padding:5px 0;border-top:1px solid var(--bd)"><span style="flex:1;min-width:0;overflow-wrap:anywhere">${esc(o.n)}</span><span style="white-space:nowrap" class="${o.w?"ok":"no"}">${o.w?"gewonnen":"verloren"}</span></div>`).join("")}</details>`:""}</div>`:"";
  return `${teamBtns()}<div class="hero">${boardSVG()}
- <h2>${M=="Pokal"?"Pokal-Statistik":M=="Gesamt"?"Gesamt-Statistik":"Saison-Statistik"}</h2><div class="mu">White Tigers · ${M=="Liga"?T2()?esc(T2().liga):"Bezirksoberliga 1":M=="Pokal"?"BDL-Pokal":"Liga + Pokal"}</div></div>
+ <h2>${M=="Pokal"?"Pokal-Statistik":M=="Gesamt"?"Gesamt-Statistik":"Saison-Statistik"}</h2><div class="mu">${wir()} · ${M=="Liga"?T2()?esc(T2().liga):"Bezirksoberliga 1":M=="Pokal"?"BDL-Pokal":"Liga + Pokal"}</div></div>
  <div class="row"${T2()?" hidden":""}>${["Liga","Pokal","Gesamt"].map(k=>`<button class="b ${M==k?"":"g"}" onclick="SM='${k}';draw()">${k=="Liga"?"🏁 Liga":k=="Pokal"?"🏆 Pokal":"➕ Gesamt"}</button>`).join("")}</div>
  <div class="stt"><div><b>${ms.length}</b><span>Spiele</span></div><div><b class="ok">${w}</b><span>Siege</span></div><div><b>${d}</b><span>Remis</span></div><div><b class="no">${l}</b><span>Niederlagen</span></div></div>
  <div class="stt c3"><div><b>${sf}:${sa}</b><span>Partien</span></div><div><b>${LG2.n?LG2.a+":"+LG2.b:"–"}</b><span>Legs</span></div><div><b>${P.filter(p=>p.g).length}</b><span>Spieler im Einsatz</span></div><div><b>${sum("a")}</b><span>High Scores</span></div><div><b>${sum("hf")}</b><span>High Finishes</span></div><div><b>${sum("sl")}</b><span>Shortlegs</span></div></div>

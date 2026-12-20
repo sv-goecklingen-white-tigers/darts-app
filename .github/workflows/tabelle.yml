@@ -22,6 +22,7 @@ jobs:
           python-version: "3.12"
       - run: python tabelle_holen.py
       - run: python spielplan_holen.py
+        continue-on-error: true  # die Tabelle wird auch dann gespeichert, wenn dieser Abruf scheitert
       - name: Hochladen, falls sich etwas geändert hat
         run: |
           git config user.name "github-actions[bot]"

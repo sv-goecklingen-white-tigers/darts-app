@@ -6,6 +6,7 @@ Schreibt spielplan.json. daten.json wird nie angefasst.
 import html
 import json
 import re
+import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
@@ -23,8 +24,15 @@ TEAMS = {
 
 
 def laden(url):
-    with urllib.request.urlopen(url, timeout=20) as r:
-        return r.read().decode("utf-8", "replace")
+    """Die BDL bricht Verbindungen gelegentlich ab, deshalb bis zu drei Versuche."""
+    for versuch in range(3):
+        try:
+            with urllib.request.urlopen(url, timeout=20) as r:
+                return r.read().decode("utf-8", "replace")
+        except OSError:
+            if versuch == 2:
+                raise
+            time.sleep(2 + 3 * versuch)
 
 
 def text(s):
@@ -105,7 +113,7 @@ def statistik(spiele, name):
     def holen(s):
         try:
             return bericht_lesen(laden(f"{BASIS}gameResult_{s['id']}.html"), name)
-        except OSError:
+        except Exception:  # ein kaputter Bericht darf nicht alles aufhalten
             return None
 
     gespielt = [s for s in spiele if "sa" in s and "id" in s]
@@ -131,7 +139,25 @@ def statistik(spiele, name):
     return [{"name": n, "str": "3", "s": s} for n, s in spieler.items()]
 
 
-def team_holen(nr):
+def behalten(spiele, vorher):
+    """Was diesmal nicht abrufbar war, bleibt wie beim letzten Lauf. True, wenn ein Spielbericht fehlte."""
+    alt = {s["sp"]: s for s in vorher}
+    bericht_fehlt = False
+    for s in spiele:
+        a = alt.get(s["sp"])
+        if not a or a.get("opp") != s["opp"]:
+            continue
+        if not s["loc"] and a.get("loc"):
+            s["loc"] = a["loc"]
+            if a.get("date") == s["date"]:
+                s["time"] = a["time"]
+        if "g" in a and "g" not in s and (a.get("sa"), a.get("sb")) == (s.get("sa"), s.get("sb")):
+            s.update({k: a[k] for k in ("g", "la", "lb", "dbl") if k in a})
+            bericht_fehlt = True
+    return bericht_fehlt
+
+
+def team_holen(nr, vorher):
     t = TEAMS[nr]
     spiele = spiele_lesen(laden(f"{BASIS}gameOverview_{t['kurz']}.html"), t["name"])
     if not spiele:
@@ -142,6 +168,8 @@ def team_holen(nr):
     if nr != "1":  # die Tabelle der Ersten steht schon in tabelle.json
         daten["rows"] = tabelle_holen.holen(f"{BASIS}leagueTable_{t['kurz']}.html")
         daten["players"] = statistik(spiele, t["name"])
+    if behalten(spiele, vorher.get("games", [])) and vorher.get("players"):
+        daten["players"] = vorher["players"]  # sonst fehlten die Werte aus diesem Bericht
     return daten
 
 
@@ -150,7 +178,7 @@ def main():
     teams, fehler = dict(alt["teams"]), 0
     for nr in TEAMS:
         try:
-            teams[nr] = team_holen(nr)
+            teams[nr] = team_holen(nr, teams.get(nr, {}))
             print(f"Team {nr}: {len(teams[nr]['games'])} Spiele")
         except (Exception, SystemExit) as e:  # bei Fehlern den alten Stand behalten
             fehler += 1

@@ -1,5 +1,5 @@
 {
- "stand": "20.12.2026, 07:25 Uhr",
+ "stand": "20.12.2026, 07:30 Uhr",
  "quelle": "https://www.badischedartliga.de/results/",
  "teams": {
   "1": {
@@ -195,7 +195,32 @@
      "loc": "Vereinsheim DC Flatliners (Bau 2) - Hardtstr. 37a, 76185 Karlsruhe",
      "sa": 3,
      "sb": 9,
-     "id": "268279"
+     "id": "268279",
+     "g": "100000010010",
+     "la": 14,
+     "lb": 32,
+     "dbl": [
+      [
+       "Stefan Knoll",
+       "Niklas Ludwig",
+       0
+      ],
+      [
+       "Marcus Klöcker",
+       "Edelbert Lang",
+       0
+      ],
+      [
+       "Marcus Klöcker",
+       "Stefan Knoll",
+       1
+      ],
+      [
+       "Edelbert Lang",
+       "Niklas Ludwig",
+       0
+      ]
+     ]
     },
     {
      "sp": 2,
@@ -206,7 +231,32 @@
      "loc": "Vereinsheim (Kaiserberghalle) - Hauptstr. 114, 76831 Göcklingen",
      "sa": 7,
      "sb": 5,
-     "id": "268283"
+     "id": "268283",
+     "g": "110111010010",
+     "la": 25,
+     "lb": 23,
+     "dbl": [
+      [
+       "Manuel Schmidt",
+       "Niklas Ludwig",
+       1
+      ],
+      [
+       "Stefan Knoll",
+       "Lucas Stugard",
+       1
+      ],
+      [
+       "Stefan Knoll",
+       "Marcus Klöcker",
+       1
+      ],
+      [
+       "Manuel Schmidt",
+       "Lucas Stugard",
+       0
+      ]
+     ]
     },
     {
      "sp": 3,
@@ -217,7 +267,32 @@
      "loc": "Holzwurm - Rheinstr. 60, 76661 Philippsburg",
      "sa": 10,
      "sb": 2,
-     "id": "268287"
+     "id": "268287",
+     "g": "110110111111",
+     "la": 32,
+     "lb": 18,
+     "dbl": [
+      [
+       "Stefan Knoll",
+       "Lucas Stugard",
+       1
+      ],
+      [
+       "Niklas Ludwig",
+       "Manuel Schmidt",
+       0
+      ],
+      [
+       "Lucas Stugard",
+       "Manuel Schmidt",
+       1
+      ],
+      [
+       "Edelbert Lang",
+       "Stefan Knoll",
+       1
+      ]
+     ]
     },
     {
      "sp": 4,
@@ -228,7 +303,32 @@
      "loc": "Vereinsheim (Kaiserberghalle) - Hauptstr. 114, 76831 Göcklingen",
      "sa": 2,
      "sb": 10,
-     "id": "268293"
+     "id": "268293",
+     "g": "000001001000",
+     "la": 15,
+     "lb": 33,
+     "dbl": [
+      [
+       "Stefan Knoll",
+       "Marcus Klöcker",
+       0
+      ],
+      [
+       "Niklas Ludwig",
+       "Manuel Schmidt",
+       1
+      ],
+      [
+       "Niklas Ludwig",
+       "Marcus Klöcker",
+       0
+      ],
+      [
+       "Lucas Stugard",
+       "Edelbert Lang",
+       0
+      ]
+     ]
     },
     {
      "sp": 5,
@@ -239,7 +339,32 @@
      "loc": "Bistro Connect - Langgasse 30a, 67459 Böhl-Iggelheim",
      "sa": 4,
      "sb": 8,
-     "id": "268299"
+     "id": "268299",
+     "g": "000101011000",
+     "la": 19,
+     "lb": 28,
+     "dbl": [
+      [
+       "Stefan Knoll",
+       "Marcus Klöcker",
+       0
+      ],
+      [
+       "Manuel Schmidt",
+       "Niklas Ludwig",
+       1
+      ],
+      [
+       "Stefan Knoll",
+       "Niclas Horn",
+       0
+      ],
+      [
+       "Manuel Schmidt",
+       "Lucas Stugard",
+       0
+      ]
+     ]
     },
     {
      "sp": 6,
@@ -250,7 +375,32 @@
      "loc": "501 Jacky Dart´s e.V. - Kirchstr. 58, 76771 Hördt",
      "sa": 6,
      "sb": 6,
-     "id": "268305"
+     "id": "268305",
+     "g": "101011000011",
+     "la": 25,
+     "lb": 24,
+     "dbl": [
+      [
+       "Manuel Schmidt",
+       "Niklas Ludwig",
+       1
+      ],
+      [
+       "Stefan Knoll",
+       "Lucas Stugard",
+       1
+      ],
+      [
+       "Stefan Knoll",
+       "Edelbert Lang",
+       1
+      ],
+      [
+       "Manuel Schmidt",
+       "Lucas Stugard",
+       1
+      ]
+     ]
     },
     {
      "sp": 7,
@@ -285,7 +435,7 @@
      "time": "20:00",
      "home": true,
      "opp": "Plumbata Romulus",
-     "loc": "Vereinsheim (Kaiserberghalle) - Hauptstr. 114, 76831 Göcklingen",
+     "loc": "",
      "id": "268324"
     },
     {
@@ -294,7 +444,7 @@
      "time": "20:00",
      "home": false,
      "opp": "501 Jacky Darts Studenten",
-     "loc": "501 Jacky Dart´s e.V. - Kirchstr. 58, 76771 Hördt",
+     "loc": "",
      "id": "268328"
     },
     {
@@ -491,6 +641,99 @@
      "pkt": 3,
      "str": "",
      "zone": "ab"
+    }
+   ],
+   "players": [
+    {
+     "name": "Marcus Klöcker",
+     "str": "3",
+     "s": {
+      "ew": 3,
+      "el": 2,
+      "dw": 2,
+      "dl": 4,
+      "a180": 0,
+      "hf": 0,
+      "sl": 0
+     }
+    },
+    {
+     "name": "Stefan Knoll",
+     "str": "3",
+     "s": {
+      "ew": 7,
+      "el": 4,
+      "dw": 7,
+      "dl": 4,
+      "a180": 2,
+      "hf": 2,
+      "sl": 0
+     }
+    },
+    {
+     "name": "Niklas Ludwig",
+     "str": "3",
+     "s": {
+      "ew": 1,
+      "el": 8,
+      "dw": 4,
+      "dl": 4,
+      "a180": 0,
+      "hf": 0,
+      "sl": 0
+     }
+    },
+    {
+     "name": "Edelbert Lang",
+     "str": "3",
+     "s": {
+      "ew": 0,
+      "el": 5,
+      "dw": 2,
+      "dl": 3,
+      "a180": 0,
+      "hf": 0,
+      "sl": 0
+     }
+    },
+    {
+     "name": "Manuel Schmidt",
+     "str": "3",
+     "s": {
+      "ew": 6,
+      "el": 3,
+      "dw": 6,
+      "dl": 3,
+      "a180": 0,
+      "hf": 0,
+      "sl": 0
+     }
+    },
+    {
+     "name": "Lucas Stugard",
+     "str": "3",
+     "s": {
+      "ew": 2,
+      "el": 7,
+      "dw": 5,
+      "dl": 3,
+      "a180": 1,
+      "hf": 0,
+      "sl": 0
+     }
+    },
+    {
+     "name": "Niclas Horn",
+     "str": "3",
+     "s": {
+      "ew": 0,
+      "el": 0,
+      "dw": 0,
+      "dl": 1,
+      "a180": 0,
+      "hf": 0,
+      "sl": 0
+     }
     }
    ]
   }

@@ -71,6 +71,66 @@ def spiele_lesen(seite, name):
     return sorted(spiele, key=lambda s: s["sp"])
 
 
+def anzahl(zelle):
+    """"17, 18" sind zwei Short Legs, eine leere Zelle keins."""
+    return len(re.findall(r"\d+", zelle))
+
+
+def bericht_lesen(seite, name):
+    """Die 12 Partien eines BDL-Spielberichts aus Sicht von `name`; None, wenn er nicht vollständig ist."""
+    kopf = [text(z) for z in re.findall(r"<td[^>]*>(.*?)</td>", seite.split("</thead>")[0], re.S)]
+    heim = name in kopf and kopf.index(name) < kopf.index("GAST:")
+    koerper = seite.split("<tbody>", 1)[-1].split("</tbody>")[0]
+    partien = []
+    for klasse, inhalt in re.findall(r'<tr class="(einzel|doppel)block\w+">(.*?)</tr>', koerper, re.S):
+        z = [text(td) for td in re.findall(r"<td[^>]*>(.*?)</td>", inhalt, re.S)]
+        if len(z) == 9:  # Einzel oder erste Zeile eines Doppels
+            erg = re.fullmatch(r"(\d+) ?: ?(\d+)", z[4])
+            if not erg:
+                return None
+            links = {"name": z[3], "sl": anzahl(z[0]), "hf": anzahl(z[1]), "a180": anzahl(z[2])}
+            rechts = {"name": z[5], "a180": anzahl(z[6]), "hf": anzahl(z[7]), "sl": anzahl(z[8])}
+            a, b = int(erg[1]), int(erg[2])
+            partien.append({"doppel": klasse == "doppel", "a": a if heim else b, "b": b if heim else a,
+                            "wir": [links if heim else rechts]})
+        elif len(z) == 6 and partien:  # zweite Zeile: der Doppelpartner
+            links = {"name": z[2], "hf": anzahl(z[0]), "a180": anzahl(z[1]), "sl": 0}
+            rechts = {"name": z[3], "a180": anzahl(z[4]), "hf": anzahl(z[5]), "sl": 0}
+            partien[-1]["wir"].append(links if heim else rechts)
+    return partien if len(partien) == 12 else None
+
+
+def statistik(spiele, name):
+    """Ergänzt jedes Spiel um Verlauf, Legs und Doppel und zählt die Werte je Spieler zusammen."""
+    def holen(s):
+        try:
+            return bericht_lesen(laden(f"{BASIS}gameResult_{s['id']}.html"), name)
+        except OSError:
+            return None
+
+    gespielt = [s for s in spiele if "sa" in s and "id" in s]
+    with ThreadPoolExecutor(6) as pool:
+        berichte = list(pool.map(holen, gespielt))
+    spieler = {}
+    for spiel, partien in zip(gespielt, berichte):
+        if not partien or sum(p["a"] > p["b"] for p in partien) != spiel["sa"]:
+            continue  # Bericht fehlt oder passt nicht zum Ergebnis
+        spiel["g"] = "".join("1" if p["a"] > p["b"] else "0" for p in partien)
+        spiel["la"] = sum(p["a"] for p in partien)
+        spiel["lb"] = sum(p["b"] for p in partien)
+        spiel["dbl"] = [[p["wir"][0]["name"], p["wir"][1]["name"], int(p["a"] > p["b"])]
+                        for p in partien if p["doppel"] and len(p["wir"]) == 2]
+        for p in partien:
+            for w in p["wir"]:
+                if not w["name"]:
+                    continue
+                s = spieler.setdefault(w["name"], dict.fromkeys(("ew", "el", "dw", "dl", "a180", "hf", "sl"), 0))
+                s[("d" if p["doppel"] else "e") + ("w" if p["a"] > p["b"] else "l")] += 1
+                for k in ("a180", "hf", "sl"):
+                    s[k] += w[k]
+    return [{"name": n, "str": "3", "s": s} for n, s in spieler.items()]
+
+
 def team_holen(nr):
     t = TEAMS[nr]
     spiele = spiele_lesen(laden(f"{BASIS}gameOverview_{t['kurz']}.html"), t["name"])
@@ -81,6 +141,7 @@ def team_holen(nr):
     daten = {"liga": t["liga"], "games": spiele}
     if nr != "1":  # die Tabelle der Ersten steht schon in tabelle.json
         daten["rows"] = tabelle_holen.holen(f"{BASIS}leagueTable_{t['kurz']}.html")
+        daten["players"] = statistik(spiele, t["name"])
     return daten
 
 

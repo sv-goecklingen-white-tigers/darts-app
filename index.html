@@ -157,6 +157,7 @@ nav button:not(.on):hover,button.g:hover{border-color:var(--ac)}button.b:not(.g)
 .vh{display:flex;align-items:center;gap:10px;margin:0 0 6px}.vh>div{flex:1;min-width:0;display:flex;flex-wrap:wrap;column-gap:8px;align-items:baseline;overflow-wrap:anywhere}.vh .mu{font-size:13px}.ve{font-weight:800}.vh .vb{flex:none;width:44px;padding:0;font-size:18px}
 .pm summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;margin-top:8px;border-top:1px solid var(--bd);color:var(--ac);font-weight:600;list-style:none}.pm summary::-webkit-details-marker{display:none}.pm summary::before{content:"▸"}.pm[open] summary::before{content:"▾"}
 .tmw{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:4px;margin:var(--gap) 0 0;max-width:420px}.tmw button{border:0;background:none;color:var(--mu);border-radius:999px;min-height:40px;font:700 17px var(--disp);cursor:pointer}.tmw button.on{background:var(--ac);color:#14161a}.row[hidden],.card[hidden]{display:none}
+.tnh{grid-column:1/-1;flex-basis:100%;color:var(--mu);font-weight:700;margin-top:6px}
 /* Spieler-Profil */
 .psel{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.psel b{font:700 18px var(--disp)}.psel select{flex:1 1 200px}
 .psm{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;margin:-4px 0 6px}.psm select{min-height:36px;padding:4px 8px;font-size:14px;flex:0 1 220px}
@@ -302,7 +303,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const fd=d=>d?new Date(d+"T12:00").toLocaleDateString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"}):"";
 const setStatus=t=>$("#st").textContent=t;
 let tm;function save(){clearTimeout(tm);tm=setTimeout(async()=>{try{if(db){await db.doc("team/state").set({json:JSON.stringify(S)});setStatus("Gespeichert ✓")}}catch(e){setStatus("Speichern nicht möglich")}},400)}
-const SEITE="20.12.2026, 07:43 Uhr";
+const SEITE="20.12.2026, 07:46 Uhr";
 async function init(){
  dl={async save({filename,data}){const f=new File([data],filename,{type:data.type});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name=="AbortError")return}}const u=URL.createObjectURL(data),a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
  try{const r=await fetch("daten.json?v="+Date.now());if(!r.ok)throw 0;const j=await r.json();S={players:j.players||[],matches:j.matches||[]};IMGS=j.imgs||{};REPS=j.reps||{};LOGOS=j.logos||{};setStatus("Spieldaten vom "+(j.stand||"–"))}catch(e){setStatus("Daten konnten nicht geladen werden (daten.json fehlt?)")}
@@ -320,7 +321,7 @@ function mehr(o){MO=o??!MO;nav()}
 addEventListener("click",e=>{if(MO&&e.target.isConnected&&!e.target.closest(".mw"))mehr(false)});
 addEventListener("keydown",e=>{if(e.key=="Escape"&&MO)mehr(false)});
 function go(t){tab=t;MO=false;DO=MEHR.includes(t);anim=true;SPL="";draw();scrollTo(0,0)}
-function draw(){nav();const ul=$(".hd .tt span");if(ul)ul.textContent="SV Göcklingen · "+(T2()&&["Start","Spiele","Statistik","Aufstellung"].includes(tab)?T2().liga:"Bezirksoberliga 1");$("#m").innerHTML=({Start,Spiele,Statistik,Aufstellung,Turnier,Instagram,Minispiele,Team,Verwaltung})[tab]();if(anim&&!intro){anim=false;fx($("#m"))}}
+function draw(){nav();const ul=$(".hd .tt span");if(ul)ul.textContent="SV Göcklingen · "+(T2()&&["Start","Spiele","Statistik","Aufstellung","Instagram"].includes(tab)?T2().liga:"Bezirksoberliga 1");$("#m").innerHTML=({Start,Spiele,Statistik,Aufstellung,Turnier,Instagram,Minispiele,Team,Verwaltung})[tab]();if(anim&&!intro){anim=false;fx($("#m"))}}
 /* Animationen */
 let anim=true;const RM=matchMedia("(prefers-reduced-motion: reduce)");
 const restart=(e,c)=>{e.classList.remove(c);void e.offsetWidth;e.classList.add(c)};
@@ -384,9 +385,9 @@ function Spiele(){
   return `<div class="gm ${r}"><div class="gn" style="background:none;border:0;width:auto;height:auto">${av(m.opp,46)}</div>
  <div class="gi"><b>${esc(m.opp)}</b><div class="tg"><span class="ha ${m.home?"h":"a"}">${m.home?"🏠 Heim":"🚗 Auswärts"}</span>${m.sp?`<span class="tag" style="background:var(--bd);color:var(--tx)">Spieltag ${m.sp}</span>`:""}${m.type!="Liga"?`<span class="tag">🏆 ${m.type}${m.rd?" · "+m.rd:""}</span>`:""}${r=="n"?`<span class="tag">Nächstes Spiel</span>`:""}</div><small>${fd(m.date)}${m.time?" · "+esc(m.time):""}</small>${!p&&m.loc?`<small>${esc(m.loc)}</small>`:""}${m.chk?`<small>⚠️ aus der Hinrunde abgeleitet – bitte prüfen</small>`:""}</div>
  ${p?`<div class="gr"><span class="res ${r=="w"?"ok":r=="l"?"no":""}">${m.sa}:${m.sb}</span>${m.la!=null&&m.lb!=null?`<small>Legs ${m.la}:${m.lb}</small>`:""}</div>`:""}
- <div class="gb">${T2()?bdl(m,"ib"):`${REPS[m.sp||m.id]?`<button class="b g ib" title="Spielbericht" onclick="rep('${m.id}')">📋</button>`:""}<button class="b g ib" title="Instagram-Bild" onclick="pic('${m.id}')">📸</button>`}</div>
+ <div class="gb">${T2()?bdl(m,"ib")+(m.bye?"":`<button class="b g ib" title="Instagram-Bild erzeugen" aria-label="Instagram-Bild ${esc(m.opp)} erzeugen" onclick="sel='${m.id}';go('Instagram')">📸</button>`):`${REPS[m.sp||m.id]?`<button class="b g ib" title="Spielbericht" onclick="rep('${m.id}')">📋</button>`:""}<button class="b g ib" title="Instagram-Bild" onclick="pic('${m.id}')">📸</button>`}</div>
  ${inp?`<div class="gx">Ergebnis: <input type="number" inputmode="numeric" min="0" max="12" onchange="setR('${m.id}','sa',this.value)"> : <input type="number" inputmode="numeric" min="0" max="12" onchange="setR('${m.id}','sb',this.value)"> Legs: <input type="number" inputmode="numeric" min="0" onchange="setR('${m.id}','la',this.value)"> : <input type="number" inputmode="numeric" min="0" onchange="setR('${m.id}','lb',this.value)"></div>`:""}</div>`};
- return `${teamBtns()}<div class="card" style="padding:10px 12px"><div class="mu" style="font-size:13px">Spieltag 1 bis ${Math.max(0,...ms.map(m=>m.sp||0))} · <span class="ok">■</span> Sieg · <span class="no">■</span> Niederlage · <span style="color:var(--ac)">■</span> nächstes Spiel${T2()?" · Quelle: Badische Dart Liga, Stand "+esc(SP.stand):" · 📸 = Instagram-Bild"}</div></div>`+(ms.length?ms.map(row).join(""):`<div class="card mu">Noch keine Spiele angelegt.</div>`)}
+ return `${teamBtns()}<div class="card" style="padding:10px 12px"><div class="mu" style="font-size:13px">Spieltag 1 bis ${Math.max(0,...ms.map(m=>m.sp||0))} · <span class="ok">■</span> Sieg · <span class="no">■</span> Niederlage · <span style="color:var(--ac)">■</span> nächstes Spiel${T2()?" · Quelle: Badische Dart Liga, Stand "+esc(SP.stand):""} · 📸 = Instagram-Bild</div></div>`+(ms.length?ms.map(row).join(""):`<div class="card mu">Noch keine Spiele angelegt.</div>`)}
 function addM(){const o=$("#no").value.trim();if(!o)return;S.matches.push({id:"m"+Date.now(),type:$("#nt").value,date:$("#nd").value,time:$("#nz").value,opp:o,home:$("#nh").value=="1",loc:$("#nl").value});save();draw()}
 function setR(id,f,v){const m=S.matches.find(x=>x.id==id);m[f]=v===""?null:+v;save();setTimeout(draw,50)}
 function delM(id){if(confirm("Spiel wirklich löschen?")){S.matches=S.matches.filter(m=>m.id!=id);save();draw()}}
@@ -684,7 +685,7 @@ const tuInfo=()=>{const e=$("#tuinf");if(e)e.innerHTML=tuPlan()};
 function tuPick(n,c){TUS.sel[n]=c;tuInfo()}
 function tuStart(){const ps=tuList(),min=tuMin();
  if(ps.length<min){alert("Für diese Turnierform braucht ihr mindestens "+min+" Teilnehmer.");return}
- let P=[...ps];if(TUS.los=="stat"){const sc=n=>{const p=S.players.find(x=>x.name==n);return p?qs(p).q:0};P.sort((a,b)=>sc(b)-sc(a))}
+ let P=[...ps];if(TUS.los=="stat"){const sc=n=>{const p=[...S.players,...(SP?.teams?.["2"]?.players||[])].find(x=>x.name==n);return p?qs(p).q:0};P.sort((a,b)=>sc(b)-sc(a))}
  else for(let i=P.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[P[i],P[j]]=[P[j],P[i]]}
  let groups=null;if(TUS.mode=="grp"){const gc=tuGc(P.length);groups=Array.from({length:gc},()=>[]);
   P.forEach((n,i)=>{const row=Math.floor(i/gc),c=i%gc;groups[row%2?gc-1-c:c].push(n)})}
@@ -694,7 +695,7 @@ function tuSetup(){const MO=[["ko","K.O.-System","Wer verliert, ist raus"],["dko
  const np=(n,on,x="")=>`<label><input type="checkbox" ${TUS.sel[n]?"checked":""} onchange="tuPick(${on},this.checked)">${esc(n)}${x}</label>`;
  return `<div class="tw"><div class="twh"><div><h2>Turnier planen</h2><div class="mu">Teilnehmer antippen, Turnierform wählen, auslosen.</div></div></div><div class="twr">${'<i class="on"></i>'.repeat(40)}</div><div class="twb">
  <h3>Name</h3><input style="width:100%" aria-label="Turniername" placeholder="z. B. Weihnachtsturnier" value="${esc(TUS.name)}" oninput="TUS.name=this.value">
- <h3>Wer spielt mit?</h3><div class="tnp">${S.players.map((p,i)=>np(p.name,`S.players[${i}].name`)).join("")}${GU.map((g,i)=>np(g,`GU[${i}]`,`<button class="gux" aria-label="${esc(g)} entfernen" onclick="event.preventDefault();guDel(${i})">✕</button>`)).join("")}</div>${guForm("tu")}
+ <h3>Wer spielt mit?</h3><div class="tnp">${S.players.map((p,i)=>np(p.name,`S.players[${i}].name`)).join("")}${P2().length?`<span class="tnh">2. Mannschaft</span>`+P2().map((n,i)=>np(n,`P2()[${i}]`)).join(""):""}${GU.length&&P2().length?`<span class="tnh">Gäste</span>`:""}${GU.map((g,i)=>np(g,`GU[${i}]`,`<button class="gux" aria-label="${esc(g)} entfernen" onclick="event.preventDefault();guDel(${i})">✕</button>`)).join("")}</div>${guForm("tu")}
  <h3>Turnierform</h3><div class="tsm">${MO.map(([k,t,d])=>`<button class="${TUS.mode==k?"on":""}" aria-pressed="${TUS.mode==k}" onclick="TUS.mode='${k}';draw()"><b>${t}</b><small>${d}</small></button>`).join("")}</div>
  ${TUS.mode=="grp"?`<h3>Gruppen</h3>${sg("gc",[[0,"Automatisch"],[1,1],[2,2],[3,3],[4,4]])}<h3>Wer kommt weiter?</h3>${sg("adv",[[1,"Nur Gruppensieger"],[2,"Die Besten 2 je Gruppe"]])}`:""}
  ${TUS.mode=="ko"?`<label class="row" style="gap:10px"><input type="checkbox" ${TUS.third?"checked":""} onchange="TUS.third=this.checked;tuInfo()">Spiel um Platz 3</label>`:""}
@@ -730,19 +731,19 @@ function tuView(){if(!TU.game){TU.game=TU.bo||"501";TU.legs=TU.legs||3}TU.rl=TU.
 const TPL=new Image();TPL.src="bilder/vorlage.jpg";
 const LG=new Image();LG.src="bilder/logo.jpg";
 function Instagram(){
- if(!S.matches.length)return `<div class="card mu">Lege zuerst ein Spiel an.</div>`;
- const today=new Date().toISOString().slice(0,10),IM=sorted().filter(m=>!m.bye);if(!IM.length)return `<div class="card mu">Noch keine Spiele.</div>`;
+ if(!S.matches.length&&!T2())return `<div class="card mu">Lege zuerst ein Spiel an.</div>`;
+ const today=new Date().toISOString().slice(0,10),IM=liste().filter(m=>!m.bye);if(!IM.length)return teamBtns()+`<div class="card mu">Noch keine Spiele.</div>`;
  if(!sel||!IM.find(m=>m.id==sel))sel=(IM.find(m=>m.date>=today&&!played(m))||IM[IM.length-1]).id;
- return `<div class="card"><div class="row"><select id="im" onchange="sel=this.value;draw()">${IM.map(q=>`<option value="${q.id}" ${q.id==sel?"selected":""}>${q.type=="Pokal"?"🏆 ":""}${fd(q.date)} · ${q.home?"Heim":"Ausw."} · ${esc(q.opp)}</option>`).join("")}</select>
+ return `${teamBtns()}<div class="card"><div class="row"><select id="im" onchange="sel=this.value;draw()">${IM.map(q=>`<option value="${q.id}" ${q.id==sel?"selected":""}>${q.type=="Pokal"?"🏆 ":""}${fd(q.date)} · ${q.home?"Heim":"Ausw."} · ${esc(q.opp)}</option>`).join("")}</select>
  <select id="ik" onchange="IK=this.value;draw()"><option value="a" ${IK=="a"?"selected":""}>Spielankündigung</option><option value="r" ${IK=="r"?"selected":""}>Ergebnis</option></select></div>
- ${IK=="r"?(()=>{const m=IM.find(q=>q.id==sel),p=played(m),v=IGR[sel]||(p?[m.sa,m.sb]:["",""]);return `<div class="sec">Ergebnis (Partien)</div><div class="igr"><label><small>White Tigers</small><input id="igA" type="number" inputmode="numeric" min="0" max="12" value="${v[0]}" oninput="IGR[sel]=[this.value,$('#igB').value]"></label><b>:</b><label><small>${esc(m.opp)}</small><input id="igB" type="number" inputmode="numeric" min="0" max="12" value="${v[1]}" oninput="IGR[sel]=[$('#igA').value,this.value]"></label></div>
+ ${IK=="r"?(()=>{const m=IM.find(q=>q.id==sel),p=played(m),v=IGR[sel]||(p?[m.sa,m.sb]:["",""]);return `<div class="sec">Ergebnis (Partien)</div><div class="igr"><label><small>${wir()}</small><input id="igA" type="number" inputmode="numeric" min="0" max="12" value="${v[0]}" oninput="IGR[sel]=[this.value,$('#igB').value]"></label><b>:</b><label><small>${esc(m.opp)}</small><input id="igB" type="number" inputmode="numeric" min="0" max="12" value="${v[1]}" oninput="IGR[sel]=[$('#igA').value,this.value]"></label></div>
  <p class="mu" style="font-size:12px;margin:0">${p?"Aus den Spieldaten übernommen – zum Ausprobieren änderbar.":"Noch nicht in den Spieldaten – hier direkt am Spielabend eintragen. Das Ergebnis gilt nur für das Bild und wird nicht in der Statistik gespeichert."}</p>`})():""}
  <div class="row">${(()=>{const o=IM.find(q=>q.id==sel).opp;return LOGOS[lk(o)]?`<img src="${LOGOS[lk(o)]}" alt="" style="width:44px;height:44px;border-radius:50%;object-fit:cover"><span class="mu">Logo von ${esc(o)} gespeichert</span>`:`<span class="mu">Kein Logo für ${esc(o)} gespeichert – es steht der Vereinsname im Bild.</span>`})()}${canEd()?'<label class="b g" style="display:inline-flex;align-items:center;cursor:pointer;border-radius:8px;padding:0 12px">Logo hochladen<input type="file" accept="image/*" style="display:none" onchange="upLogo(IM_OPP(),this.files[0])"></label>':""}</div>
  <div class="row"><button class="b" onclick="ig()">Bild erzeugen</button></div>
  <canvas id="cv" width="1148" height="1370" class="hide"></canvas><div class="row"><button id="dlb" class="b hide" onclick="dlImg()">Als PNG speichern</button></div>
  <p class="mu" style="font-size:13px">Vorlage 1148×1370 (Hochformat). Hochgeladene Logos werden für den Gegner gespeichert. Ohne Logo steht der Vereinsname in der Box. Für das Ergebnis-Bild oben die Partien eintragen.</p></div>`}
 let LOGOS={},TAB=null,IK="a";const IGR={};const LIMG={},lk=o=>String(o||"").trim().toLowerCase();
-const IM_OPP=()=>{const m=S.matches.find(x=>x.id==sel);return m?m.opp:""};
+const IM_OPP=()=>{const m=liste().find(x=>x.id==sel);return m?m.opp:""};
 const loadImg=s=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=s});
 const lslug=o=>lk(o).replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"")||"x";
 async function putLogo(o,img){try{if(db){const r=db.doc("logos/"+lslug(o));if(img)await r.set({opp:o,img});else await r.delete();setStatus("Gespeichert ✓")}}catch(e){setStatus("Logo speichern nicht möglich")}}
@@ -751,15 +752,15 @@ async function upLogo(o,f){if(!f||!o)return;const d=await fileToLogo(f);LOGOS[lk
 async function delLogo(o){if(!confirm("Logo für "+o+" entfernen?"))return;delete LOGOS[lk(o)];delete LIMG[lk(o)];draw();await putLogo(o,null)}
 async function backup(){const o={version:1,date:new Date().toISOString(),state:S,logos:LOGOS},b=new Blob([JSON.stringify(o)],{type:"application/json"});try{if(dl)await dl.save({filename:`white-tigers-sicherung-${o.date.slice(0,10)}.json`,data:b});else alert("Download ist hier nicht verfügbar.")}catch(e){}}
 async function restore(f){if(!f)return;try{const o=JSON.parse(await f.text());if(!o.state||!Array.isArray(o.state.matches))throw 0;if(!confirm("Alle aktuellen Daten durch diese Sicherung ersetzen?"))return;S=o.state;LOGOS=o.logos||{};for(const k in LIMG)delete LIMG[k];save();for(const k in LOGOS)await putLogo(k,LOGOS[k]);draw()}catch(e){alert("Die Datei konnte nicht gelesen werden.")}}
-async function ig(){let m=S.matches.find(x=>x.id==$("#im").value);const k=$("#ik").value;IK=k;
+async function ig(){let m=liste().find(x=>x.id==$("#im").value);const k=$("#ik").value;IK=k;
  if(k=="r"){const A=$("#igA").value,B=$("#igB").value;if(A===""||B===""){alert("Bitte zuerst das Ergebnis eintragen (Partien White Tigers : Gegner).");return}
   if(+A+ +B!=12&&!confirm(`${A}:${B} ergibt nicht 12 Partien. Trotzdem so erzeugen?`))return;m={...m,sa:+A,sb:+B}}
  try{await document.fonts.load('60px "Permanent Marker"')}catch(e){}
- const c=$("#cv"),x=c.getContext("2d"),F='"Permanent Marker",Impact,"Arial Black",sans-serif';c.classList.remove("hide");$("#dlb").classList.remove("hide");
+ const c=$("#cv");if(!c)return;const x=c.getContext("2d"),F='"Permanent Marker",Impact,"Arial Black",sans-serif';c.classList.remove("hide");$("#dlb").classList.remove("hide");
  let LGI=null;try{if(LOGOS[lk(m.opp)])LGI=LIMG[lk(m.opp)]||(LIMG[lk(m.opp)]=await loadImg(LOGOS[lk(m.opp)]))}catch(e){}
  x.drawImage(TPL,0,0,c.width,c.height);x.fillStyle="#111";x.textAlign="center";x.textBaseline="middle";
  const wrap=(t,mw,s)=>{x.font=`${s}px ${F}`;const w=t.split(" "),L=[];let l="";w.forEach(q=>{const n=l?l+" "+q:q;if(x.measureText(n).width>mw&&l){L.push(l);l=q}else l=n});L.push(l);return L};
- const team=(cx,cy,isT,bw,bh)=>{if(isT){x.drawImage(LG,cx-bw/2+10,cy-bh/2+4,bw-20,(bw-20)*255/270);x.font=`34px ${F}`;x.fillStyle="#111";x.fillText("WHITE TIGERS",cx,cy+bh/2-26)}
+ const team=(cx,cy,isT,bw,bh)=>{if(isT){x.drawImage(LG,cx-bw/2+10,cy-bh/2+4,bw-20,(bw-20)*255/270);x.font=`34px ${F}`;x.fillStyle="#111";x.fillText(wir().toUpperCase(),cx,cy+bh/2-26)}
   else if(LGI){const r=Math.min((bw-20)/LGI.width,(bh-20)/LGI.height);x.drawImage(LGI,cx-LGI.width*r/2,cy-LGI.height*r/2,LGI.width*r,LGI.height*r)}
   else{let s=70,L;do{L=wrap(m.opp.toUpperCase(),bw-24,s);s-=4}while((L.length*s*1.15>bh-30||L.some(z=>x.measureText(z).width>bw-24))&&s>24);x.fillStyle="#111";L.forEach((z,i)=>x.fillText(z,cx,cy-(L.length-1)*s*0.6+i*s*1.2))}};
  team(282,665,m.home,310,320);team(870,675,!m.home,300,300);
@@ -829,11 +830,12 @@ const tkSaveX=()=>{try{localStorage.setItem("wt-tk-aus",JSON.stringify(TKX))}cat
 let GU=[];try{GU=JSON.parse(localStorage.getItem("wt-gaeste")||"[]")}catch(e){}
 const guSave=()=>{try{localStorage.setItem("wt-gaeste",JSON.stringify(GU))}catch(e){}};
 function guAdd(ctx){const e=$("#guin"),n=(e&&e.value||"").trim();if(!n)return;
- if(GU.includes(n)||S.players.some(p=>p.name==n)){alert(n+" steht schon in der Liste.");return}
+ if(GU.includes(n)||S.players.some(p=>p.name==n)||P2().includes(n)){alert(n+" steht schon in der Liste.");return}
  GU.push(n);guSave();(ctx=="tu"?TUS.sel:TKP)[n]=true;draw();const f=$("#guin");if(f)f.focus()}
 function guDel(i){const n=GU[i];if(!confirm(n+" aus der Gästeliste entfernen?"))return;GU.splice(i,1);guSave();delete TKP[n];delete TUS.sel[n];draw()}
 const guForm=ctx=>`<div class="row guf"><input id="guin" placeholder="Name eines Gasts" aria-label="Name eines Gasts" onkeydown="if(event.key=='Enter')guAdd('${ctx}')"><button class="b g" onclick="guAdd('${ctx}')">＋ Hinzufügen</button></div>`;
-const allNames=()=>[...S.players.map(p=>p.name),...GU];
+const P2=()=>(SP?.teams?.["2"]?.players||[]).map(p=>p.name).filter(n=>!S.players.some(q=>q.name==n)&&!GU.includes(n));
+const allNames=()=>[...S.players.map(p=>p.name),...P2(),...GU];
 const tkNames=()=>allNames().filter(n=>TKP[n]),tkCount=()=>tkNames().length||TKN;
 const tkSteps=c=>`<ol class="tko">${c[5].split("|").map(s=>`<li>${s}</li>`).join("")}</ol>`;
 // Seid ihr mehr als die Karte erlaubt, wird sie in Paaren gespielt (geht bei allen Karten ab 2 Spielern)
@@ -882,7 +884,7 @@ function scSetup(){const s=SETUP,m=s.mode;
  <div class="row">${["301","501","cricket","121","170"].map(k=>`<button class="b ${m==k?"":"g"}" onclick="SETUP.mode='${k}';draw()">${MN[k]}</button>`).join("")}</div>
  <p class="mu" style="font-size:13px;margin:4px 0 10px">${MD[m]}</p>
  <div class="mu">Anzahl Spieler</div><div class="row">${[1,2,3,4].map(n=>`<button class="b ${s.n==n?"":"g"}" onclick="SETUP.n=${n};draw()">${n}</button>`).join("")}</div>
- <datalist id="pl">${S.players.map(p=>`<option value="${esc(p.name)}">`).join("")}</datalist>
+ <datalist id="pl">${[...S.players.map(p=>p.name),...P2()].map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
  ${s.pl.slice(0,s.n).map((p,i)=>`<div class="pr"><input list="pl" placeholder="${p.bot?"Bot Ø"+p.bot:"Spieler "+(i+1)}" value="${esc(p.name)}" ${p.bot?"disabled":""} oninput="SETUP.pl[${i}].name=this.value" style="flex:1 1 130px;min-width:0"><select onchange="SETUP.pl[${i}].bot=+this.value;draw()"><option value="0">👤 Mensch</option>${BOTS.map(b=>`<option value="${b}" ${p.bot==b?"selected":""}>🤖 Bot Ø${b}</option>`).join("")}</select></div>`).join("")}
  ${m=="301"||m=="501"?`<div class="row"><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" ${s.dbl?"checked":""} onchange="SETUP.dbl=this.checked"> Double-Out</label><label>Legs zum Sieg: <select onchange="SETUP.legs=+this.value">${[1,2,3,4,5].map(n=>`<option ${s.legs==n?"selected":""}>${n}</option>`).join("")}</select></label></div>`:""}
  ${m=="121"?`<div class="row"><label>Darts pro Versuch <select onchange="SETUP.p121.darts=+this.value">${[3,6,9].map(n=>`<option ${s.p121.darts==n?"selected":""}>${n}</option>`).join("")}</select></label>

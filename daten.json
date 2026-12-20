@@ -1,17 +1,17 @@
 {
- "stand": "21.11.2026, 09:53 Uhr",
+ "stand": "20.12.2026, 07:15 Uhr",
  "players": [
   {
    "name": "Marcel Schulz",
    "str": 3,
    "s": {
-    "ew": 7,
-    "el": 3,
-    "dw": 2,
-    "dl": 5,
+    "ew": 10,
+    "el": 4,
+    "dw": 4,
+    "dl": 6,
     "a180": 1,
-    "hf": 2,
-    "sl": 2
+    "hf": 3,
+    "sl": 4
    },
    "sp": {
     "ew": 1,
@@ -27,11 +27,11 @@
    "name": "Dominic Hanke",
    "str": 3,
    "s": {
-    "ew": 3,
-    "el": 5,
-    "dw": 2,
-    "dl": 4,
-    "a180": 3,
+    "ew": 4,
+    "el": 7,
+    "dw": 4,
+    "dl": 5,
+    "a180": 4,
     "hf": 0,
     "sl": 3
    }
@@ -40,10 +40,10 @@
    "name": "Thomas Bauer",
    "str": 3,
    "s": {
-    "ew": 4,
-    "el": 3,
-    "dw": 5,
-    "dl": 5,
+    "ew": 6,
+    "el": 4,
+    "dw": 8,
+    "dl": 6,
     "a180": 1,
     "hf": 0,
     "sl": 3
@@ -67,8 +67,8 @@
    "str": 3,
    "s": {
     "ew": 0,
-    "el": 3,
-    "dw": 3,
+    "el": 5,
+    "dw": 6,
     "dl": 2,
     "a180": 0,
     "hf": 0,
@@ -90,7 +90,7 @@
    "s": {
     "ew": 0,
     "el": 1,
-    "dw": 0,
+    "dw": 1,
     "dl": 1,
     "a180": 0,
     "hf": 0,
@@ -101,11 +101,11 @@
    "name": "Etienne Völlinger",
    "str": 3,
    "s": {
-    "ew": 1,
-    "el": 2,
-    "dw": 2,
+    "ew": 2,
+    "el": 3,
+    "dw": 3,
     "dl": 3,
-    "a180": 0,
+    "a180": 1,
     "hf": 0,
     "sl": 0
    },
@@ -124,9 +124,9 @@
    "str": 3,
    "s": {
     "ew": 0,
-    "el": 4,
+    "el": 6,
     "dw": 2,
-    "dl": 0,
+    "dl": 1,
     "a180": 2,
     "hf": 0,
     "sl": 0
@@ -359,7 +359,34 @@
    "time": "20:00",
    "opp": "501 Jacky Darts I",
    "home": false,
-   "loc": "501 Jacky Dart´s e.V. - Kirchstr. 58, 76771 Hördt"
+   "loc": "501 Jacky Dart´s e.V. - Kirchstr. 58, 76771 Hördt",
+   "sa": 3,
+   "sb": 9,
+   "la": 17,
+   "lb": 28,
+   "g": "100000000011",
+   "dbl": [
+    [
+     "Dominic Hanke",
+     "Marcel Schulz",
+     0
+    ],
+    [
+     "Jannes Rogge",
+     "Thomas Bauer",
+     0
+    ],
+    [
+     "Thomas Bauer",
+     "Marcel Schulz",
+     1
+    ],
+    [
+     "Christopher Lamb",
+     "Dominic Hanke",
+     1
+    ]
+   ]
   },
   {
    "id": "sp8",
@@ -369,7 +396,34 @@
    "time": "20:00",
    "opp": "TSV Etzenrot",
    "home": true,
-   "loc": "Vereinsheim (Kaiserberghalle) - Hauptstr. 114, 76831 Göcklingen"
+   "loc": "Vereinsheim (Kaiserberghalle) - Hauptstr. 114, 76831 Göcklingen",
+   "sa": 10,
+   "sb": 2,
+   "la": 31,
+   "lb": 11,
+   "g": "011011111111",
+   "dbl": [
+    [
+     "Marcel Schulz",
+     "Christopher Lamb",
+     1
+    ],
+    [
+     "Dominic Hanke",
+     "Thomas Bauer",
+     1
+    ],
+    [
+     "Thomas Bauer",
+     "Etienne Völlinger",
+     1
+    ],
+    [
+     "Christopher Lamb",
+     "Christoph Kuntz",
+     1
+    ]
+   ]
   },
   {
    "id": "sp9",
@@ -612,6 +666,18 @@
    [
     "Original-Spielbogen",
     "bilder/bericht-6-1.jpg"
+   ]
+  ],
+  "8": [
+   [
+    "Original-Spielbogen",
+    "bilder/bericht-8-1.jpg"
+   ]
+  ],
+  "7": [
+   [
+    "Original-Spielbogen",
+    "bilder/bericht-7-1.jpg"
    ]
   ]
  }

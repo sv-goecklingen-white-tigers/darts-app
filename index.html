@@ -272,7 +272,7 @@ button.tm{cursor:pointer}button.tm:hover{background:#2c3136}.tm.auf{border-left-
 .tko{margin:0;padding-left:22px;line-height:1.5;color:#e6e6e6}.tko li{margin:4px 0}.tko li::marker{color:var(--ac);font-weight:700}
 .tki{flex-direction:column;align-items:stretch;gap:2px}.tki label{display:flex;gap:10px;align-items:center;cursor:pointer}
 .tki details{margin-left:38px}.tki summary{cursor:pointer;font-size:13px;color:var(--ac);list-style:none}.tki .tko{color:var(--tx);font-size:14px;margin:4px 0 6px}
-.tkp label.gu{border-style:dashed}.gux{background:none;border:0;color:var(--mu);font-size:14px;padding:0 0 0 4px;cursor:pointer;min-height:0}
+.tkp label.gu{border-style:dashed}.gux{background:none;border:0;color:var(--mu);font-size:14px;padding:0 0 0 4px;cursor:pointer;min-height:0}.nkb{opacity:.8}
 .guf input{flex:1 1 180px}
 /* Nächstes Spiel: Buttons, Startseite zweispaltig am PC, Fußzeile */
 .mh-bt{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
@@ -323,7 +323,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const fd=d=>d?new Date(d+"T12:00").toLocaleDateString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"}):"";
 const setStatus=t=>$("#st").textContent=t;
 let tm;function save(){clearTimeout(tm);tm=setTimeout(async()=>{try{if(db){await db.doc("team/state").set({json:JSON.stringify(S)});setStatus("Gespeichert ✓")}}catch(e){setStatus("Speichern nicht möglich")}},400)}
-const SEITE="26.12.2026, 13:59 Uhr";
+const SEITE="26.12.2026, 14:03 Uhr";
 async function init(){
  dl={async save({filename,data}){const f=new File([data],filename,{type:data.type});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name=="AbortError")return}}const u=URL.createObjectURL(data),a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
  try{const r=await fetch("daten.json?v="+Date.now());if(!r.ok)throw 0;const j=await r.json();S={players:j.players||[],matches:j.matches||[]};IMGS=j.imgs||{};REPS=j.reps||{};LOGOS=j.logos||{};setStatus("Spieldaten vom "+(j.stand||"–"))}catch(e){setStatus("Daten konnten nicht geladen werden (daten.json fehlt?)")}
@@ -703,16 +703,20 @@ function tuPlan(){const n=tuList().length;if(n<tuMin())return `<b>${n} Teilnehme
  return `<b>${n} Teilnehmer, ${sp} ${sp==1?"Spiel":"Spiele"}</b>Grob geschätzt ${String(h).replace(".",",")} ${h==1?"Stunde":"Stunden"}`}
 const tuInfo=()=>{const e=$("#tuinf");if(e)e.innerHTML=tuPlan()};
 function tuPick(n,c){TUS.sel[n]=c;tuInfo()}
+let NICK={};try{NICK=JSON.parse(localStorage.getItem("wt-spitznamen")||"{}")}catch(e){}
+const nk=n=>NICK[n]||n;
+function tuNick(n){const v=prompt("Anzeigename im Turnier für "+n+" (leer lassen = Originalname):",nk(n));if(v===null)return;const s=v.trim();if(s&&s!=n)NICK[n]=s.slice(0,24);else delete NICK[n];try{localStorage.setItem("wt-spitznamen",JSON.stringify(NICK))}catch(e){}draw()}
 function tuStart(){const ps=tuList(),min=tuMin();
  if(ps.length<min){alert("Für diese Turnierform braucht ihr mindestens "+min+" Teilnehmer.");return}
  let P=[...ps];if(TUS.los=="stat"){const sc=n=>{const p=[...S.players,...(SP?.teams?.["2"]?.players||[])].find(x=>x.name==n);return p?qs(p).q:0};P.sort((a,b)=>sc(b)-sc(a))}
  else for(let i=P.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[P[i],P[j]]=[P[j],P[i]]}
  let groups=null;if(TUS.mode=="grp"){const gc=tuGc(P.length);groups=Array.from({length:gc},()=>[]);
   P.forEach((n,i)=>{const row=Math.floor(i/gc),c=i%gc;groups[row%2?gc-1-c:c].push(n)})}
+ {const seen=new Set(),M={};P.forEach(n=>{let m=nk(n);while(seen.has(m))m+=" 2";seen.add(m);M[n]=m});P=P.map(n=>M[n]);if(groups)groups=groups.map(g=>g.map(n=>M[n]))}
  TU={v:2,name:TUS.name.trim()||"Vereinsturnier",mode:TUS.mode,game:TUS.game,legs:TUS.legs,rl:{},players:P,groups,adv:TUS.adv,third:TUS.third,bn:TUS.bn||1,res:{},datum:new Date().toLocaleDateString("de-DE")};TUT="live";TUA=null;tuSave();draw();scrollTo(0,0);tuLos()}
 function tuSetup(){const MO=[["ko","K.O.-System","Wer verliert, ist raus"],["dko","Doppel-K.O.","Raus erst nach der 2. Niederlage"],["grp","Gruppen + K.O.","Jeder gegen jeden, die Besten ins K.O."]];
  const sg=(k,v)=>`<div class="tsg">${v.map(([x,t])=>`<button class="${(TUS[k]??1)==x?"on":""}" aria-pressed="${(TUS[k]??1)==x}" onclick="TUS.${k}=${typeof x=="string"?`'${x}'`:x};draw()">${t}</button>`).join("")}</div>`;
- const np=(n,on,x="")=>`<label><input type="checkbox" ${TUS.sel[n]?"checked":""} onchange="tuPick(${on},this.checked)">${esc(n)}${x}</label>`;
+ const np=(n,on,x="")=>`<label><input type="checkbox" ${TUS.sel[n]?"checked":""} onchange="tuPick(${on},this.checked)">${esc(nk(n))}${x}<button class="gux nkb" aria-label="Namen von ${esc(n)} ändern" onclick="event.preventDefault();tuNick(decodeURIComponent('${encodeURIComponent(n)}'))">✎</button></label>`;
  return `<div class="tw"><div class="twh"><div><h2>Turnier planen</h2><div class="mu">Teilnehmer antippen, Turnierform wählen, auslosen.</div></div></div><div class="twr">${'<i class="on"></i>'.repeat(40)}</div><div class="twb">
  <h3>Name</h3><input style="width:100%" aria-label="Turniername" placeholder="z. B. Weihnachtsturnier" value="${esc(TUS.name)}" oninput="TUS.name=this.value">
  <h3>Wer spielt mit?</h3><div class="tnp">${S.players.map((p,i)=>np(p.name,`S.players[${i}].name`)).join("")}${P2().length?`<span class="tnh">2. Mannschaft</span>`+P2().map((n,i)=>np(n,`P2()[${i}]`)).join(""):""}${GU.length&&P2().length?`<span class="tnh">Gäste</span>`:""}${GU.map((g,i)=>np(g,`GU[${i}]`,`<button class="gux" aria-label="${esc(g)} entfernen" onclick="event.preventDefault();guDel(${i})">✕</button>`)).join("")}</div>${guForm("tu")}

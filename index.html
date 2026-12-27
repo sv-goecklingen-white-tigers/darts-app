@@ -11,11 +11,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="White Tigers">
 <meta name="theme-color" content="#101215">
-<meta name="description" content="Spiele, Tabelle, Statistik und Aufstellung der White Tigers – SV Göcklingen, Bezirksoberliga 1.">
+<meta name="description" content="Spiele, Tabelle, Statistik und Aufstellung der White Tigers – SV Göcklingen.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="White Tigers Göcklingen">
 <meta property="og:title" content="White Tigers Göcklingen">
-<meta property="og:description" content="Spiele, Tabelle, Statistik und Aufstellung – Bezirksoberliga 1">
+<meta property="og:description" content="Spiele, Tabelle, Statistik und Aufstellung der White Tigers">
 <meta property="og:url" content="https://sv-goecklingen-white-tigers.github.io/darts-app/">
 <meta property="og:image" content="https://sv-goecklingen-white-tigers.github.io/darts-app/bilder/vorschau.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -298,25 +298,43 @@ button.tm{cursor:pointer}button.tm:hover{background:#2c3136}.tm.auf{border-left-
 /* Intro beim Öffnen: Logo erscheint, Dart trifft das Bull, Schriftzug kommt */
 .sp{position:fixed;inset:0;z-index:100;background:#101215;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;cursor:pointer;transition:opacity .4s}
 .sp.out{opacity:0;pointer-events:none}.sp[hidden]{display:none}
-.sp-lg{position:relative;width:min(56vw,220px);animation:sp-in .5s cubic-bezier(.2,.8,.3,1.2) both}
-.sp-lg img{display:block;width:100%;border-radius:22px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
-.sp-lg.hit{animation:sp-in .5s cubic-bezier(.2,.8,.3,1.2) both,sp-hit .25s .85s ease-out}
-.sp-rg{position:absolute;left:50%;top:58%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:3px solid var(--ac);opacity:0;animation:sp-rg .6s .85s ease-out both}
-.sp-dt{position:absolute;left:50%;top:58%;width:0;height:0;animation:sp-fly .38s .5s cubic-bezier(.5,0,.9,.6) both}
-.sp-dt svg{position:absolute;left:0;top:-9px;width:86px;height:18px;transform-origin:0 50%;transform:rotate(-32deg)}
-.sp-tt{text-align:center;color:#fff;animation:up .45s 1s cubic-bezier(.2,.7,.3,1) both}
-.sp-tt b{display:block;font:800 38px/1 var(--disp);letter-spacing:1px;text-transform:uppercase}.sp-tt span{display:block;font-size:13px;color:#c9ced6;margin-top:6px}
-@keyframes sp-in{from{opacity:0;transform:scale(.6)}}
+.sp{overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#1c1f25 0,#0b0c0e 70%)}
+.sp-ti{position:absolute;width:min(78vw,560px);aspect-ratio:250/182;background:url(bilder/banner.jpg) no-repeat;background-size:360% auto;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 38%,transparent 72%);mask-image:radial-gradient(ellipse at 50% 50%,#000 38%,transparent 72%);filter:brightness(.55) contrast(1.35) blur(14px);opacity:0;animation:sp-tg 1.1s .15s ease-out forwards}
+.sp-ti.l{left:-14vw;top:3vh;background-position:0 0}.sp-ti.r{right:-14vw;bottom:2vh;background-position:100% 0;animation-delay:.4s}
+.sp-ti::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 22% 12%,rgba(255,150,40,.95) 0,transparent 7%),radial-gradient(circle at 64% 14%,rgba(255,150,40,.95) 0,transparent 7%);opacity:0;animation:sp-ey .9s 1.05s ease-out both}
+.sp-ti.r::after{background:radial-gradient(circle at 36% 12%,rgba(255,150,40,.95) 0,transparent 7%),radial-gradient(circle at 78% 14%,rgba(255,150,40,.95) 0,transparent 7%);animation-delay:1.25s}
+.sp-bd{position:relative;width:min(66vw,290px);aspect-ratio:1;animation:sp-bi .6s 1.05s cubic-bezier(.2,.8,.3,1.15) both}
+.sp-bd svg.bo{width:100%;height:100%;display:block;border-radius:50%;box-shadow:0 0 0 5px #1a1c20,0 0 60px rgba(240,138,36,.35),0 12px 40px rgba(0,0,0,.7)}
+.sp-dt{position:absolute;width:0;height:0;animation:sp-fly .32s cubic-bezier(.5,0,.9,.6) both}
+.sp-dt svg{position:absolute;left:0;top:-7px;width:64px;height:14px;transform-origin:0 50%;transform:rotate(-32deg);filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}
+.sp-rg{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:3px solid var(--ac);opacity:0;animation:sp-rg .6s ease-out both}
+.sp-bd.hit{animation:sp-bi .6s 1.05s cubic-bezier(.2,.8,.3,1.15) both,sp-hit .3s 2.55s ease-out}
+.sp-tt{position:relative;text-align:center;color:#fff;margin-top:6px}
+.sp-tt b{display:block;font:800 44px/1 var(--disp);letter-spacing:1px;text-transform:uppercase;animation:sp-sl .5s 2.75s cubic-bezier(.2,.9,.3,1.3) both;text-shadow:0 0 24px rgba(240,138,36,.55)}
+.sp-tt span{display:block;font-size:13px;letter-spacing:.5px;color:#c9ced6;margin-top:8px;animation:up .45s 3.15s cubic-bezier(.2,.7,.3,1) both}
+.sp-fk{position:absolute;left:50%;top:40%;width:5px;height:5px;margin:-2px;border-radius:50%;background:var(--ac);box-shadow:0 0 8px var(--ac);opacity:0;animation:sp-fk .9s var(--d) ease-out both}
+.sp.shake{animation:sp-sh .35s 1.2s}
+@keyframes sp-tg{to{opacity:.95;filter:brightness(.8) contrast(1.35) blur(0)}}
+@keyframes sp-ey{0%{opacity:0}35%{opacity:1}100%{opacity:.55}}
+@keyframes sp-bi{from{opacity:0;transform:scale(.3) rotate(-120deg)}}
 @keyframes sp-fly{from{transform:translate(70vw,-44vw);opacity:0}15%{opacity:1}}
-@keyframes sp-hit{40%{transform:scale(.96) rotate(-1.5deg)}}
-@keyframes sp-rg{from{opacity:1;transform:scale(.4)}to{opacity:0;transform:scale(5)}}
+@keyframes sp-hit{40%{transform:scale(.97) rotate(-1.2deg)}}
+@keyframes sp-rg{from{opacity:1;transform:scale(.4)}to{opacity:0;transform:scale(6)}}
+@keyframes sp-sl{from{opacity:0;transform:scale(2.2);letter-spacing:14px}}
+@keyframes sp-fk{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--x),var(--y))}}
+@keyframes sp-sh{20%{transform:translate(-4px,3px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-3px,-2px)}80%{transform:translate(2px,2px)}}
 </style></head><body>
-<div class="sp" id="sp" hidden><div class="sp-lg hit"><img src="bilder/logo.jpg" alt="White Tigers"><i class="sp-rg"></i><div class="sp-dt"><svg viewBox="0 0 86 18"><path d="M0 9L10 7.6V10.4Z" fill="#d7dbe0"/><rect x="10" y="6" width="26" height="6" rx="2" fill="#9aa3ae"/><path d="M14 6v6M18 6v6M22 6v6M26 6v6" stroke="#5f6670" stroke-width="1"/><rect x="36" y="7.6" width="20" height="2.8" fill="#2a2e35"/><path d="M54 9L86 0L78 9L86 18Z" fill="#f08a24"/><path d="M54 9L86 0L80 9Z" fill="#fff" opacity=".35"/></svg></div></div><div class="sp-tt"><b>White Tigers</b><span>SV Göcklingen · Bezirksoberliga 1</span></div></div>
+<div class="sp" id="sp" hidden><div class="sp-ti l"></div><div class="sp-ti r"></div><div class="sp-bd hit"><svg class="bo" id="spb" viewBox="-100 -100 200 200" aria-hidden="true"></svg><div class="sp-dt" style="left:50%;top:20%;animation-delay:1.75s"><svg viewBox="0 0 86 18"><path d="M0 9L10 7.6V10.4Z" fill="#d7dbe0"/><rect x="10" y="6" width="26" height="6" rx="2" fill="#9aa3ae"/><path d="M14 6v6M18 6v6M22 6v6M26 6v6" stroke="#5f6670" stroke-width="1"/><rect x="36" y="7.6" width="20" height="2.8" fill="#2a2e35"/><path d="M54 9L86 0L78 9L86 18Z" fill="#f08a24"/><path d="M54 9L86 0L80 9Z" fill="#fff" opacity=".35"/></svg></div><i class="sp-rg" style="left:50%;top:20%;animation-delay:2.05s"></i><div class="sp-dt" style="left:52.2%;top:21.8%;animation-delay:2.15s"><svg viewBox="0 0 86 18"><path d="M0 9L10 7.6V10.4Z" fill="#d7dbe0"/><rect x="10" y="6" width="26" height="6" rx="2" fill="#9aa3ae"/><path d="M14 6v6M18 6v6M22 6v6M26 6v6" stroke="#5f6670" stroke-width="1"/><rect x="36" y="7.6" width="20" height="2.8" fill="#2a2e35"/><path d="M54 9L86 0L78 9L86 18Z" fill="#f08a24"/><path d="M54 9L86 0L80 9Z" fill="#fff" opacity=".35"/></svg></div><i class="sp-rg" style="left:52.2%;top:21.8%;animation-delay:2.45s"></i><div class="sp-dt" style="left:50%;top:50%;animation-delay:2.55s"><svg viewBox="0 0 86 18"><path d="M0 9L10 7.6V10.4Z" fill="#d7dbe0"/><rect x="10" y="6" width="26" height="6" rx="2" fill="#9aa3ae"/><path d="M14 6v6M18 6v6M22 6v6M26 6v6" stroke="#5f6670" stroke-width="1"/><rect x="36" y="7.6" width="20" height="2.8" fill="#2a2e35"/><path d="M54 9L86 0L78 9L86 18Z" fill="#f08a24"/><path d="M54 9L86 0L80 9Z" fill="#fff" opacity=".35"/></svg></div><i class="sp-rg" style="left:50%;top:50%;animation-delay:2.85s"></i></div><div class="sp-tt"><b>White Tigers</b><span>SV Göcklingen · Darts</span></div></div>
 <script>
 /* Intro nur einmal pro Browser-Sitzung und nicht bei „Bewegung reduzieren“ */
-let intro=false;try{intro=!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("intro");sessionStorage.setItem("intro","1")}catch(e){}
+let intro=false;try{intro=!matchMedia("(prefers-reduced-motion: reduce)").matches&&(!sessionStorage.getItem("intro")||/[?&]intro=1/.test(location.search));sessionStorage.setItem("intro","1")}catch(e){}
 if(!intro)document.getElementById("sp").remove();
-else{const sp=document.getElementById("sp");sp.hidden=false;let done=false;const end=()=>{if(done)return;done=true;sp.classList.add("out");setTimeout(()=>{sp.remove();intro=false;if(typeof fx=="function")fx(document.getElementById("m"))},400)};sp.onclick=end;setTimeout(end,2100)}
+else{const sp=document.getElementById("sp");sp.hidden=false;let done=false;const end=()=>{if(done)return;done=true;sp.classList.add("out");setTimeout(()=>{sp.remove();intro=false;if(typeof fx=="function")fx(document.getElementById("m"))},400)};sp.onclick=end;setTimeout(end,4700);
+ {const N=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5],P=(r,a)=>[(r*Math.sin(a)).toFixed(2),(-r*Math.cos(a)).toFixed(2)],seg=(r1,r2,i)=>{const a1=(i*18-9)*Math.PI/180,a2=(i*18+9)*Math.PI/180,[x1,y1]=P(r2,a1),[x2,y2]=P(r2,a2),[x3,y3]=P(r1,a2),[x4,y4]=P(r1,a1);return `M${x1} ${y1}A${r2} ${r2} 0 0 1 ${x2} ${y2}L${x3} ${y3}A${r1} ${r1} 0 0 0 ${x4} ${y4}Z`};
+  let s='<circle r="100" fill="#0e0f11"/>';for(let i=0;i<20;i++){const bl=i%2==0,sg=bl?"#17181b":"#eadfc4",rg=bl?"#c0392b":"#1f8a4c";s+=`<path d="${seg(95.3,100,i)}" fill="${rg}"/><path d="${seg(62.9,95.3,i)}" fill="${sg}"/><path d="${seg(58.2,62.9,i)}" fill="${rg}"/><path d="${seg(9.4,58.2,i)}" fill="${sg}"/>`}
+  s+='<circle r="9.4" fill="#1f8a4c"/><circle r="3.7" fill="#c0392b"/>';document.getElementById("spb").innerHTML=s;
+  for(let k=0;k<16;k++){const a=Math.random()*6.28,d=60+Math.random()*90,f=document.createElement("i");f.className="sp-fk";f.style.cssText=`--x:${Math.cos(a)*d|0}px;--y:${Math.sin(a)*d|0}px;--d:${(2.8+Math.random()*.25).toFixed(2)}s;top:${46+Math.random()*4}%`;sp.appendChild(f)}
+  setTimeout(()=>sp.classList.add("shake"),0)}}
 </script>
 <header class="hd"><img class="ban" alt="White Tigers Göcklingen" src="bilder/banner.jpg"><div class="tt"><b>White Tigers</b><span>SV Göcklingen · Bezirksoberliga 1</span></div></header>
 <div id="dr" class="dr"><div class="dbk" onclick="menu(0)"></div><aside class="dp" id="dp" aria-label="Menü"></aside></div><nav id="nav"></nav><main id="m"></main>
@@ -333,7 +351,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const fd=d=>d?new Date(d+"T12:00").toLocaleDateString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"}):"";
 const setStatus=t=>$("#st").textContent=t;
 let tm;function save(){clearTimeout(tm);tm=setTimeout(async()=>{try{if(db){await db.doc("team/state").set({json:JSON.stringify(S)});setStatus("Gespeichert ✓")}}catch(e){setStatus("Speichern nicht möglich")}},400)}
-const SEITE="27.12.2026, 09:10 Uhr";
+const SEITE="27.12.2026, 09:20 Uhr";
 async function init(){
  dl={async save({filename,data}){const f=new File([data],filename,{type:data.type});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name=="AbortError")return}}const u=URL.createObjectURL(data),a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
  try{const r=await fetch("daten.json?v="+Date.now());if(!r.ok)throw 0;const j=await r.json();S={players:j.players||[],matches:j.matches||[]};IMGS=j.imgs||{};REPS=j.reps||{};LOGOS=j.logos||{};setStatus("Spieldaten vom "+(j.stand||"–"))}catch(e){setStatus("Daten konnten nicht geladen werden (daten.json fehlt?)")}
@@ -357,7 +375,7 @@ async function appInst(){menu(0);MO=false;if(IP){const p=IP;IP=null;p.prompt();t
 function nav(){cloneBan();const L=TABS.filter(t=>!MEHR.includes(t)&&(t!="Verwaltung"||canEd())),x=MEHR.includes(tab);
  const nb=t=>`<button class="${t==tab?"on":""}" onclick="go('${t}')">${IC[t]} ${t}</button>`,di=(t,c="")=>`<button class="dpi ${c} ${t==tab?"on":""}" onclick="go('${t}');menu(0)"><span>${IC[t]}</span>${t}</button>`;
  $("#nav").innerHTML=`<div class="nd">${L.map(nb).join("")}<div class="mw"><button class="${x?"on":""}" aria-haspopup="true" aria-expanded="${MO}" onclick="mehr()">${x?IC[tab]+" "+tab:"➕ Mehr"} ▾</button>${MO?`<div class="mm">${MEHR.map(nb).join("")}${instBtn()}</div>`:""}</div></div><div class="nm"><button onclick="menu(1)" aria-label="Menü öffnen">☰ Menü</button><span>${IC[tab]} ${tab}</span></div>`;
- $("#dp").innerHTML=`<div class="dh">${tig(46)}<div><b>White Tigers</b><small>Göcklingen · Bezirksoberliga 1</small></div></div>${L.map(t=>di(t)).join("")}<button class="dpi ${x&&!DO?"on":""}" aria-expanded="${DO}" onclick="DO=!DO;nav()"><span>➕</span>Mehr<i>${DO?"▴":"▾"}</i></button>${DO?MEHR.map(t=>di(t,"sub")).join("")+(standalone()?"":`<button class="dpi sub" onclick="appInst()"><span>📲</span>App installieren</button>`):""}<button class="dpi" style="margin-top:8px;color:var(--mu)" onclick="menu(0)"><span>✕</span>Schließen</button>`}
+ $("#dp").innerHTML=`<div class="dh">${tig(46)}<div><b>White Tigers</b><small>SV Göcklingen · Darts</small></div></div>${L.map(t=>di(t)).join("")}<button class="dpi ${x&&!DO?"on":""}" aria-expanded="${DO}" onclick="DO=!DO;nav()"><span>➕</span>Mehr<i>${DO?"▴":"▾"}</i></button>${DO?MEHR.map(t=>di(t,"sub")).join("")+(standalone()?"":`<button class="dpi sub" onclick="appInst()"><span>📲</span>App installieren</button>`):""}<button class="dpi" style="margin-top:8px;color:var(--mu)" onclick="menu(0)"><span>✕</span>Schließen</button>`}
 function mehr(o){MO=o??!MO;nav()}
 addEventListener("click",e=>{if(MO&&e.target.isConnected&&!e.target.closest(".mw"))mehr(false)});
 addEventListener("keydown",e=>{if(e.key=="Escape"&&MO)mehr(false)});

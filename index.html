@@ -360,7 +360,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const fd=d=>d?new Date(d+"T12:00").toLocaleDateString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"}):"";
 const setStatus=t=>$("#st").textContent=t;
 let tm;function save(){clearTimeout(tm);tm=setTimeout(async()=>{try{if(db){await db.doc("team/state").set({json:JSON.stringify(S)});setStatus("Gespeichert ✓")}}catch(e){setStatus("Speichern nicht möglich")}},400)}
-const SEITE="27.12.2026, 10:33 Uhr";
+const SEITE="27.12.2026, 10:47 Uhr";
 async function init(){
  dl={async save({filename,data}){const f=new File([data],filename,{type:data.type});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name=="AbortError")return}}const u=URL.createObjectURL(data),a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
  try{const r=await fetch("daten.json?v="+Date.now());if(!r.ok)throw 0;const j=await r.json();S={players:j.players||[],matches:j.matches||[]};IMGS=j.imgs||{};REPS=j.reps||{};LOGOS=j.logos||{};setStatus("Spieldaten vom "+(j.stand||"–"))}catch(e){setStatus("Daten konnten nicht geladen werden (daten.json fehlt?)")}
@@ -637,6 +637,21 @@ const tuLegs=k=>TU.rl&&TU.rl[k]||TU.legs;
 const tuBoSel=(k,fn)=>TUA!=null?`<span class="mu" style="font:600 14px var(--disp)">Best of ${tuLegs(k)}</span>`:`<select class="tusel" aria-label="Spielmodus dieser Runde" onchange="${fn||"tuBo"}('${k}',this.value)">${[1,3,5,7,9,11,13].map(n=>`<option value="${n}" ${tuLegs(k)==n?"selected":""}>Best of ${n}</option>`).join("")}</select>`;
 function tuBo(k,v){TU.rl=TU.rl||{};TU.rl[k]=+v;tuSave();tuRedraw()}
 /* Reihenfolge der K.-o.-Teilnehmer aus den Gruppen. Bei 3 Gruppen würden sonst Erster und Zweiter derselben Gruppe sofort wieder aufeinandertreffen. */
+/* Gruppen + Doppel-K.O.: TU.qn Spieler kommen insgesamt weiter (Gruppenplatz zuerst, dann Siege, Leg-Differenz, Legs).
+   Ausgelost wird zufällig, aber nur innerhalb derselben Gruppenplatz-Stufe: In Runde 1 spielt so Platz 1 gegen den Letzten, 2 gegen den Vorletzten usw.
+   TU.rs ist die Losnummer, damit die Auslosung bei jedem Neuzeichnen gleich bleibt. */
+const tuRng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let x=Math.imul(s^s>>>15,1|s);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296};
+function tuQ2(G,all){const E=[],mp=Math.min(Math.max(...G.map(g=>g.st.length)),TU.adv);for(let p=0;p<mp;p++){const row=[];G.forEach((g,i)=>{if(g.st[p])row.push({i,p,s:g.st[p]})});
+ if(all)row.sort((a,b)=>b.s.s-a.s.s||(b.s.lp-b.s.lm)-(a.s.lp-a.s.lm)||b.s.lp-a.s.lp||a.i-b.i);E.push(...row)}
+ const q=Math.min(TU.qn||E.length,E.length),Q=E.slice(0,q);
+ if(!all)return Q.map(x=>`${x.p+1}. Gruppe ${tuAB(x.i)}`);
+ const rng=tuRng(TU.rs||1);for(let p=0;p<mp;p++){const ix=Q.map((x,k)=>x.p==p?k:-1).filter(k=>k>=0);for(let k=ix.length-1;k>0;k--){const j=Math.floor(rng()*(k+1));[Q[ix[k]],Q[ix[j]]]=[Q[ix[j]],Q[ix[k]]]}}
+ /* Spieler derselben Gruppe möglichst nicht gleich in Runde 1 gegeneinander (getauscht wird nur innerhalb derselben Stufe) */
+ const n=Math.max(2,2**Math.ceil(Math.log2(Q.length))),o=seedOrder(n),opp=s=>{const k=o.indexOf(s);return k%2?o[k-1]:o[k+1]},bad=s=>{const z=opp(s);return Q[s-1]&&Q[z-1]&&Q[s-1].i==Q[z-1].i};
+ for(let pass=0;pass<2;pass++)for(let s=1;s<=Q.length;s++){if(!bad(s))continue;
+  for(let c=1;c<=Q.length;c++){if(c==s||c==opp(s)||Q[c-1].p!=Q[s-1].p)continue;
+   [Q[s-1],Q[c-1]]=[Q[c-1],Q[s-1]];if(!bad(s)&&!bad(c)&&!bad(opp(s))&&!bad(opp(c)))break;[Q[s-1],Q[c-1]]=[Q[c-1],Q[s-1]]}}
+ return Q.map(x=>x.s.n)}
 function tuQual(G,f){const Q=[];for(let p=0;p<TU.adv;p++){const row=G.map((g,i)=>g.st[p]?f(g,p,i):null);if(p==1&&G.length==3&&TU.v>=2)row.reverse();Q.push(...row.filter(x=>x!=null))}return Q}
 /* Alles, was die Ansichten brauchen: trees (Turnierbäume), plan (Runden in Spielreihenfolge), ms (alle echten Spiele), rank, ch */
 function tuData(){TUM={};const D={trees:[],plan:[],ch:null,G:null,pv:false};let total=null;
@@ -650,18 +665,18 @@ function tuData(){TUM={};const D={trees:[],plan:[],ch:null,G:null,pv:false};let 
   D.trees=[{h:"Gewinnerrunde",rs:W,frei:X.W},{h:"Verliererrunde",rs:LV},{h:"Großes Finale",rs:F}];raus(LV,0);if(D.ch){const l=X.GF[0].a==D.ch?X.GF[0].b:X.GF[0].a;if(P[l]){P[l].d=1e3;P[l].l="Finale"}}D.f2=!!X.GF[1]}
  if(TU.mode=="grp"){const G=D.G=tGrp(),all=G.every(g=>g.done);
   G.forEach((g,i)=>D.plan.push({t:"Gruppe "+tuAB(i),ms:g.ms,k:"G",g:1}));
-  const Q=tuQual(G,all?(g,p)=>g.st[p].n:(g,p,i)=>`${p+1}. Gruppe ${tuAB(i)}`),R=tKO(Q,all?"K":"KV"),rs=rd(R);D.trees=[{h:"",rs,frei:R}];D.pv=!all;
-  if(all){D.ch=R[R.length-1][0].W;raus(rs,0);D.plan.push(...rs);G.forEach(g=>g.st.forEach((s,p)=>{if(p>=TU.adv){P[s.n].d=-p;P[s.n].l="Gruppenphase"}}))}
+  const Q=TU.rs?tuQ2(G,all):tuQual(G,all?(g,p)=>g.st[p].n:(g,p,i)=>`${p+1}. Gruppe ${tuAB(i)}`),R=tKO(Q,all?"K":"KV"),rs=rd(R);D.trees=[{h:"",rs,frei:R}];D.pv=!all;if(all&&TU.rs)D.qs=Q;
+  if(all){D.ch=R[R.length-1][0].W;raus(rs,0);D.plan.push(...rs);G.forEach(g=>g.st.forEach((s,p)=>{if(TU.rs?!Q.includes(s.n):p>=TU.adv){P[s.n].d=-p;P[s.n].l="Gruppenphase"}}))}
   total=G.reduce((a,g)=>a+g.ms.length,0)+Math.max(0,Q.length-1)}
 
  if(TU.mode=="gdk"){const G=D.G=tGrp(),all=G.every(g=>g.done);
   G.forEach((g,i)=>D.plan.push({t:"Gruppe "+tuAB(i),ms:g.ms,k:"G",g:1}));
-  const Q=tuQual(G,all?(g,p)=>g.st[p].n:(g,p,i)=>`${p+1}. Gruppe ${tuAB(i)}`),X=tDKO(Q,all?"":"V");let c=0;
+  const Q=tuQ2(G,all),X=tDKO(Q,all?"":"V");if(all)D.qs=Q;let c=0;
   const W=X.W.map((ms,i)=>({t:i==X.W.length-1?"Finale Gewinnerrunde":"Gewinnerrunde "+(i+1),s:i==X.W.length-1?"Finale Gewinner":"Runde "+(i+1),ms,k:"W"+(i+1)})),
    L=X.LB.map(ms=>ms.some(tuReal)?{t:"Verliererrunde "+(++c),s:"Runde "+c,ms,k:"L"+c}:null),F=[{t:"Finale",ms:[X.GF[0]],k:"F"}];if(X.GF[1])F.push({t:"Entscheidung",ms:[X.GF[1]],k:"F"});
   const pl=[];W.forEach((r,w)=>{pl.push(r);(w?[L[2*w-1],L[2*w]]:[L[0]]).forEach(x=>x&&pl.push(x))});pl.push(...F);const LV=L.filter(Boolean);
   D.trees=[{h:"Gewinnerrunde",rs:W,frei:X.W},{h:"Verliererrunde",rs:LV},{h:"Großes Finale",rs:F}];D.pv=!all;
-  if(all){D.ch=X.ch;D.plan.push(...pl);raus(LV,0);if(D.ch){const l=X.GF[0].a==D.ch?X.GF[0].b:X.GF[0].a;if(P[l]){P[l].d=1e3;P[l].l="Finale"}}D.f2=!!X.GF[1];G.forEach(g=>g.st.forEach((s,p)=>{if(p>=TU.adv){P[s.n].d=-p;P[s.n].l="Gruppenphase"}}))}
+  if(all){D.ch=X.ch;D.plan.push(...pl);raus(LV,0);if(D.ch){const l=X.GF[0].a==D.ch?X.GF[0].b:X.GF[0].a;if(P[l]){P[l].d=1e3;P[l].l="Finale"}}D.f2=!!X.GF[1];G.forEach(g=>g.st.forEach((s,p)=>{if(!Q.includes(s.n)){P[s.n].d=-p;P[s.n].l="Gruppenphase"}}))}
   else total=G.reduce((a,g)=>a+g.ms.length,0)+pl.reduce((a,r)=>a+r.ms.filter(tuReal).length,0)}
  if(D.ch==BYE)D.ch=null;if(D.ch){P[D.ch].d=1e5;P[D.ch].l="Turniersieger"}
  D.plan.forEach(r=>r.ms.forEach(m=>{m.k=r.k;m.t=r.t;TUM[m.id]=m}));
@@ -761,15 +776,15 @@ function tuLos(){const B=TU.groups?TU.groups.map((g,i)=>["Gruppe "+tuAB(i),g]):t
 function tuLosEnd(){tuOff();TUI=true;draw();scrollTo(0,0)}
 const tuList=()=>allNames().filter(n=>TUS.sel[n]);
 const tuGc=n=>Math.max(1,Math.min(TUS.gc||Math.max(1,Math.round(n/4)),Math.floor(n/2)));
-const tuMin=()=>TUS.mode=="gdk"?6:TUS.mode=="grp"?4:TUS.mode=="dko"?3:2;
+const tuMin=()=>TUS.mode=="gdk"?4:TUS.mode=="grp"?4:TUS.mode=="dko"?3:2;
 /* Anzahl Spiele und grobe Dauer: Minuten pro Leg je Spiel, übliche Zahl gespielter Legs, 3 Minuten Wechsel */
 function tuPlan(){const n=tuList().length;if(n<tuMin())return `<b>${n} Teilnehmer</b>Mindestens ${tuMin()} auswählen`;
  // zeit = Zahl der Spiele nacheinander; K.o.-Runden lassen sich nur innerhalb einer Runde auf die Boards verteilen
  const bn=Math.min(TUS.bn||1,Math.floor(n/2)),ko=k=>{let z=0,p=k>1?2**Math.ceil(Math.log2(k)):1,m=k-p/2;while(p>1){z+=Math.ceil(m/bn);p/=2;m=p/2}return z};
  const p3=TUS.mode=="ko"&&TUS.third&&n>3?1:0;let sp=n-1+p3,zeit=ko(n)+p3;if(TUS.mode=="dko"){sp=2*n-2;zeit=Math.max(Math.ceil(sp/bn),2*ko(n))}
- if(TUS.mode=="grp"){const g=tuGc(n);let q=0;sp=0;for(let i=0;i<g;i++){const k=Math.floor(n/g)+(i<n%g?1:0);sp+=k*(k-1)/2;q+=Math.min(k,TUS.adv)}zeit=Math.ceil(sp/bn)+ko(q);sp+=Math.max(0,q-1)}
+ if(TUS.mode=="grp"){const g=tuGc(n);let q=Math.min(TUS.qn||n,n);sp=0;for(let i=0;i<g;i++){const k=Math.floor(n/g)+(i<n%g?1:0);sp+=k*(k-1)/2}zeit=Math.ceil(sp/bn)+ko(q);sp+=Math.max(0,q-1)}
 
- if(TUS.mode=="gdk"){const g=tuGc(n);let q=0;sp=0;for(let i=0;i<g;i++){const k=Math.floor(n/g)+(i<n%g?1:0);sp+=k*(k-1)/2;q+=Math.min(k,TUS.adv)}if(q<3)return `<b>${n} Teilnehmer</b>Zu wenige kommen weiter (mindestens 3): mehr Gruppenplätze wählen`;const dk=2*q-2;zeit=Math.ceil(sp/bn)+Math.max(Math.ceil(dk/bn),2*ko(q));sp+=dk}
+ if(TUS.mode=="gdk"){const g=tuGc(n);let q=Math.min(TUS.qn||n,n);sp=0;for(let i=0;i<g;i++){const k=Math.floor(n/g)+(i<n%g?1:0);sp+=k*(k-1)/2}if(q<3)return `<b>${n} Teilnehmer</b>Mindestens 3 müssen weiterkommen`;const dk=2*q-2;zeit=Math.ceil(sp/bn)+Math.max(Math.ceil(dk/bn),2*ko(q));sp+=dk}
  const m=zeit*(({301:3.5,701:7,Cricket:8}[TUS.game]||5)*({1:1,3:2.5,5:4.1,7:5.8,9:7.5}[TUS.legs])+3),h=Math.max(.5,Math.round(m/30)/2);
  return `<b>${n} Teilnehmer, ${sp} ${sp==1?"Spiel":"Spiele"}</b>Grob geschätzt ${String(h).replace(".",",")} ${h==1?"Stunde":"Stunden"}`}
 const tuInfo=()=>{const e=$("#tuinf");if(e)e.innerHTML=tuPlan()};
@@ -784,8 +799,8 @@ function tuStart(){const ps=tuList(),min=tuMin();
  let groups=null;if(TUS.mode=="grp"||TUS.mode=="gdk"){const gc=tuGc(P.length);groups=Array.from({length:gc},()=>[]);
   P.forEach((n,i)=>{const row=Math.floor(i/gc),c=i%gc;groups[row%2?gc-1-c:c].push(n)})}
  {const seen=new Set(),M={};P.forEach(n=>{let m=nk(n);while(seen.has(m))m+=" 2";seen.add(m);M[n]=m});P=P.map(n=>M[n]);if(groups)groups=groups.map(g=>g.map(n=>M[n]))}
- if(TUS.mode=="gdk"){const q=groups.reduce((a,g)=>a+Math.min(g.length,TUS.adv),0);if(q<3){alert("Beim Doppel-K.O. nach der Gruppenphase müssen mindestens 3 Spieler weiterkommen. Wähle mehr Gruppenplätze oder weniger Gruppen.");return}}
- TU={v:2,name:TUS.name.trim()||"Vereinsturnier",mode:TUS.mode,game:TUS.game,legs:TUS.legs,rl:{},players:P,groups,adv:TUS.adv,third:TUS.third,bn:TUS.bn||1,res:{},datum:new Date().toLocaleDateString("de-DE")};TUT="live";TUA=null;tuSave();draw();scrollTo(0,0);tuLos()}
+ if(TUS.mode=="gdk"){const q=Math.min(TUS.qn||P.length,P.length);if(q<3){alert("Beim Doppel-K.O. nach der Gruppenphase müssen mindestens 3 Spieler weiterkommen.");return}}
+ TU={v:2,name:TUS.name.trim()||"Vereinsturnier",mode:TUS.mode,game:TUS.game,legs:TUS.legs,rl:{},players:P,groups,adv:99,qn:Math.min(TUS.qn||P.length,P.length),rs:Math.floor(Math.random()*2147483647),third:TUS.third,bn:TUS.bn||1,res:{},datum:new Date().toLocaleDateString("de-DE")};TUT="live";TUA=null;tuSave();draw();scrollTo(0,0);tuLos()}
 function tuSetup(){const MO=[["ko","K.O.-System","Wer verliert, ist raus"],["dko","Doppel-K.O.","Raus erst nach der 2. Niederlage"],["grp","Gruppen + K.O.","Jeder gegen jeden, die Besten ins K.O."],["gdk","Gruppen + Doppel-K.O.","Jeder gegen jeden, danach Doppel-K.O. der Besten"]];
  const sg=(k,v)=>`<div class="tsg">${v.map(([x,t])=>`<button class="${(TUS[k]??1)==x?"on":""}" aria-pressed="${(TUS[k]??1)==x}" onclick="TUS.${k}=${typeof x=="string"?`'${x}'`:x};draw()">${t}</button>`).join("")}</div>`;
  const np=(n,on,x="")=>`<label><input type="checkbox" ${TUS.sel[n]?"checked":""} onchange="tuPick(${on},this.checked)">${esc(nk(n))}${x}<button class="gux nkb" aria-label="Namen von ${esc(n)} ändern" onclick="event.preventDefault();tuNick(decodeURIComponent('${encodeURIComponent(n)}'))">✎</button></label>`;
@@ -793,7 +808,7 @@ function tuSetup(){const MO=[["ko","K.O.-System","Wer verliert, ist raus"],["dko
  <h3>Name</h3><input style="width:100%" aria-label="Turniername" placeholder="z. B. Weihnachtsturnier" value="${esc(TUS.name)}" oninput="TUS.name=this.value">
  <h3>Wer spielt mit?</h3><div class="tnp">${S.players.map((p,i)=>np(p.name,`S.players[${i}].name`)).join("")}${P2().length?`<span class="tnh">2. Mannschaft</span>`+P2().map((n,i)=>np(n,`P2()[${i}]`)).join(""):""}${GU.length&&P2().length?`<span class="tnh">Gäste</span>`:""}${GU.map((g,i)=>np(g,`GU[${i}]`,`<button class="gux" aria-label="${esc(g)} entfernen" onclick="event.preventDefault();guDel(${i})">✕</button>`)).join("")}</div>${guForm("tu")}
  <h3>Turnierform</h3><div class="tsm">${MO.map(([k,t,d])=>`<button class="${TUS.mode==k?"on":""}" aria-pressed="${TUS.mode==k}" onclick="TUS.mode='${k}';draw()"><b>${t}</b><small>${d}</small></button>`).join("")}</div>
- ${TUS.mode=="grp"||TUS.mode=="gdk"?`<h3>Gruppen</h3>${sg("gc",[[0,"Automatisch"],[1,1],[2,2],[3,3],[4,4]])}<h3>Wer kommt weiter?</h3>${sg("adv",[[1,"Nur Gruppensieger"],[2,"Die Besten 2 je Gruppe"]])}`:""}
+ ${TUS.mode=="grp"||TUS.mode=="gdk"?`<h3>Gruppen</h3>${sg("gc",[[0,"Automatisch"],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6]])}${TUS.mode=="gdk"||TUS.mode=="grp"?`<h3>Wie viele kommen aus den Gruppen weiter?</h3><div class="row"><select class="tusel" aria-label="Anzahl Weiterkommende insgesamt" onchange="TUS.qn=+this.value;tuInfo()"><option value="0" ${!TUS.qn?"selected":""}>Alle</option>${Array.from({length:22},(_,i)=>i+3).map(n=>`<option value="${n}" ${TUS.qn==n?"selected":""}>${n} Spieler insgesamt</option>`).join("")}</select></div><p class="mu" style="font-size:13px;margin:6px 0 0">Es kommen die Besten über alle Gruppen weiter (Gruppenplatz zuerst, dann Siege und Legs). Danach wird zufällig ausgelost, aber so, dass der Beste gegen den Letzten spielt, der Zweitbeste gegen den Vorletzten und so weiter.</p>`:`<h3>Wer kommt weiter?</h3>${sg("adv",[[1,"Nur Gruppensieger"],[2,"Die Besten 2"],[3,"Die Besten 3"],[99,"Alle"]])}`}`:""}
  ${TUS.mode=="ko"?`<label class="row" style="gap:10px"><input type="checkbox" ${TUS.third?"checked":""} onchange="TUS.third=this.checked;tuInfo()">Spiel um Platz 3</label>`:""}
  <h3>Spiel</h3>${sg("game",["501","301","701","Cricket","501 Double In/Double Out"].map(x=>[x,x]))}
  <h3>Länge ${TUS.mode=="grp"||TUS.mode=="gdk"?"in der Gruppenphase":"zum Start"}</h3>${sg("legs",[1,3,5,7,9].map(n=>[n,"Best of "+n]))}<p class="mu" style="font-size:13px;margin:6px 0 0">Spätere Runden, zum Beispiel das Finale, könnt ihr während des Turniers einzeln verlängern.</p>
@@ -817,7 +832,7 @@ function tuView(){if(TUB)return tuBig();if(!TU.game){TU.game=TU.bo||"501";TU.leg
  if(TUT=="plan"){let gs=0;h=D.plan.map(r=>{const v=r.ms.filter(tuReal);if(!v.length)return"";const s=r.g&&gs++?"":tuBoSel(r.k);return `<h3>${esc(r.t)} ${s}</h3><div class="twg">${v.map(m=>tuCard(m)).join("")}</div>`}).join("")+(D.pv?`<p class="mu">Die K.O.-Spiele kommen dazu, sobald alle Gruppenspiele eingetragen sind.</p>`:"")}
  if(TUT=="baum"){h=(D.pv?`<p class="mu" style="margin:0 0 12px">Vorschau: Die Namen erscheinen, sobald alle Gruppenspiele eingetragen sind.</p>`:"")+D.trees.map(t=>{const s=tuTree(t.rs,{pv:D.pv});return s?(t.h?`<h3>${t.h}</h3>`:"")+(D.pv?"":t.frei?tuFrei(t.frei):"")+s:""}).join("")+(D.p3?`<h3>Spiel um Platz 3 ${tuBoSel("P3")}</h3><div style="width:200px">${tuCard(D.p3.ms[0])}</div>`:"");
   if(D.f2)h+='<p class="mu" style="font-size:13px">Der Sieger der Verliererrunde hat das Finale gewonnen. Jetzt haben beide eine Niederlage, das Entscheidungsspiel bringt den Turniersieger.</p>'}
- if(TUT=="tab"){h=sieger+(D.G?`<div class="twg" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px">${D.G.map((g,i)=>`<div><h3 style="margin-top:0">Gruppe ${tuAB(i)}</h3><table class="tta"><tr><th></th><th class="n">Name</th><th>Sp.</th><th>Siege</th><th>Legs</th></tr>${g.st.map((s,j)=>`<tr class="${j<TU.adv?"q":""}"><td>${j+1}</td><td class="n">${esc(s.n)}</td><td>${s.sp}</td><td>${s.s}</td><td>${s.lp}:${s.lm}</td></tr>`).join("")}</table></div>`).join("")}</div><p class="mu" style="font-size:13px">Grün markierte Plätze kommen weiter. Bei gleich vielen Siegen zählen Leg-Differenz, mehr Legs und der direkte Vergleich.</p>`:"")+(D.pv?"":`<h3>${D.ch?"Endstand":"Zwischenstand"}</h3>${rt}`)}
+ if(TUT=="tab"){h=sieger+(D.G?`<div class="twg" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px">${D.G.map((g,i)=>`<div><h3 style="margin-top:0">Gruppe ${tuAB(i)}</h3><table class="tta"><tr><th></th><th class="n">Name</th><th>Sp.</th><th>Siege</th><th>Legs</th></tr>${g.st.map((s,j)=>`<tr class="${(TU.rs?D.qs&&D.qs.includes(s.n):j<TU.adv)?"q":""}"><td>${j+1}</td><td class="n">${esc(s.n)}</td><td>${s.sp}</td><td>${s.s}</td><td>${s.lp}:${s.lm}</td></tr>`).join("")}</table></div>`).join("")}</div><p class="mu" style="font-size:13px">Grün markierte Plätze kommen weiter. Bei gleich vielen Siegen zählen Leg-Differenz, mehr Legs und der direkte Vergleich.</p>`:"")+(D.pv?"":`<h3>${D.ch?"Endstand":"Zwischenstand"}</h3>${rt}`)}
  const cl=TUI?" twi":"",fl=TUF;TUF=null;TUI=false;
  return `<div class="tw"><div class="twh"><div><h2>${esc(TU.name)}</h2><div class="mu">${TUN[TU.mode]}, ${esc(TU.game)}, ${TU.players.length} Teilnehmer, ${esc(TU.datum)}</div></div>${ro?`<button class="twe" style="border-color:var(--bd);color:var(--tx);background:none" onclick="tuArch(null)">Zurück</button>`:`<button class="twe" onclick="tuFrag()">Turnier beenden</button>`}<button class="twe gbo" onclick="tuGB(true)">📺 Großbild</button></div>
  <div class="twr" aria-hidden="true">${Array.from({length:D.total},(_,i)=>`<i class="${i<D.done?"on":""}${fl&&i==D.done-1?" neu":""}"></i>`).join("")}</div><div class="twp"><span>${D.done} von ${D.total} Spielen gespielt</span>${D.ch||ro?"":`<span>${D.rank.filter(p=>p.d==1e4).length} noch dabei</span>`}</div>
@@ -845,7 +860,7 @@ function tuBig(){if(!TU.game){TU.game=TU.bo||"501";TU.legs=TU.legs||3}TU.rl=TU.r
  const sieger=D.ch?`<div class="tsi"><div><small>Turniersieger</small><b>${esc(D.ch)}</b></div>${ro?"":`<button onclick="tuChamp()">Siegerehrung</button>`}</div>`:"";
  const a=D.ready.length?`<h3>Jetzt am Board</h3>${bs}`:`${sieger}<h3>Endstand</h3>${rt}`;
  const b=(q.length?`<h3>Danach</h3>${li(q.slice(0,5))}${q.length>5?`<p class="mu" style="font-size:13px">und ${q.length-5} weitere</p>`:""}`:"")+(lg.length?`<h3>Zuletzt gespielt</h3>${li(lg.map(i=>TUM[i]))}`:"");
- const gr=D.G?D.G.map((g,i)=>`<div><h3 style="margin-top:0">Gruppe ${tuAB(i)}</h3><table class="tta"><tr><th></th><th class="n">Name</th><th>Sp.</th><th>Siege</th><th>Legs</th></tr>${g.st.map((s,j)=>`<tr class="${j<TU.adv?"q":""}"><td>${j+1}</td><td class="n">${esc(s.n)}</td><td>${s.sp}</td><td>${s.s}</td><td>${s.lp}:${s.lm}</td></tr>`).join("")}</table></div>`).join(""):"";
+ const gr=D.G?D.G.map((g,i)=>`<div><h3 style="margin-top:0">Gruppe ${tuAB(i)}</h3><table class="tta"><tr><th></th><th class="n">Name</th><th>Sp.</th><th>Siege</th><th>Legs</th></tr>${g.st.map((s,j)=>`<tr class="${(TU.rs?D.qs&&D.qs.includes(s.n):j<TU.adv)?"q":""}"><td>${j+1}</td><td class="n">${esc(s.n)}</td><td>${s.sp}</td><td>${s.s}</td><td>${s.lp}:${s.lm}</td></tr>`).join("")}</table></div>`).join(""):"";
  const bm=D.trees.map(t=>{const s=tuTree(t.rs,{pv:D.pv});return s?(t.h?`<h3>${t.h}</h3>`:"")+(D.pv?"":t.frei?tuFrei(t.frei):"")+s:""}).join("")+(D.p3?`<h3>Spiel um Platz 3</h3><div style="width:200px">${tuCard(D.p3.ms[0])}</div>`:"");
  const c=D.G?`<h3>Gruppen</h3><div class="gbgr">${gr}</div>`+(D.pv?"":`<h3>${TU.mode=="gdk"?"Doppel-K.O.":"K.O.-Runde"}</h3>`+bm):`<h3>Turnierbaum</h3>${bm}`;
  setTimeout(()=>{gbFit();const c=document.querySelector('#gbv .auf'),w=c&&c.closest('.tuw2');if(w)w.scrollLeft=Math.max(0,c.parentNode.offsetLeft-24)},0);

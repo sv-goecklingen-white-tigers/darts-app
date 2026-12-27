@@ -360,7 +360,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const fd=d=>d?new Date(d+"T12:00").toLocaleDateString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"}):"";
 const setStatus=t=>$("#st").textContent=t;
 let tm;function save(){clearTimeout(tm);tm=setTimeout(async()=>{try{if(db){await db.doc("team/state").set({json:JSON.stringify(S)});setStatus("Gespeichert ✓")}}catch(e){setStatus("Speichern nicht möglich")}},400)}
-const SEITE="27.12.2026, 10:47 Uhr";
+const SEITE="27.12.2026, 11:29 Uhr";
 async function init(){
  dl={async save({filename,data}){const f=new File([data],filename,{type:data.type});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name=="AbortError")return}}const u=URL.createObjectURL(data),a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
  try{const r=await fetch("daten.json?v="+Date.now());if(!r.ok)throw 0;const j=await r.json();S={players:j.players||[],matches:j.matches||[]};IMGS=j.imgs||{};REPS=j.reps||{};LOGOS=j.logos||{};setStatus("Spieldaten vom "+(j.stand||"–"))}catch(e){setStatus("Daten konnten nicht geladen werden (daten.json fehlt?)")}
@@ -845,7 +845,9 @@ async function wl(on){try{if(on&&navigator.wakeLock&&!WL&&!document.hidden){WL=a
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&(TUB||(tab=="Turnier"&&TU)))wl(true)});
 function tuGB(on,quiet){TUB=on;if(!on){const f=document.fullscreenElement||document.webkitFullscreenElement;if(f)(document.exitFullscreen||document.webkitExitFullscreen).call(document)}if(!quiet){if(on)wl(true);anim=false;draw();scrollTo(0,0)}else document.body.classList.remove("gb")}
 function tuFull(){const e=document.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen;if(f)f.call(e);else alert("Dieses Gerät kennt keinen Vollbildmodus. Tipp: Seite zum Home-Bildschirm hinzufügen.")}
-function gbFit(){const e=document.getElementById("gbv");if(!e)return;const w=innerWidth,z=w>=1000?Math.max(.9,Math.min(2,Math.min(w/1280,innerHeight/720))):1;const fx=w>=1000&&innerHeight>=560;e.classList.toggle("fx",fx);e.style.zoom=z;e.style.minHeight=(innerHeight/z)+"px";e.style.height=fx?(innerHeight/z)+"px":""}
+function gbFit(){const e=document.getElementById("gbv");if(!e)return;const w=innerWidth,z=w>=1000?Math.max(.9,Math.min(2,Math.min(w/1280,innerHeight/720))):1;const fx=w>=1000&&innerHeight>=560;e.classList.toggle("fx",fx);e.style.zoom=z;e.style.minHeight=(innerHeight/z)+"px";e.style.height=fx?(innerHeight/z)+"px":"";
+ /* Passt der Inhalt nicht auf den Bildschirm, lieber normal scrollen statt Spalten abzuschneiden */
+ if(fx&&(e.scrollHeight>e.clientHeight+2||[...e.querySelectorAll(".gbc")].some(c=>c.scrollHeight>c.clientHeight+2))){e.classList.remove("fx");e.style.height="";e.style.minHeight=(innerHeight/z)+"px"}}
 addEventListener("resize",()=>{if(TUB)gbFit()});
 addEventListener("keydown",e=>{if(e.key=="Escape"&&TUB&&!document.getElementById("tux")&&!document.querySelector(".tz"))tuGB(false)});
 addEventListener("storage",e=>{if(e.key!="wt-turnier"&&e.key!="wt-turnier-archiv")return;try{TU=JSON.parse(localStorage.getItem("wt-turnier")||"null");TH=JSON.parse(localStorage.getItem("wt-turnier-archiv")||"[]")}catch(x){return}if(tab=="Turnier"&&!document.getElementById("tux")){if(TUA!=null&&!TH[TUA])TUA=null;TUI=false;draw()}});

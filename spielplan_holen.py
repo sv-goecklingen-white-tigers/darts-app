@@ -30,6 +30,10 @@ KORREKTUREN = {
 }
 
 
+# Falsch geschriebene Namen im Online-Spielbericht; auf den Papierbögen steht es richtig.
+NAMEN = {"Lucas Stugard": "Luca Stugard"}
+
+
 def laden(url):
     """Die BDL bricht Verbindungen gelegentlich ab, deshalb bis zu drei Versuche."""
     for versuch in range(3):
@@ -103,14 +107,14 @@ def bericht_lesen(seite, name):
             erg = re.fullmatch(r"(\d+) ?: ?(\d+)", z[4])
             if not erg:
                 return None
-            links = {"name": z[3], "sl": anzahl(z[0]), "hf": anzahl(z[1]), "a180": anzahl(z[2])}
-            rechts = {"name": z[5], "a180": anzahl(z[6]), "hf": anzahl(z[7]), "sl": anzahl(z[8])}
+            links = {"name": NAMEN.get(z[3], z[3]), "sl": anzahl(z[0]), "hf": anzahl(z[1]), "a180": anzahl(z[2])}
+            rechts = {"name": NAMEN.get(z[5], z[5]), "a180": anzahl(z[6]), "hf": anzahl(z[7]), "sl": anzahl(z[8])}
             a, b = int(erg[1]), int(erg[2])
             partien.append({"doppel": klasse == "doppel", "a": a if heim else b, "b": b if heim else a,
                             "wir": [links if heim else rechts]})
         elif len(z) == 6 and partien:  # zweite Zeile: der Doppelpartner
-            links = {"name": z[2], "hf": anzahl(z[0]), "a180": anzahl(z[1]), "sl": 0}
-            rechts = {"name": z[3], "a180": anzahl(z[4]), "hf": anzahl(z[5]), "sl": 0}
+            links = {"name": NAMEN.get(z[2], z[2]), "hf": anzahl(z[0]), "a180": anzahl(z[1]), "sl": 0}
+            rechts = {"name": NAMEN.get(z[3], z[3]), "a180": anzahl(z[4]), "hf": anzahl(z[5]), "sl": 0}
             partner = links if heim else rechts
             partner["sl"] = partien[-1]["wir"][0]["sl"]  # ein Short Leg im Doppel zählt für beide
             partien[-1]["wir"].append(partner)

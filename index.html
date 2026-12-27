@@ -355,12 +355,13 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const fd=d=>d?new Date(d+"T12:00").toLocaleDateString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"}):"";
 const setStatus=t=>$("#st").textContent=t;
 let tm;function save(){clearTimeout(tm);tm=setTimeout(async()=>{try{if(db){await db.doc("team/state").set({json:JSON.stringify(S)});setStatus("Gespeichert ✓")}}catch(e){setStatus("Speichern nicht möglich")}},400)}
-const SEITE="27.12.2026, 09:25 Uhr";
+const SEITE="27.12.2026, 09:27 Uhr";
 async function init(){
  dl={async save({filename,data}){const f=new File([data],filename,{type:data.type});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name=="AbortError")return}}const u=URL.createObjectURL(data),a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
  try{const r=await fetch("daten.json?v="+Date.now());if(!r.ok)throw 0;const j=await r.json();S={players:j.players||[],matches:j.matches||[]};IMGS=j.imgs||{};REPS=j.reps||{};LOGOS=j.logos||{};setStatus("Spieldaten vom "+(j.stand||"–"))}catch(e){setStatus("Daten konnten nicht geladen werden (daten.json fehlt?)")}
  try{const r=await fetch("tabelle.json?v="+Date.now());if(r.ok)TAB=await r.json()}catch(e){}
  try{const r=await fetch("spielplan.json?v="+Date.now());if(r.ok){SP=await r.json();spMerge()}}catch(e){}
+ try{const r=await fetch("pokal2.json?v="+Date.now());if(r.ok){const j=await r.json();P2K={games:j.games||[],players:j.players||{}}}}catch(e){}
  if(TAB&&TAB.stand)$("#st").textContent+=" · Tabelle vom "+TAB.stand;$("#st").title="Seitenversion: "+SEITE;
  draw()}
 /* Die Extras liegen gebündelt unter „Mehr“: am PC als Aufklappmenü, am Handy als Gruppe im Seitenmenü */
@@ -398,12 +399,14 @@ const sorted=()=>[...S.matches].sort((a,b)=>(a.date||"").localeCompare(b.date||"
 let SP=null,TEAM=1;try{TEAM=+localStorage.getItem("wt-team")||1}catch(e){}
 const T2=()=>TEAM==2&&SP&&SP.teams&&SP.teams["2"]||null;
 const wir=()=>"White Tigers"+(T2()?" 2":"");
-const liste=()=>T2()?T2().games.map(g=>({...g,rid:g.id,id:"z"+g.sp,type:"Liga"})).sort((a,b)=>a.date.localeCompare(b.date)):sorted();
+/* Pokalspiele der 2. Mannschaft stehen von Hand in pokal2.json (die BDL-Abfrage liefert nur die Liga) */
+let P2K={games:[],players:{}};
+const liste=()=>T2()?[...T2().games.map(g=>({...g,rid:g.id,id:"z"+g.sp,type:"Liga"})),...P2K.games.map((g,i)=>({...g,id:"zp"+i,type:"Pokal"}))].sort((a,b)=>a.date.localeCompare(b.date)):sorted();
 function spMerge(){for(const g of SP?.teams?.["1"]?.games||[]){const m=S.matches.find(m=>m.type=="Liga"&&m.sp==g.sp);
  if(!m||m.bye||g.bye||lk(m.opp)!=lk(g.opp))continue;
  if(!played(m)){if(g.sa!=null){m.sa=g.sa;m.sb=g.sb}else{m.date=g.date;m.time=g.time}delete m.chk}
  if(!m.loc)m.loc=g.loc}}
-const DS=()=>T2()?{players:T2().players||[],matches:liste()}:S;
+const DS=()=>{if(!T2())return S;const pl=(T2().players||[]).map(p=>({...p,sp:P2K.players[p.name]||p.sp||{}}));Object.keys(P2K.players).forEach(n=>{if(!pl.find(p=>p.name==n))pl.push({name:n,s:{},sp:P2K.players[n]})});return{players:pl,matches:liste()}};
 const bdl=(m,c)=>m.rid&&m.g?`<a class="b g ${c}" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none" href="https://www.badischedartliga.de/results/gameResult_${esc(m.rid)}.html" target="_blank" rel="noopener" title="Spielbericht bei der BDL" aria-label="Spielbericht ${esc(m.opp)} bei der BDL">📋</a>`:"";
 function teamWahl(n){SPL="";TEAM=n;try{localStorage.setItem("wt-team",n)}catch(e){}anim=true;draw()}
 const teamBtns=()=>SP?.teams?.["2"]?`<div class="tmw" role="group" aria-label="Mannschaft">${[1,2].map(n=>`<button class="${(T2()?2:1)==n?"on":""}" aria-pressed="${(T2()?2:1)==n}" onclick="teamWahl(${n})">${n}. Mannschaft</button>`).join("")}</div>`:"";
@@ -421,7 +424,7 @@ function Start(){
  ${last?`<div class="card"><h2>Letztes Ergebnis</h2><div class="lr">${av(last.opp,52)}<div style="flex:1;min-width:0"><b>${esc(last.opp)}</b><div class="mu" style="font-size:13px">${last.sp?"Spieltag "+last.sp:last.type} · ${fd(last.date)}</div></div><span class="res big ${+last.sa>+last.sb?"ok":+last.sa<+last.sb?"no":""}">${last.sa}:${last.sb}</span></div></div>`:""}
  ${open?`<div class="card">⚠️ Bei <b>${open}</b> vergangenen Spielen fehlt noch das Ergebnis. <a href="#" onclick="go('Spiele');return false">Jetzt eintragen</a></div>`:""}
  </div><div class="st">${Tabelle()}</div><div class="sb">
- <div class="card"><h2>Bilanz</h2>${(T2()?[["Liga","🏁"]]:[["Liga","🏁"],["Pokal","🏆"]]).map(([ty,ic])=>{const g=ms.filter(m=>played(m)&&m.type==ty),W=g.filter(m=>+m.sa>+m.sb).length,D=g.filter(m=>+m.sa==+m.sb).length,L=g.length-W-D;return `<div class="sec" style="margin-top:${ty=="Liga"?0:14}px">${ic} ${ty}</div><div class="stt c3" style="margin:6px 0 0"><div><b class="ok">${W}</b><span>Siege</span></div><div><b>${D}</b><span>Unentschieden</span></div><div><b class="no">${L}</b><span>Niederlagen</span></div></div>`}).join("")}</div></div></div>`}
+ <div class="card"><h2>Bilanz</h2>${(T2()&&!P2K.games.length?[["Liga","🏁"]]:[["Liga","🏁"],["Pokal","🏆"]]).map(([ty,ic])=>{const g=ms.filter(m=>played(m)&&m.type==ty),W=g.filter(m=>+m.sa>+m.sb).length,D=g.filter(m=>+m.sa==+m.sb).length,L=g.length-W-D;return `<div class="sec" style="margin-top:${ty=="Liga"?0:14}px">${ic} ${ty}</div><div class="stt c3" style="margin:6px 0 0"><div><b class="ok">${W}</b><span>Siege</span></div><div><b>${D}</b><span>Unentschieden</span></div><div><b class="no">${L}</b><span>Niederlagen</span></div></div>`}).join("")}</div></div></div>`}
 /* Nächstes Spiel: Kalender-Eintrag und Route */
 function mhBtns(m){
  const p=n=>String(n).padStart(2,"0"),[h,mi]=(m.time||"20:00").split(":").map(Number),d=m.date.replace(/-/g,"");
@@ -500,7 +503,7 @@ function Profil(n){
  <div class="card"${T2()?" hidden":""}><h2>🏁 Liga und Pokal</h2><div class="scroll"><table class="ptab"><tr><th></th><th>Einzel</th><th>Doppel</th><th>HS</th><th>HF</th><th>SL</th></tr>${row("Liga",L)}${row("Pokal",K)}${row("Gesamt",G)}</table></div><div class="mu" style="font-size:12px;margin-top:6px">Siege:Niederlagen · HS = High Scores · HF = High Finishes · SL = Shortlegs</div></div>
  <div class="card"><h2>🤝 Doppelpartner</h2>${pr.length?pr.map(o=>`<div style="display:flex;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--bd)"><span style="flex:1;min-width:0;overflow-wrap:anywhere">${esc(o.n)}</span><span><span class="ok"><b>${o.w}</b></span> : <span class="no"><b>${o.l}</b></span></span><b style="width:44px;text-align:right">${Math.round(100*o.w/(o.w+o.l))}%</b></div>`).join(""):`<span class="mu">Noch keine Doppel eingetragen.</span>`}</div>`}
 function Statistik(){
- const M=T2()?"Liga":SM;
+ const M=SM;
  if(SPL&&DS().players.some(p=>p.name==SPL))return teamBtns()+pSel()+Profil(SPL);
  const ms=liste().filter(m=>played(m)&&(M=="Gesamt"||m.type==SM)),w=ms.filter(m=>+m.sa>+m.sb).length,d=ms.filter(m=>+m.sa==+m.sb).length,l=ms.length-w-d,sf=ms.reduce((a,m)=>a+ +m.sa,0),sa=ms.reduce((a,m)=>a+ +m.sb,0);
  const LG2={a:0,b:0,n:0};ms.forEach(m=>{if(m.la!=null&&m.lb!=null){LG2.a+=+m.la;LG2.b+=+m.lb;LG2.n++}});
@@ -533,7 +536,7 @@ function Statistik(){
  ${P1.length?`<details class="pm"><summary>Weitere Paarungen mit 1 Doppel (${P1.length})</summary>${P1.map(o=>`<div style="display:flex;gap:8px;padding:5px 0;border-top:1px solid var(--bd)"><span style="flex:1;min-width:0;overflow-wrap:anywhere">${esc(o.n)}</span><span style="white-space:nowrap" class="${o.w?"ok":"no"}">${o.w?"gewonnen":"verloren"}</span></div>`).join("")}</details>`:""}</div>`:"";
  return `${teamBtns()}<div class="hero">${boardSVG()}
  <h2>${M=="Pokal"?"Pokal-Statistik":M=="Gesamt"?"Gesamt-Statistik":"Saison-Statistik"}</h2><div class="mu">${wir()} · ${M=="Liga"?T2()?esc(T2().liga):"Bezirksoberliga 1":M=="Pokal"?"BDL-Pokal":"Liga + Pokal"}</div></div>
- <div class="row"${T2()?" hidden":""}>${["Liga","Pokal","Gesamt"].map(k=>`<button class="b ${M==k?"":"g"}" onclick="SM='${k}';draw()">${k=="Liga"?"🏁 Liga":k=="Pokal"?"🏆 Pokal":"➕ Gesamt"}</button>`).join("")}</div>
+ <div class="row">${["Liga","Pokal","Gesamt"].map(k=>`<button class="b ${M==k?"":"g"}" onclick="SM='${k}';draw()">${k=="Liga"?"🏁 Liga":k=="Pokal"?"🏆 Pokal":"➕ Gesamt"}</button>`).join("")}</div>
  <div class="stt"><div><b>${ms.length}</b><span>Spiele</span></div><div><b class="ok">${w}</b><span>Siege</span></div><div><b>${d}</b><span>Remis</span></div><div><b class="no">${l}</b><span>Niederlagen</span></div></div>
  <div class="stt c3"><div><b>${sf}:${sa}</b><span>Partien</span></div><div><b>${LG2.n?LG2.a+":"+LG2.b:"–"}</b><span>Legs</span></div><div><b>${P.filter(p=>p.g).length}</b><span>Spieler im Einsatz</span></div><div><b>${sum("a")}</b><span>High Scores</span></div><div><b>${sum("hf")}</b><span>High Finishes</span></div><div><b>${sum("sl")}</b><span>Shortlegs</span></div></div>
  <div class="card"><h2>📅 Spielverlauf</h2>${ms.length?ms.map(m=>`<div style="margin:10px 0"><div class="vh">${T2()?bdl(m,"vb"):REPS[m.sp||m.id]?`<button class="b g vb" title="Spielbericht ansehen" aria-label="Spielbericht ${esc(m.opp)} ansehen" onclick="rep('${m.id}')">📋</button>`:""}<div><b>${m.type=="Pokal"?"🏆 ":""}${esc(m.opp)}</b><span class="mu">${fd(m.date)} · ${m.home?"Heim":"Auswärts"}</span></div><span class="ve ${+m.sa>+m.sb?"ok":+m.sa<+m.sb?"no":""}">${m.sa}:${m.sb}</span></div>${m.g&&m.g.length==12?blk(m.g):bar(+m.sa,+m.sb)}${m.la!=null&&m.lb!=null?`<div class="mu" style="font-size:12px;margin-top:2px">Legs ${m.la}:${m.lb}</div>`:""}</div>`).join(""):`<span class="mu">Noch keine Ergebnisse.</span>`}<div class="mu" style="font-size:12px;margin-bottom:6px">📋 öffnet den Spielbericht.<br>High Score = 171, 174, 177 oder 180 · High Finish = Checkout über 100</div><div class="mu" style="font-size:12px">Jedes Feld = eine Partie (4 Einzel, 2 Doppel, 4 Einzel, 2 Doppel) · Grün = gewonnen · Rot = verloren</div></div>

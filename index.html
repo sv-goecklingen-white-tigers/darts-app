@@ -13,6 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="White Tigers">
 <meta name="theme-color" content="#101215">
+<meta name="color-scheme" content="dark">
 <meta name="description" content="Spiele, Tabelle, Statistik und Aufstellung der White Tigers – SV Göcklingen.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="White Tigers Göcklingen">
@@ -24,8 +25,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
 <style>
+html{background:#101215;color-scheme:dark}
 :root{--disp:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--ink:#14161a;--bg:#eef0f3;--card:#fff;--tx:#1b1d21;--mu:#656b75;--ac:#f08a24;--bd:#dde1e7;--ok:#1f8a4c;--no:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101215;--card:#1a1d22;--tx:#f1efe9;--mu:#9a9a9a;--bd:#333;--ok:#3fbf75;--no:#ef6a5b}}
+:root:not([data-theme=light]){--bg:#101215;--card:#1a1d22;--tx:#f1efe9;--mu:#9a9a9a;--bd:#333;--ok:#3fbf75;--no:#ef6a5b}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 "Barlow",system-ui,-apple-system,"Segoe UI",sans-serif}
 .ban{display:block;width:100%;max-height:150px;object-fit:cover;object-position:center}
@@ -126,7 +128,7 @@ nav{background:var(--bg)}nav button{font-weight:600}
 canvas{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--bd)}.hide{display:none}
 /* Einheitlicher Stil: gleiche Ecken, Abstände, Überschriften und Schatten */
 :root{--r:14px;--r2:10px;--gap:12px;--sh:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--card:#181b20;--bd:#2a2e35;--sh:0 1px 2px rgba(0,0,0,.45)}}
+:root:not([data-theme=light]){--card:#181b20;--bd:#2a2e35;--sh:0 1px 2px rgba(0,0,0,.45)}
 .card,.gm,.hero,.mh,.stt,.tile,.sc{border-radius:var(--r)}
 .card,.mh,.hero{margin:var(--gap) 0}
 .card{padding:16px;box-shadow:var(--sh)}.gm{box-shadow:var(--sh);margin:10px 0}
@@ -166,7 +168,7 @@ nav button:not(.on):hover,button.g:hover{border-color:var(--ac)}button.b:not(.g)
 .tnh{grid-column:1/-1;flex-basis:100%;color:var(--mu);font-weight:700;margin-top:6px}
 /* Hintergrund: zwei angedeutete Dartscheiben */
 :root{--scheibe:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20520%20520%27%3E%3Cpath%20d%3D%27M260%20260L299.1%2013.1A250%20250%200%200%201%20373.5%2037.2Z%27%20fill%3D%27%2314161a%27%20fill-opacity%3D%27.035%27%2F%3E%3Cpath%20d%3D%27M260%20260L436.8%2083.2A250%20250%200%200%201%20482.8%20146.5Z%27%20fill%3D%27%2314161a%27%20fill-opacity%3D%27.035%27%2F%3E%3Cpath%20d%3D%27M260%20260L506.9%20220.9A250%20250%200%200%201%20506.9%20299.1Z%27%20fill%3D%27%2314161a%27%20fill-opacity%3D%27.035%27%2F%3E%3Cpath%20d%3D%27M260%20260L482.8%20373.5A250%20250%200%200%201%20436.8%20436.8Z%27%20fill%3D%27%2314161a%27%20fill-opacity%3D%27.035%27%2F%3E%3Cpath%20d%3D%27M260%20260L373.5%20482.8A250%20250%200%200%201%20299.1%20506.9Z%27%20fill%3D%27%2314161a%27%20fill-opacity%3D%27.035%27%2F%3E%3Cpath%20d%3D%27M260%20260L220.9%20506.9A250%20250%200%200%201%20146.5%20482.8Z%27%20fill%3D%27%2314161a%27%20fill-opacity%3D%27.035%27%2F%3E%3Cpath%20d%3D%27M260%20260L83.2%20436.8A250%20250%200%200%201%2037.2%20373.5Z%27%20fill%3D%27%2314161a%27%20fill-opacity%3D%27.035%27%2F%3E%3Cpath%20d%3D%27M260%20260L13.1%20299.1A250%20250%200%200%201%2013.1%20220.9Z%27%20fill%3D%27%2314161a%27%20fill-opacity%3D%27.035%27%2F%3E%3Cpath%20d%3D%27M260%20260L37.2%20146.5A250%20250%200%200%201%2083.2%2083.2Z%27%20fill%3D%27%2314161a%27%20fill-opacity%3D%27.035%27%2F%3E%3Cpath%20d%3D%27M260%20260L146.5%2037.2A250%20250%200%200%201%20220.9%2013.1Z%27%20fill%3D%27%2314161a%27%20fill-opacity%3D%27.035%27%2F%3E%3Ccircle%20cx%3D%27260%27%20cy%3D%27260%27%20r%3D%27250%27%20fill%3D%27none%27%20stroke%3D%27%23c96a10%27%20stroke-opacity%3D%27.22%27%20stroke-width%3D%272%27%2F%3E%3Ccircle%20cx%3D%27260%27%20cy%3D%27260%27%20r%3D%27232%27%20fill%3D%27none%27%20stroke%3D%27%23c96a10%27%20stroke-opacity%3D%27.22%27%20stroke-width%3D%272%27%2F%3E%3Ccircle%20cx%3D%27260%27%20cy%3D%27260%27%20r%3D%27150%27%20fill%3D%27none%27%20stroke%3D%27%23c96a10%27%20stroke-opacity%3D%27.22%27%20stroke-width%3D%272%27%2F%3E%3Ccircle%20cx%3D%27260%27%20cy%3D%27260%27%20r%3D%27132%27%20fill%3D%27none%27%20stroke%3D%27%23c96a10%27%20stroke-opacity%3D%27.22%27%20stroke-width%3D%272%27%2F%3E%3Ccircle%20cx%3D%27260%27%20cy%3D%27260%27%20r%3D%2734%27%20fill%3D%27none%27%20stroke%3D%27%23c96a10%27%20stroke-opacity%3D%27.22%27%20stroke-width%3D%272%27%2F%3E%3Ccircle%20cx%3D%27260%27%20cy%3D%27260%27%20r%3D%2714%27%20fill%3D%27none%27%20stroke%3D%27%23c96a10%27%20stroke-opacity%3D%27.22%27%20stroke-width%3D%272%27%2F%3E%3C%2Fsvg%3E")}
-@media (prefers-color-scheme:dark){:root{--scheibe:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20520%20520%27%3E%3Cpath%20d%3D%27M260%20260L299.1%2013.1A250%20250%200%200%201%20373.5%2037.2Z%27%20fill%3D%27white%27%20fill-opacity%3D%27.045%27%2F%3E%3Cpath%20d%3D%27M260%20260L436.8%2083.2A250%20250%200%200%201%20482.8%20146.5Z%27%20fill%3D%27white%27%20fill-opacity%3D%27.045%27%2F%3E%3Cpath%20d%3D%27M260%20260L506.9%20220.9A250%20250%200%200%201%20506.9%20299.1Z%27%20fill%3D%27white%27%20fill-opacity%3D%27.045%27%2F%3E%3Cpath%20d%3D%27M260%20260L482.8%20373.5A250%20250%200%200%201%20436.8%20436.8Z%27%20fill%3D%27white%27%20fill-opacity%3D%27.045%27%2F%3E%3Cpath%20d%3D%27M260%20260L373.5%20482.8A250%20250%200%200%201%20299.1%20506.9Z%27%20fill%3D%27white%27%20fill-opacity%3D%27.045%27%2F%3E%3Cpath%20d%3D%27M260%20260L220.9%20506.9A250%20250%200%200%201%20146.5%20482.8Z%27%20fill%3D%27white%27%20fill-opacity%3D%27.045%27%2F%3E%3Cpath%20d%3D%27M260%20260L83.2%20436.8A250%20250%200%200%201%2037.2%20373.5Z%27%20fill%3D%27white%27%20fill-opacity%3D%27.045%27%2F%3E%3Cpath%20d%3D%27M260%20260L13.1%20299.1A250%20250%200%200%201%2013.1%20220.9Z%27%20fill%3D%27white%27%20fill-opacity%3D%27.045%27%2F%3E%3Cpath%20d%3D%27M260%20260L37.2%20146.5A250%20250%200%200%201%2083.2%2083.2Z%27%20fill%3D%27white%27%20fill-opacity%3D%27.045%27%2F%3E%3Cpath%20d%3D%27M260%20260L146.5%2037.2A250%20250%200%200%201%20220.9%2013.1Z%27%20fill%3D%27white%27%20fill-opacity%3D%27.045%27%2F%3E%3Ccircle%20cx%3D%27260%27%20cy%3D%27260%27%20r%3D%27250%27%20fill%3D%27none%27%20stroke%3D%27%23f08a24%27%20stroke-opacity%3D%27.22%27%20stroke-width%3D%272%27%2F%3E%3Ccircle%20cx%3D%27260%27%20cy%3D%27260%27%20r%3D%27232%27%20fill%3D%27none%27%20stroke%3D%27%23f08a24%27%20stroke-opacity%3D%27.22%27%20stroke-width%3D%272%27%2F%3E%3Ccircle%20cx%3D%27260%27%20cy%3D%27260%27%20r%3D%27150%27%20fill%3D%27none%27%20stroke%3D%27%23f08a24%27%20stroke-opacity%3D%27.22%27%20stroke-width%3D%272%27%2F%3E%3Ccircle%20cx%3D%27260%27%20cy%3D%27260%27%20r%3D%27132%27%20fill%3D%27none%27%20stroke%3D%27%23f08a24%27%20stroke-opacity%3D%27.22%27%20stroke-width%3D%272%27%2F%3E%3Ccircle%20cx%3D%27260%27%20cy%3D%27260%27%20r%3D%2734%27%20fill%3D%27none%27%20stroke%3D%27%23f08a24%27%20stroke-opacity%3D%27.22%27%20stroke-width%3D%272%27%2F%3E%3Ccircle%20cx%3D%27260%27%20cy%3D%27260%27%20r%3D%2714%27%20fill%3D%27none%27%20stroke%3D%27%23f08a24%27%20stroke-opacity%3D%27.22%27%20stroke-width%3D%272%27%2F%3E%3C%2Fsvg%3E")}}
+:root{--scheibe:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20520%20520%27%3E%3Cpath%20d%3D%27M260%20260L299.1%2013.1A250%20250%200%200%201%20373.5%2037.2Z%27%20fill%3D%27white%27%20fill-opacity%3D%27.045%27%2F%3E%3Cpath%20d%3D%27M260%20260L436.8%2083.2A250%20250%200%200%201%20482.8%20146.5Z%27%20fill%3D%27white%27%20fill-opacity%3D%27.045%27%2F%3E%3Cpath%20d%3D%27M260%20260L506.9%20220.9A250%20250%200%200%201%20506.9%20299.1Z%27%20fill%3D%27white%27%20fill-opacity%3D%27.045%27%2F%3E%3Cpath%20d%3D%27M260%20260L482.8%20373.5A250%20250%200%200%201%20436.8%20436.8Z%27%20fill%3D%27white%27%20fill-opacity%3D%27.045%27%2F%3E%3Cpath%20d%3D%27M260%20260L373.5%20482.8A250%20250%200%200%201%20299.1%20506.9Z%27%20fill%3D%27white%27%20fill-opacity%3D%27.045%27%2F%3E%3Cpath%20d%3D%27M260%20260L220.9%20506.9A250%20250%200%200%201%20146.5%20482.8Z%27%20fill%3D%27white%27%20fill-opacity%3D%27.045%27%2F%3E%3Cpath%20d%3D%27M260%20260L83.2%20436.8A250%20250%200%200%201%2037.2%20373.5Z%27%20fill%3D%27white%27%20fill-opacity%3D%27.045%27%2F%3E%3Cpath%20d%3D%27M260%20260L13.1%20299.1A250%20250%200%200%201%2013.1%20220.9Z%27%20fill%3D%27white%27%20fill-opacity%3D%27.045%27%2F%3E%3Cpath%20d%3D%27M260%20260L37.2%20146.5A250%20250%200%200%201%2083.2%2083.2Z%27%20fill%3D%27white%27%20fill-opacity%3D%27.045%27%2F%3E%3Cpath%20d%3D%27M260%20260L146.5%2037.2A250%20250%200%200%201%20220.9%2013.1Z%27%20fill%3D%27white%27%20fill-opacity%3D%27.045%27%2F%3E%3Ccircle%20cx%3D%27260%27%20cy%3D%27260%27%20r%3D%27250%27%20fill%3D%27none%27%20stroke%3D%27%23f08a24%27%20stroke-opacity%3D%27.22%27%20stroke-width%3D%272%27%2F%3E%3Ccircle%20cx%3D%27260%27%20cy%3D%27260%27%20r%3D%27232%27%20fill%3D%27none%27%20stroke%3D%27%23f08a24%27%20stroke-opacity%3D%27.22%27%20stroke-width%3D%272%27%2F%3E%3Ccircle%20cx%3D%27260%27%20cy%3D%27260%27%20r%3D%27150%27%20fill%3D%27none%27%20stroke%3D%27%23f08a24%27%20stroke-opacity%3D%27.22%27%20stroke-width%3D%272%27%2F%3E%3Ccircle%20cx%3D%27260%27%20cy%3D%27260%27%20r%3D%27132%27%20fill%3D%27none%27%20stroke%3D%27%23f08a24%27%20stroke-opacity%3D%27.22%27%20stroke-width%3D%272%27%2F%3E%3Ccircle%20cx%3D%27260%27%20cy%3D%27260%27%20r%3D%2734%27%20fill%3D%27none%27%20stroke%3D%27%23f08a24%27%20stroke-opacity%3D%27.22%27%20stroke-width%3D%272%27%2F%3E%3Ccircle%20cx%3D%27260%27%20cy%3D%27260%27%20r%3D%2714%27%20fill%3D%27none%27%20stroke%3D%27%23f08a24%27%20stroke-opacity%3D%27.22%27%20stroke-width%3D%272%27%2F%3E%3C%2Fsvg%3E")}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--scheibe) right -210px bottom -90px/620px no-repeat,var(--scheibe) left -270px top 130px/560px no-repeat,radial-gradient(100% 55% at 50% 0%,rgba(240,138,36,.18),transparent 70%)}
 /* App installieren */
 .mm .inst{display:flex;align-items:center;gap:6px;width:100%;margin-top:4px;border-top:1px solid var(--bd);padding-top:10px;color:var(--ac);font-weight:700}
@@ -355,7 +357,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const fd=d=>d?new Date(d+"T12:00").toLocaleDateString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"}):"";
 const setStatus=t=>$("#st").textContent=t;
 let tm;function save(){clearTimeout(tm);tm=setTimeout(async()=>{try{if(db){await db.doc("team/state").set({json:JSON.stringify(S)});setStatus("Gespeichert ✓")}}catch(e){setStatus("Speichern nicht möglich")}},400)}
-const SEITE="27.12.2026, 09:30 Uhr";
+const SEITE="27.12.2026, 10:24 Uhr";
 async function init(){
  dl={async save({filename,data}){const f=new File([data],filename,{type:data.type});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name=="AbortError")return}}const u=URL.createObjectURL(data),a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
  try{const r=await fetch("daten.json?v="+Date.now());if(!r.ok)throw 0;const j=await r.json();S={players:j.players||[],matches:j.matches||[]};IMGS=j.imgs||{};REPS=j.reps||{};LOGOS=j.logos||{};setStatus("Spieldaten vom "+(j.stand||"–"))}catch(e){setStatus("Daten konnten nicht geladen werden (daten.json fehlt?)")}
@@ -604,12 +606,12 @@ function tuM(id,a,b){const r=tuRes(id,a,b);return{id,a,b,r,W:r?r.w:null,L:r?r.l:
 function tKO(P,px){const n=Math.max(2,2**Math.ceil(Math.log2(P.length))),o=seedOrder(n),R=[];let cur=[];
  for(let i=0;i<n/2;i++)cur.push(tuM(px+"0-"+i,P[o[2*i]-1]??BYE,P[o[2*i+1]-1]??BYE));R.push(cur);
  for(let r=1;cur.length>1;r++){const nx=[];for(let i=0;i<cur.length/2;i++)nx.push(tuM(px+r+"-"+i,cur[2*i].W,cur[2*i+1].W));R.push(nx);cur=nx}return R}
-function tDKO(P){const W=tKO(P,"W"),Rn=W.length,LB=[];let cur=[],k=1;
- for(let i=0;i<W[0].length/2;i++)cur.push(tuM("L0-"+i,W[0][2*i].L,W[0][2*i+1].L));LB.push(cur);
- for(let w=1;w<Rn;w++){const d=W[w];cur=cur.map((m,i)=>tuM("L"+k+"-"+i,m.W,(w%2?d[d.length-1-i]:d[i]).L));LB.push(cur);k++;
-  if(w<Rn-1){const c=[];for(let i=0;i<cur.length/2;i++)c.push(tuM("L"+k+"-"+i,cur[2*i].W,cur[2*i+1].W));LB.push(c);cur=c;k++}}
- const wf=W[Rn-1][0],lf=cur[0],g1=tuM("F1",wf.W,lf.W),GF=[g1];let ch=null;
- if(g1.r){if(g1.W==wf.W)ch=g1.W;else{const g2=tuM("F2",wf.W,lf.W);GF.push(g2);ch=g2.W}}return{W,LB,GF,ch}}
+function tDKO(P,pf=""){const W=tKO(P,pf+"W"),Rn=W.length,LB=[];let cur=[],k=1;
+ for(let i=0;i<W[0].length/2;i++)cur.push(tuM(pf+"L0-"+i,W[0][2*i].L,W[0][2*i+1].L));LB.push(cur);
+ for(let w=1;w<Rn;w++){const d=W[w];cur=cur.map((m,i)=>tuM(pf+"L"+k+"-"+i,m.W,(w%2?d[d.length-1-i]:d[i]).L));LB.push(cur);k++;
+  if(w<Rn-1){const c=[];for(let i=0;i<cur.length/2;i++)c.push(tuM(pf+"L"+k+"-"+i,cur[2*i].W,cur[2*i+1].W));LB.push(c);cur=c;k++}}
+ const wf=W[Rn-1][0],lf=cur[0],g1=tuM(pf+"F1",wf.W,lf.W),GF=[g1];let ch=null;
+ if(g1.r){if(g1.W==wf.W)ch=g1.W;else{const g2=tuM(pf+"F2",wf.W,lf.W);GF.push(g2);ch=g2.W}}return{W,LB,GF,ch}}
 function tRR(ps){const a=[...ps];if(a.length%2)a.push(null);const n=a.length,out=[];
  for(let r=0;r<n-1;r++){for(let i=0;i<n/2;i++)if(a[i]&&a[n-1-i])out.push([a[i],a[n-1-i]]);a.splice(1,0,a.pop())}return out}
 function tGrp(){return TU.groups.map((g,gi)=>{const ms=tRR(g).map(([a,b],k)=>tuM("G"+gi+"-"+k,a,b)),st=g.map(n=>({n,sp:0,s:0,lp:0,lm:0}));
@@ -621,7 +623,7 @@ const tuRound=(n,last)=>n==1?(last||"Finale"):n==2?"Halbfinale":n==4?"Viertelfin
    TUF und TUI gelten nur für genau ein Neuzeichnen, damit Animationen nicht bei jeder Eingabe neu starten. */
 let TUT="live",TUA=null,TUX=null,TUF=null,TUI=false,TUZ=null,TUL=null,TH=[];try{TH=JSON.parse(localStorage.getItem("wt-turnier-archiv")||"[]")}catch(e){}
 const tuHSave=()=>{try{localStorage.setItem("wt-turnier-archiv",JSON.stringify(TH));return true}catch(e){return false}};
-const TUN={ko:"K.O.-System",dko:"Doppel-K.O.",grp:"Gruppen + K.O."},tuReal=m=>m.a!==BYE&&m.b!==BYE,tuAB=i=>String.fromCharCode(65+i);
+const TUN={ko:"K.O.-System",dko:"Doppel-K.O.",grp:"Gruppen + K.O.",gdk:"Gruppen + Doppel-K.O."},tuReal=m=>m.a!==BYE&&m.b!==BYE,tuAB=i=>String.fromCharCode(65+i);
 const tuRedraw=()=>{const sl=[...document.querySelectorAll(".tuw2")].map(e=>e.scrollLeft);draw();document.querySelectorAll(".tuw2").forEach((e,i)=>e.scrollLeft=sl[i]||0)};
 /* Legs pro Runde: TU.legs ist der Standard, TU.rl[Runde] überschreibt ihn und lässt sich jederzeit ändern */
 const tuLegs=k=>TU.rl&&TU.rl[k]||TU.legs;
@@ -644,6 +646,16 @@ function tuData(){TUM={};const D={trees:[],plan:[],ch:null,G:null,pv:false};let 
   const Q=tuQual(G,all?(g,p)=>g.st[p].n:(g,p,i)=>`${p+1}. Gruppe ${tuAB(i)}`),R=tKO(Q,all?"K":"KV"),rs=rd(R);D.trees=[{h:"",rs,frei:R}];D.pv=!all;
   if(all){D.ch=R[R.length-1][0].W;raus(rs,0);D.plan.push(...rs);G.forEach(g=>g.st.forEach((s,p)=>{if(p>=TU.adv){P[s.n].d=-p;P[s.n].l="Gruppenphase"}}))}
   total=G.reduce((a,g)=>a+g.ms.length,0)+Math.max(0,Q.length-1)}
+
+ if(TU.mode=="gdk"){const G=D.G=tGrp(),all=G.every(g=>g.done);
+  G.forEach((g,i)=>D.plan.push({t:"Gruppe "+tuAB(i),ms:g.ms,k:"G",g:1}));
+  const Q=tuQual(G,all?(g,p)=>g.st[p].n:(g,p,i)=>`${p+1}. Gruppe ${tuAB(i)}`),X=tDKO(Q,all?"":"V");let c=0;
+  const W=X.W.map((ms,i)=>({t:i==X.W.length-1?"Finale Gewinnerrunde":"Gewinnerrunde "+(i+1),s:i==X.W.length-1?"Finale Gewinner":"Runde "+(i+1),ms,k:"W"+(i+1)})),
+   L=X.LB.map(ms=>ms.some(tuReal)?{t:"Verliererrunde "+(++c),s:"Runde "+c,ms,k:"L"+c}:null),F=[{t:"Finale",ms:[X.GF[0]],k:"F"}];if(X.GF[1])F.push({t:"Entscheidung",ms:[X.GF[1]],k:"F"});
+  const pl=[];W.forEach((r,w)=>{pl.push(r);(w?[L[2*w-1],L[2*w]]:[L[0]]).forEach(x=>x&&pl.push(x))});pl.push(...F);const LV=L.filter(Boolean);
+  D.trees=[{h:"Gewinnerrunde",rs:W,frei:X.W},{h:"Verliererrunde",rs:LV},{h:"Großes Finale",rs:F}];D.pv=!all;
+  if(all){D.ch=X.ch;D.plan.push(...pl);raus(LV,0);if(D.ch){const l=X.GF[0].a==D.ch?X.GF[0].b:X.GF[0].a;if(P[l]){P[l].d=1e3;P[l].l="Finale"}}D.f2=!!X.GF[1];G.forEach(g=>g.st.forEach((s,p)=>{if(p>=TU.adv){P[s.n].d=-p;P[s.n].l="Gruppenphase"}}))}
+  else total=G.reduce((a,g)=>a+g.ms.length,0)+pl.reduce((a,r)=>a+r.ms.filter(tuReal).length,0)}
  if(D.ch==BYE)D.ch=null;if(D.ch){P[D.ch].d=1e5;P[D.ch].l="Turniersieger"}
  D.plan.forEach(r=>r.ms.forEach(m=>{m.k=r.k;m.t=r.t;TUM[m.id]=m}));
  // Gruppenspiele reihum aus allen Gruppen, danach Runde für Runde
@@ -738,13 +750,15 @@ function tuLos(){const B=TU.groups?TU.groups.map((g,i)=>["Gruppe "+tuAB(i),g]):t
 function tuLosEnd(){tuOff();TUI=true;draw();scrollTo(0,0)}
 const tuList=()=>allNames().filter(n=>TUS.sel[n]);
 const tuGc=n=>Math.max(1,Math.min(TUS.gc||Math.max(1,Math.round(n/4)),Math.floor(n/2)));
-const tuMin=()=>TUS.mode=="grp"?4:TUS.mode=="dko"?3:2;
+const tuMin=()=>TUS.mode=="gdk"?6:TUS.mode=="grp"?4:TUS.mode=="dko"?3:2;
 /* Anzahl Spiele und grobe Dauer: Minuten pro Leg je Spiel, übliche Zahl gespielter Legs, 3 Minuten Wechsel */
 function tuPlan(){const n=tuList().length;if(n<tuMin())return `<b>${n} Teilnehmer</b>Mindestens ${tuMin()} auswählen`;
  // zeit = Zahl der Spiele nacheinander; K.o.-Runden lassen sich nur innerhalb einer Runde auf die Boards verteilen
  const bn=Math.min(TUS.bn||1,Math.floor(n/2)),ko=k=>{let z=0,p=k>1?2**Math.ceil(Math.log2(k)):1,m=k-p/2;while(p>1){z+=Math.ceil(m/bn);p/=2;m=p/2}return z};
  const p3=TUS.mode=="ko"&&TUS.third&&n>3?1:0;let sp=n-1+p3,zeit=ko(n)+p3;if(TUS.mode=="dko"){sp=2*n-2;zeit=Math.max(Math.ceil(sp/bn),2*ko(n))}
  if(TUS.mode=="grp"){const g=tuGc(n);let q=0;sp=0;for(let i=0;i<g;i++){const k=Math.floor(n/g)+(i<n%g?1:0);sp+=k*(k-1)/2;q+=Math.min(k,TUS.adv)}zeit=Math.ceil(sp/bn)+ko(q);sp+=Math.max(0,q-1)}
+
+ if(TUS.mode=="gdk"){const g=tuGc(n);let q=0;sp=0;for(let i=0;i<g;i++){const k=Math.floor(n/g)+(i<n%g?1:0);sp+=k*(k-1)/2;q+=Math.min(k,TUS.adv)}if(q<3)return `<b>${n} Teilnehmer</b>Zu wenige kommen weiter (mindestens 3): mehr Gruppenplätze wählen`;const dk=2*q-2;zeit=Math.ceil(sp/bn)+Math.max(Math.ceil(dk/bn),2*ko(q));sp+=dk}
  const m=zeit*(({301:3.5,701:7,Cricket:8}[TUS.game]||5)*({1:1,3:2.5,5:4.1,7:5.8,9:7.5}[TUS.legs])+3),h=Math.max(.5,Math.round(m/30)/2);
  return `<b>${n} Teilnehmer, ${sp} ${sp==1?"Spiel":"Spiele"}</b>Grob geschätzt ${String(h).replace(".",",")} ${h==1?"Stunde":"Stunden"}`}
 const tuInfo=()=>{const e=$("#tuinf");if(e)e.innerHTML=tuPlan()};
@@ -756,21 +770,22 @@ function tuStart(){const ps=tuList(),min=tuMin();
  if(ps.length<min){alert("Für diese Turnierform braucht ihr mindestens "+min+" Teilnehmer.");return}
  let P=[...ps];if(TUS.los=="stat"){const sc=n=>{const p=[...S.players,...(SP?.teams?.["2"]?.players||[])].find(x=>x.name==n);return p?qs(p).q:0};P.sort((a,b)=>sc(b)-sc(a))}
  else for(let i=P.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[P[i],P[j]]=[P[j],P[i]]}
- let groups=null;if(TUS.mode=="grp"){const gc=tuGc(P.length);groups=Array.from({length:gc},()=>[]);
+ let groups=null;if(TUS.mode=="grp"||TUS.mode=="gdk"){const gc=tuGc(P.length);groups=Array.from({length:gc},()=>[]);
   P.forEach((n,i)=>{const row=Math.floor(i/gc),c=i%gc;groups[row%2?gc-1-c:c].push(n)})}
  {const seen=new Set(),M={};P.forEach(n=>{let m=nk(n);while(seen.has(m))m+=" 2";seen.add(m);M[n]=m});P=P.map(n=>M[n]);if(groups)groups=groups.map(g=>g.map(n=>M[n]))}
+ if(TUS.mode=="gdk"){const q=groups.reduce((a,g)=>a+Math.min(g.length,TUS.adv),0);if(q<3){alert("Beim Doppel-K.O. nach der Gruppenphase müssen mindestens 3 Spieler weiterkommen. Wähle mehr Gruppenplätze oder weniger Gruppen.");return}}
  TU={v:2,name:TUS.name.trim()||"Vereinsturnier",mode:TUS.mode,game:TUS.game,legs:TUS.legs,rl:{},players:P,groups,adv:TUS.adv,third:TUS.third,bn:TUS.bn||1,res:{},datum:new Date().toLocaleDateString("de-DE")};TUT="live";TUA=null;tuSave();draw();scrollTo(0,0);tuLos()}
-function tuSetup(){const MO=[["ko","K.O.-System","Wer verliert, ist raus"],["dko","Doppel-K.O.","Raus erst nach der 2. Niederlage"],["grp","Gruppen + K.O.","Jeder gegen jeden, die Besten ins K.O."]];
+function tuSetup(){const MO=[["ko","K.O.-System","Wer verliert, ist raus"],["dko","Doppel-K.O.","Raus erst nach der 2. Niederlage"],["grp","Gruppen + K.O.","Jeder gegen jeden, die Besten ins K.O."],["gdk","Gruppen + Doppel-K.O.","Jeder gegen jeden, danach Doppel-K.O. der Besten"]];
  const sg=(k,v)=>`<div class="tsg">${v.map(([x,t])=>`<button class="${(TUS[k]??1)==x?"on":""}" aria-pressed="${(TUS[k]??1)==x}" onclick="TUS.${k}=${typeof x=="string"?`'${x}'`:x};draw()">${t}</button>`).join("")}</div>`;
  const np=(n,on,x="")=>`<label><input type="checkbox" ${TUS.sel[n]?"checked":""} onchange="tuPick(${on},this.checked)">${esc(nk(n))}${x}<button class="gux nkb" aria-label="Namen von ${esc(n)} ändern" onclick="event.preventDefault();tuNick(decodeURIComponent('${encodeURIComponent(n)}'))">✎</button></label>`;
  return `<div class="tw"><div class="twh"><div><h2>Turnier planen</h2><div class="mu">Teilnehmer antippen, Turnierform wählen, auslosen.</div></div></div><div class="twr">${'<i class="on"></i>'.repeat(40)}</div><div class="twb">
  <h3>Name</h3><input style="width:100%" aria-label="Turniername" placeholder="z. B. Weihnachtsturnier" value="${esc(TUS.name)}" oninput="TUS.name=this.value">
  <h3>Wer spielt mit?</h3><div class="tnp">${S.players.map((p,i)=>np(p.name,`S.players[${i}].name`)).join("")}${P2().length?`<span class="tnh">2. Mannschaft</span>`+P2().map((n,i)=>np(n,`P2()[${i}]`)).join(""):""}${GU.length&&P2().length?`<span class="tnh">Gäste</span>`:""}${GU.map((g,i)=>np(g,`GU[${i}]`,`<button class="gux" aria-label="${esc(g)} entfernen" onclick="event.preventDefault();guDel(${i})">✕</button>`)).join("")}</div>${guForm("tu")}
  <h3>Turnierform</h3><div class="tsm">${MO.map(([k,t,d])=>`<button class="${TUS.mode==k?"on":""}" aria-pressed="${TUS.mode==k}" onclick="TUS.mode='${k}';draw()"><b>${t}</b><small>${d}</small></button>`).join("")}</div>
- ${TUS.mode=="grp"?`<h3>Gruppen</h3>${sg("gc",[[0,"Automatisch"],[1,1],[2,2],[3,3],[4,4]])}<h3>Wer kommt weiter?</h3>${sg("adv",[[1,"Nur Gruppensieger"],[2,"Die Besten 2 je Gruppe"]])}`:""}
+ ${TUS.mode=="grp"||TUS.mode=="gdk"?`<h3>Gruppen</h3>${sg("gc",[[0,"Automatisch"],[1,1],[2,2],[3,3],[4,4]])}<h3>Wer kommt weiter?</h3>${sg("adv",[[1,"Nur Gruppensieger"],[2,"Die Besten 2 je Gruppe"]])}`:""}
  ${TUS.mode=="ko"?`<label class="row" style="gap:10px"><input type="checkbox" ${TUS.third?"checked":""} onchange="TUS.third=this.checked;tuInfo()">Spiel um Platz 3</label>`:""}
  <h3>Spiel</h3>${sg("game",["501","301","701","Cricket","501 Double In/Double Out"].map(x=>[x,x]))}
- <h3>Länge ${TUS.mode=="grp"?"in der Gruppenphase":"zum Start"}</h3>${sg("legs",[1,3,5,7,9].map(n=>[n,"Best of "+n]))}<p class="mu" style="font-size:13px;margin:6px 0 0">Spätere Runden, zum Beispiel das Finale, könnt ihr während des Turniers einzeln verlängern.</p>
+ <h3>Länge ${TUS.mode=="grp"||TUS.mode=="gdk"?"in der Gruppenphase":"zum Start"}</h3>${sg("legs",[1,3,5,7,9].map(n=>[n,"Best of "+n]))}<p class="mu" style="font-size:13px;margin:6px 0 0">Spätere Runden, zum Beispiel das Finale, könnt ihr während des Turniers einzeln verlängern.</p>
  <h3>Boards</h3>${sg("bn",[1,2,3,4].map(n=>[n,n]))}
  <h3>Auslosung</h3>${sg("los",[["los","Zufällig"],["stat","Nach Statistik gesetzt"]])}</div>
  <div class="tgo"><p id="tuinf">${tuPlan()}</p><button class="tbt" onclick="tuStart()">Auslosen und starten</button></div></div>
@@ -821,7 +836,7 @@ function tuBig(){if(!TU.game){TU.game=TU.bo||"501";TU.legs=TU.legs||3}TU.rl=TU.r
  const b=(q.length?`<h3>Danach</h3>${li(q.slice(0,5))}${q.length>5?`<p class="mu" style="font-size:13px">und ${q.length-5} weitere</p>`:""}`:"")+(lg.length?`<h3>Zuletzt gespielt</h3>${li(lg.map(i=>TUM[i]))}`:"");
  const gr=D.G?D.G.map((g,i)=>`<div><h3 style="margin-top:0">Gruppe ${tuAB(i)}</h3><table class="tta"><tr><th></th><th class="n">Name</th><th>Sp.</th><th>Siege</th><th>Legs</th></tr>${g.st.map((s,j)=>`<tr class="${j<TU.adv?"q":""}"><td>${j+1}</td><td class="n">${esc(s.n)}</td><td>${s.sp}</td><td>${s.s}</td><td>${s.lp}:${s.lm}</td></tr>`).join("")}</table></div>`).join(""):"";
  const bm=D.trees.map(t=>{const s=tuTree(t.rs,{pv:D.pv});return s?(t.h?`<h3>${t.h}</h3>`:"")+(D.pv?"":t.frei?tuFrei(t.frei):"")+s:""}).join("")+(D.p3?`<h3>Spiel um Platz 3</h3><div style="width:200px">${tuCard(D.p3.ms[0])}</div>`:"");
- const c=D.G?`<h3>Gruppen</h3><div class="gbgr">${gr}</div>`+(D.pv?"":`<h3>K.O.-Runde</h3>`+bm):`<h3>Turnierbaum</h3>${bm}`;
+ const c=D.G?`<h3>Gruppen</h3><div class="gbgr">${gr}</div>`+(D.pv?"":`<h3>${TU.mode=="gdk"?"Doppel-K.O.":"K.O.-Runde"}</h3>`+bm):`<h3>Turnierbaum</h3>${bm}`;
  setTimeout(()=>{gbFit();const c=document.querySelector('#gbv .auf'),w=c&&c.closest('.tuw2');if(w)w.scrollLeft=Math.max(0,c.parentNode.offsetLeft-24)},0);
  return `<div class="tw gbv" id="gbv"><div class="gbh"><div><h2>${esc(TU.name)}</h2><div class="mu">${TUN[TU.mode]}, ${esc(TU.game)}, ${TU.players.length} Teilnehmer, ${esc(TU.datum)}</div></div><div class="gbk"><button onclick="tuFull()">Vollbild</button><button onclick="tuGB(false)">Großbild beenden</button></div></div>
  <div class="twr" aria-hidden="true">${Array.from({length:D.total},(_,i)=>`<i class="${i<D.done?"on":""}"></i>`).join("")}</div><div class="twp"><span>${D.done} von ${D.total} Spielen gespielt</span>${D.ch||ro?"":`<span>${D.rank.filter(p=>p.d==1e4).length} noch dabei</span>`}</div>

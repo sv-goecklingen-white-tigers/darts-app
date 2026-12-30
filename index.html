@@ -184,12 +184,13 @@ body.gb .hd,body.gb nav,body.gb .ft,body.gb #dr{display:none!important}body.gb m
 .gbv{width:100%;box-sizing:border-box;container-type:inline-size;border:0;border-radius:0;background:#101214;min-height:100dvh}
 .gbh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px 10px}.gbh>div:first-child{min-width:0}
 .gbh h2{font:800 36px/1 var(--disp);letter-spacing:.2px;text-transform:uppercase;margin:0 0 6px;overflow-wrap:anywhere}
+.gbt{display:flex;gap:8px;padding:0 20px 10px;flex-wrap:wrap}.gbt button{min-height:44px;flex:1 1 0;max-width:200px;background:transparent;border:1px solid var(--bd);color:var(--tx);font:700 16px var(--disp);border-radius:4px;cursor:pointer}.gbt button.on{background:var(--ac);color:#14161a;border-color:var(--ac)}
 .gbk{display:flex;gap:8px;flex:none;flex-wrap:wrap;justify-content:flex-end}.gbk button{min-height:44px;background:transparent;border:1px solid var(--bd);color:var(--tx);font:700 16px var(--disp);padding:0 14px;border-radius:4px;cursor:pointer}.gbk button:hover{background:var(--ac);color:#14161a;border-color:var(--ac)}
 .gbv .twp{padding:6px 20px 0}.gbg{display:grid;gap:8px 28px;padding:10px 20px 28px;grid-template-columns:minmax(0,1fr)}.gbc{min-width:0}
 .gbc>h3{font:700 22px/1.1 var(--disp);margin:20px 0 10px;text-transform:uppercase;letter-spacing:.4px;color:var(--si)}.gbc>h3:first-child{margin-top:4px}
 .gbv.fx{display:flex;flex-direction:column;overflow:hidden}.gbv.fx .gbg{flex:1;min-height:0;grid-template-rows:minmax(0,1fr);padding-bottom:14px}.gbv.fx .gbc{overflow:auto;min-height:0;scrollbar-width:thin}
 .gbgr{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-@container (max-width:599px){.gbh{flex-direction:column;align-items:stretch;padding:14px 14px 8px}.gbh h2{font-size:28px}.gbk{justify-content:flex-start}.gbk button{flex:1}.gbv .twp{padding:6px 14px 0}.gbg{padding:8px 14px 24px}}
+@container (max-width:599px){.gbt{padding:0 14px 8px}.gbh{flex-direction:column;align-items:stretch;padding:14px 14px 8px}.gbh h2{font-size:28px}.gbk{justify-content:flex-start}.gbk button{flex:1}.gbv .twp{padding:6px 14px 0}.gbg{padding:8px 14px 24px}}
 @container (min-width:700px){.gbg{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"a c" "b c";align-items:start}.gbc.a{grid-area:a}.gbc.b{grid-area:b}.gbc.c{grid-area:c}}
 @container (min-width:1000px){.gbg{grid-template-columns:minmax(0,.9fr) minmax(0,.7fr) minmax(0,1.9fr);grid-template-areas:"a b c"}}
 .tun{display:flex;gap:6px 18px;flex-wrap:wrap;padding:10px 12px;background:#0b0c0e;border-bottom:1px solid var(--bd);font:600 15px/1.35 var(--disp)}.tun>div{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:baseline;min-width:0}.tun small{color:var(--ac);text-transform:uppercase;letter-spacing:.5px;font-size:12px}.tun span{color:var(--tx)}.tun b{color:var(--mu);font-weight:600;margin-right:6px}
@@ -840,7 +841,8 @@ function tuView(){if(TUB)return tuBig();if(!TU.game){TU.game=TU.bo||"501";TU.leg
 ${TUT!="live"&&!ro&&D.ready.length?tuStrip(D,bd):""}
  <div class="twb${cl}">${h}</div></div>${ro?`<div class="row"><button class="b" onclick="tuAuf()">Wieder öffnen und weiterspielen</button><button class="b g" onclick="tuWeg()">Aus dem Archiv löschen</button></div>`:""}`}
 /* Großbild: dieselben Daten wie die Reiter, nur auf einer Seite (Tablet quer, Laptop, Fernseher) */
-let TUB=false,WL=null;
+let TUB=false,WL=null,GBT="alle";
+function tuGT(k){GBT=k;anim=false;draw();scrollTo(0,0)}
 async function wl(on){try{if(on&&navigator.wakeLock&&!WL&&!document.hidden){WL=await navigator.wakeLock.request("screen");WL.addEventListener("release",()=>{WL=null})}else if(!on&&WL){const w=WL;WL=null;await w.release()}}catch(e){WL=null}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&(TUB||(tab=="Turnier"&&TU)))wl(true)});
 function tuGB(on,quiet){TUB=on;if(!on){const f=document.fullscreenElement||document.webkitFullscreenElement;if(f)(document.exitFullscreen||document.webkitExitFullscreen).call(document)}if(!quiet){if(on)wl(true);anim=false;draw();scrollTo(0,0)}else document.body.classList.remove("gb")}
@@ -865,10 +867,12 @@ function tuBig(){if(!TU.game){TU.game=TU.bo||"501";TU.legs=TU.legs||3}TU.rl=TU.r
  const gr=D.G?D.G.map((g,i)=>`<div><h3 style="margin-top:0">Gruppe ${tuAB(i)}</h3><table class="tta"><tr><th></th><th class="n">Name</th><th>Sp.</th><th>Siege</th><th>Legs</th></tr>${g.st.map((s,j)=>`<tr class="${(TU.rs?D.qs&&D.qs.includes(s.n):j<TU.adv)?"q":""}"><td>${j+1}</td><td class="n">${esc(s.n)}</td><td>${s.sp}</td><td>${s.s}</td><td>${s.lp}:${s.lm}</td></tr>`).join("")}</table></div>`).join(""):"";
  const bm=D.trees.map(t=>{const s=tuTree(t.rs,{pv:D.pv});return s?(t.h?`<h3>${t.h}</h3>`:"")+(D.pv?"":t.frei?tuFrei(t.frei):"")+s:""}).join("")+(D.p3?`<h3>Spiel um Platz 3</h3><div style="width:200px">${tuCard(D.p3.ms[0])}</div>`:"");
  const c=D.G?`<h3>Gruppen</h3><div class="gbgr">${gr}</div>`+(D.pv?"":`<h3>${TU.mode=="gdk"?"Doppel-K.O.":"K.O.-Runde"}</h3>`+bm):`<h3>Turnierbaum</h3>${bm}`;
+ let one="";if(GBT!="alle"){const sv=[TUB,TUT,TUF,TUI];TUB=false;TUT=GBT;let hh="";try{hh=tuView()}finally{[TUB,TUT,TUF,TUI]=sv}const tp=document.createElement("template");tp.innerHTML=hh;const w=tp.content.querySelector(".twb");one=w?w.innerHTML:""}
  setTimeout(()=>{gbFit();const c=document.querySelector('#gbv .auf'),w=c&&c.closest('.tuw2');if(w)w.scrollLeft=Math.max(0,c.parentNode.offsetLeft-24)},0);
  return `<div class="tw gbv" id="gbv"><div class="gbh"><div><h2>${esc(TU.name)}</h2><div class="mu">${TUN[TU.mode]}, ${esc(TU.game)}, ${TU.players.length} Teilnehmer, ${esc(TU.datum)}</div></div><div class="gbk"><button onclick="tuFull()">Vollbild</button><button onclick="tuGB(false)">Großbild beenden</button></div></div>
+ <div class="gbt">${[["alle","Live"],["plan","Spielplan"],["baum","Baum"],["tab","Tabelle"]].map(([k,n])=>`<button class="${GBT==k?"on":""}" aria-pressed="${GBT==k}" onclick="tuGT('${k}')">${n}</button>`).join("")}</div>
  <div class="twr" aria-hidden="true">${Array.from({length:D.total},(_,i)=>`<i class="${i<D.done?"on":""}"></i>`).join("")}</div><div class="twp"><span>${D.done} von ${D.total} Spielen gespielt</span>${D.ch||ro?"":`<span>${D.rank.filter(p=>p.d==1e4).length} noch dabei</span>`}</div>
- <div class="gbg"><section class="gbc a">${a}</section><section class="gbc b">${b}</section><section class="gbc c">${c}</section></div></div>`}
+ ${GBT=="alle"?`<div class="gbg"><section class="gbc a">${a}</section><section class="gbc b">${b}</section><section class="gbc c">${c}</section></div>`:`<div class="gbg"><section class="gbc">${one}</section></div>`}</div>`}
 /* Instagram */
 const TPL=new Image();TPL.src="bilder/vorlage.jpg";
 const LG=new Image();LG.src="bilder/logo.jpg";

@@ -193,6 +193,7 @@ body.gb .hd,body.gb nav,body.gb .ft,body.gb #dr{display:none!important}body.gb m
 @container (max-width:599px){.gbt{padding:0 14px 8px}.gbh{flex-direction:column;align-items:stretch;padding:14px 14px 8px}.gbh h2{font-size:28px}.gbk{justify-content:flex-start}.gbk button{flex:1}.gbv .twp{padding:6px 14px 0}.gbg{padding:8px 14px 24px}}
 @container (min-width:700px){.gbg{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"a c" "b c";align-items:start}.gbc.a{grid-area:a}.gbc.b{grid-area:b}.gbc.c{grid-area:c}}
 @container (min-width:1000px){.gbg{grid-template-columns:minmax(0,.9fr) minmax(0,.7fr) minmax(0,1.9fr);grid-template-areas:"a b c"}}
+.gbg.one{grid-template-columns:minmax(0,1fr);grid-template-areas:none}
 .tun{display:flex;gap:6px 18px;flex-wrap:wrap;padding:10px 12px;background:#0b0c0e;border-bottom:1px solid var(--bd);font:600 15px/1.35 var(--disp)}.tun>div{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:baseline;min-width:0}.tun small{color:var(--ac);text-transform:uppercase;letter-spacing:.5px;font-size:12px}.tun span{color:var(--tx)}.tun b{color:var(--mu);font-weight:600;margin-right:6px}
 @media(pointer:coarse){select,input:not([type=checkbox]):not([type=radio]),textarea{font-size:16px!important}.psm select,.tusel{min-height:40px!important}.pl-a{display:inline-block;padding:9px 0}.vb{min-height:40px}.gux{min-width:44px!important;min-height:44px!important}}
 /* Spieler-Profil */
@@ -632,7 +633,7 @@ const tuRound=(n,last)=>n==1?(last||"Finale"):n==2?"Halbfinale":n==4?"Viertelfin
 let TUT="live",TUA=null,TUX=null,TUF=null,TUI=false,TUZ=null,TUL=null,TH=[];try{TH=JSON.parse(localStorage.getItem("wt-turnier-archiv")||"[]")}catch(e){}
 const tuHSave=()=>{try{localStorage.setItem("wt-turnier-archiv",JSON.stringify(TH));return true}catch(e){return false}};
 const TUN={ko:"K.O.-System",dko:"Doppel-K.O.",grp:"Gruppen + K.O.",gdk:"Gruppen + Doppel-K.O."},tuReal=m=>m.a!==BYE&&m.b!==BYE,tuAB=i=>String.fromCharCode(65+i);
-const tuRedraw=()=>{const sl=[...document.querySelectorAll(".tuw2")].map(e=>e.scrollLeft);draw();document.querySelectorAll(".tuw2").forEach((e,i)=>e.scrollLeft=sl[i]||0)};
+const tuRedraw=()=>{const y=scrollY,sl=[...document.querySelectorAll(".tuw2")].map(e=>e.scrollLeft);draw();if(TUB){gbFit();scrollTo(0,y)}document.querySelectorAll(".tuw2").forEach((e,i)=>e.scrollLeft=sl[i]||0)};
 /* Legs pro Runde: TU.legs ist der Standard, TU.rl[Runde] überschreibt ihn und lässt sich jederzeit ändern */
 const tuLegs=k=>TU.rl&&TU.rl[k]||TU.legs;
 const tuBoSel=(k,fn)=>TUA!=null?`<span class="mu" style="font:600 14px var(--disp)">Best of ${tuLegs(k)}</span>`:`<select class="tusel" aria-label="Spielmodus dieser Runde" onchange="${fn||"tuBo"}('${k}',this.value)">${[1,3,5,7,9,11,13].map(n=>`<option value="${n}" ${tuLegs(k)==n?"selected":""}>Best of ${n}</option>`).join("")}</select>`;
@@ -847,9 +848,9 @@ async function wl(on){try{if(on&&navigator.wakeLock&&!WL&&!document.hidden){WL=a
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&(TUB||(tab=="Turnier"&&TU)))wl(true)});
 function tuGB(on,quiet){TUB=on;if(!on){const f=document.fullscreenElement||document.webkitFullscreenElement;if(f)(document.exitFullscreen||document.webkitExitFullscreen).call(document)}if(!quiet){if(on)wl(true);anim=false;draw();scrollTo(0,0)}else document.body.classList.remove("gb")}
 function tuFull(){const e=document.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen;if(f)f.call(e);else alert("Dieses Gerät kennt keinen Vollbildmodus. Tipp: Seite zum Home-Bildschirm hinzufügen.")}
-function gbFit(){const e=document.getElementById("gbv");if(!e)return;const w=innerWidth,z=w>=1000?Math.max(.9,Math.min(2,Math.min(w/1280,innerHeight/720))):1;const fx=w>=1000&&innerHeight>=560;e.classList.toggle("fx",fx);e.style.zoom=z;e.style.minHeight=(innerHeight/z)+"px";e.style.height=fx?(innerHeight/z)+"px":"";
+function gbFit(){const e=document.getElementById("gbv");if(!e)return;const y=scrollY,w=innerWidth,z=w>=1000?Math.max(.9,Math.min(2,Math.min(w/1280,innerHeight/720))):1;const fx=w>=1000&&innerHeight>=560;e.classList.toggle("fx",fx);e.style.zoom=z;e.style.minHeight=(innerHeight/z)+"px";e.style.height=fx?(innerHeight/z)+"px":"";
  /* Passt der Inhalt nicht auf den Bildschirm, lieber normal scrollen statt Spalten abzuschneiden */
- if(fx&&(e.scrollHeight>e.clientHeight+2||[...e.querySelectorAll(".gbc")].some(c=>c.scrollHeight>c.clientHeight+2))){e.classList.remove("fx");e.style.height="";e.style.minHeight=(innerHeight/z)+"px"}}
+ if(fx&&(e.scrollHeight>e.clientHeight+2||[...e.querySelectorAll(".gbc")].some(c=>c.scrollHeight>c.clientHeight+2))){e.classList.remove("fx");e.style.height="";e.style.minHeight=(innerHeight/z)+"px";scrollTo(0,y)}}
 addEventListener("resize",()=>{if(TUB)gbFit()});
 addEventListener("keydown",e=>{if(e.key=="Escape"&&TUB&&!document.getElementById("tux")&&!document.querySelector(".tz"))tuGB(false)});
 addEventListener("storage",e=>{if(e.key!="wt-turnier"&&e.key!="wt-turnier-archiv")return;try{TU=JSON.parse(localStorage.getItem("wt-turnier")||"null");TH=JSON.parse(localStorage.getItem("wt-turnier-archiv")||"[]")}catch(x){return}if(tab=="Turnier"&&!document.getElementById("tux")){if(TUA!=null&&!TH[TUA])TUA=null;TUI=false;draw()}});
@@ -870,9 +871,9 @@ function tuBig(){if(!TU.game){TU.game=TU.bo||"501";TU.legs=TU.legs||3}TU.rl=TU.r
  let one="";if(GBT!="alle"){const sv=[TUB,TUT,TUF,TUI];TUB=false;TUT=GBT;let hh="";try{hh=tuView()}finally{[TUB,TUT,TUF,TUI]=sv}const tp=document.createElement("template");tp.innerHTML=hh;const w=tp.content.querySelector(".twb");one=w?w.innerHTML:""}
  setTimeout(()=>{gbFit();const c=document.querySelector('#gbv .auf'),w=c&&c.closest('.tuw2');if(w)w.scrollLeft=Math.max(0,c.parentNode.offsetLeft-24)},0);
  return `<div class="tw gbv" id="gbv"><div class="gbh"><div><h2>${esc(TU.name)}</h2><div class="mu">${TUN[TU.mode]}, ${esc(TU.game)}, ${TU.players.length} Teilnehmer, ${esc(TU.datum)}</div></div><div class="gbk"><button onclick="tuFull()">Vollbild</button><button onclick="tuGB(false)">Großbild beenden</button></div></div>
- <div class="gbt">${[["alle","Live"],["plan","Spielplan"],["baum","Baum"],["tab","Tabelle"]].map(([k,n])=>`<button class="${GBT==k?"on":""}" aria-pressed="${GBT==k}" onclick="tuGT('${k}')">${n}</button>`).join("")}</div>
+ <div class="gbt">${[["alle",ro?"Übersicht":"Live"],["plan","Spielplan"],["baum","Baum"],["tab","Tabelle"]].map(([k,n])=>`<button class="${GBT==k?"on":""}" aria-pressed="${GBT==k}" onclick="tuGT('${k}')">${n}</button>`).join("")}</div>
  <div class="twr" aria-hidden="true">${Array.from({length:D.total},(_,i)=>`<i class="${i<D.done?"on":""}"></i>`).join("")}</div><div class="twp"><span>${D.done} von ${D.total} Spielen gespielt</span>${D.ch||ro?"":`<span>${D.rank.filter(p=>p.d==1e4).length} noch dabei</span>`}</div>
- ${GBT=="alle"?`<div class="gbg"><section class="gbc a">${a}</section><section class="gbc b">${b}</section><section class="gbc c">${c}</section></div>`:`<div class="gbg"><section class="gbc">${one}</section></div>`}</div>`}
+ ${GBT=="alle"?`<div class="gbg"><section class="gbc a">${a}</section><section class="gbc b">${b}</section><section class="gbc c">${c}</section></div>`:`<div class="gbg one"><section class="gbc">${one}</section></div>`}</div>`}
 /* Instagram */
 const TPL=new Image();TPL.src="bilder/vorlage.jpg";
 const LG=new Image();LG.src="bilder/logo.jpg";
